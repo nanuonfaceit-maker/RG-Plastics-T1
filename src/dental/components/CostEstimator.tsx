@@ -78,6 +78,10 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
           
           {/* Procedure List (7 cols) */}
           <div className="lg:col-span-7 space-y-3">
+            <div className="flex items-center justify-between text-xs text-stone-500 pb-1 px-1">
+              <span className="font-medium">Tap any procedure card to add or remove</span>
+              <span className="font-mono text-[11px] text-mikael-teal font-semibold">Real-Time Estimator</span>
+            </div>
             {filteredItems.map((item) => {
               const isSelected = selectedItems.includes(item.id);
               return (

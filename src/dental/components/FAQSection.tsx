@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { ChevronDown, HelpCircle, MessageCircle, ArrowRight } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
 import { ScrollReveal } from './ScrollReveal';
@@ -42,6 +42,11 @@ export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void 
       category: 'Aligners & Cosmetics',
       question: 'How do invisible aligners compare to conventional braces?',
       answer: 'Our clear aligners are custom 3D-scanned, virtually invisible, and completely removable for meals and brushing. Unlike traditional metal braces, there are no painful wire tightenings, mouth sores, or dietary restrictions, with treatment usually complete within 6 to 12 months.',
+    },
+    {
+      category: 'Payments & International Patients',
+      question: 'What payment modes do you accept, and do you welcome travelers?',
+      answer: 'We accept all major payment modes: UPI (Google Pay, PhonePe, Paytm), Debit & Credit Cards (Visa, Mastercard, RuPay), Net Banking, 0% EMI financing on eligible treatments, and Cash. Dr. Afreen and our staff communicate fluently in English and Hindi, regularly treating international travelers and tourists staying near Central Delhi and New Delhi Railway Station.',
     },
   ];
 

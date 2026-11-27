@@ -25,7 +25,7 @@ export const EmergencyBanner: React.FC<EmergencyBannerProps> = ({ onOpenBooking 
               Severe toothache, broken tooth, or dental emergency?
             </h2>
             <p className="text-xs sm:text-sm text-mikael-slate leading-relaxed">
-              We reserve emergency relief appointments every day in Paharganj for throbbing nerve pain, swelling, and acute dental trauma. No prolonged waiting.
+              We reserve same-day emergency relief appointments daily in Paharganj for throbbing nerve pain, swelling, and acute trauma. On-call doctor triage is active 24/7 for immediate pain relief guidance.
             </p>
           </div>
 
