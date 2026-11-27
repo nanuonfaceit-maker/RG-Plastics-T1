@@ -59,8 +59,16 @@ import { CompanyModal } from '@/components/CompanyModal';
 import { LedgerModal } from '@/components/LedgerModal';
 import { StockItemModal } from '@/components/StockItemModal';
 import { GoToModal } from '@/components/GoToModal';
+import { MikaelDentalApp } from '@/dental/MikaelDentalApp';
 
 export default function App() {
+  const [appMode, setAppMode] = useState<'dental' | 'tally'>('dental');
+
+  // If in dental overhaul mode, render the modern Mikael Dental experience
+  if (appMode === 'dental') {
+    return <MikaelDentalApp onSwitchToTally={() => setAppMode('tally')} />;
+  }
+
   const [loading, setLoading] = useState(true);
   const [activeCompany, setActiveCompany] = useState<Company | null>(null);
   const [allCompanies, setAllCompanies] = useState<Company[]>([]);
@@ -666,7 +674,18 @@ export default function App() {
   }
 
   return (
-    <AppShell
+    <>
+      <div className="bg-slate-950 text-slate-300 text-xs py-1.5 px-4 flex justify-between items-center border-b border-slate-800">
+        <span className="text-slate-400">Tally Prime Accounting Mode Active</span>
+        <button
+          type="button"
+          onClick={() => setAppMode('dental')}
+          className="text-emerald-400 hover:text-white underline font-bold cursor-pointer"
+        >
+          ← Return to Mikael Dental Overhaul
+        </button>
+      </div>
+      <AppShell
       active={view}
       activeCompany={activeCompany}
       onNavigate={handleNavigate}
@@ -1074,5 +1093,6 @@ export default function App() {
         </div>
       )}
     </AppShell>
+    </>
   );
 }

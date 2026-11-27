@@ -3,6 +3,9 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+      },
       colors: {
         // Tally Prime Official Palette
         tally: {
@@ -24,6 +27,97 @@ export default {
           'btn-border': '#7ea1b5',// Function button border
           text: '#0d222f',        // Primary text
           'text-muted': '#4a6777',// Secondary label text
+        },
+        // Mikael Dental Authentic Clinic Palette (Derived from physical clinic photos)
+        mikael: {
+          teal: {
+            DEFAULT: '#1E8E82',
+            hover: '#166E65',
+            soft: '#E6F4F2',
+            50: '#F0FAF8',
+            100: '#D9F3EF',
+            600: '#1E8E82',
+            700: '#166E65',
+            800: '#11544D',
+          },
+          slate: {
+            DEFAULT: '#384955',
+            dark: '#26323C',
+            light: '#5A6B78',
+            soft: '#F1F4F6',
+            50: '#F8FAFB',
+            100: '#F1F4F6',
+            200: '#E1E6EA',
+            300: '#BAC4CB',
+            700: '#384955',
+            800: '#26323C',
+            900: '#1A2229',
+          },
+          teak: {
+            DEFAULT: '#C49258',
+            dark: '#986831',
+            soft: '#FBF6F0',
+            100: '#F7EDDF',
+            600: '#C49258',
+            700: '#986831',
+          },
+          crimson: {
+            DEFAULT: '#DC2626',
+            hover: '#B91C1C',
+            soft: '#FEF2F2',
+            50: '#FFF5F5',
+            100: '#FEE2E2',
+            600: '#DC2626',
+            700: '#B91C1C',
+          },
+          amber: {
+            DEFAULT: '#E5A93B',
+            dark: '#B8801A',
+            soft: '#FEF9EE',
+            100: '#FEF3D6',
+            500: '#E5A93B',
+            600: '#D4962A',
+          },
+          sage: {
+            DEFAULT: '#657F3A',
+            soft: '#F2F6ED',
+            100: '#E5EDDC',
+            600: '#657F3A',
+            700: '#4F642D',
+          },
+          linen: '#FAF7F2',
+          sand: '#F4EFEA',
+          charcoal: '#1F2428',
+          border: '#E5E0D8',
+        },
+        // Catppuccin Mocha Official Palette
+        ctp: {
+          rosewater: '#f5e0dc',
+          flamingo: '#f2cdcd',
+          pink: '#f5c2e7',
+          mauve: '#cba6f7',
+          red: '#f38ba8',
+          maroon: '#eba0ac',
+          peach: '#fab387',
+          yellow: '#f9e2af',
+          green: '#a6e3a1',
+          teal: '#94e2d5',
+          sky: '#89dceb',
+          sapphire: '#74c7ec',
+          blue: '#89b4fa',
+          lavender: '#b4befe',
+          text: '#cdd6f4',
+          subtext1: '#bac2de',
+          subtext0: '#a6adc8',
+          overlay2: '#9399b2',
+          overlay1: '#7f849c',
+          overlay0: '#6c7086',
+          surface2: '#585b70',
+          surface1: '#45475a',
+          surface0: '#313244',
+          base: '#1e1e2e',
+          mantle: '#181825',
+          crust: '#11111b',
         },
         // Clean enterprise color palette mapping
         slate: {
