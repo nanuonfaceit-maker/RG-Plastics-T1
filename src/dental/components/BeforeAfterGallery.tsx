@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { BEFORE_AFTER_CASES } from '../dentalData';
-import { Clock, ArrowRight } from 'lucide-react';
+import { Clock, ArrowRight, Sliders, Columns, Sparkles } from 'lucide-react';
+import { BeforeAfterSlider } from './BeforeAfterSlider';
+import { ScrollReveal } from './ScrollReveal';
 
 interface BeforeAfterGalleryProps {
   onOpenBooking: (treatment?: string) => void;
@@ -8,6 +10,7 @@ interface BeforeAfterGalleryProps {
 
 export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({ onOpenBooking }) => {
   const [activeCaseIndex, setActiveCaseIndex] = useState(0);
+  const [viewMode, setViewMode] = useState<'slider' | 'sideBySide'>('slider');
   const activeCase = BEFORE_AFTER_CASES[activeCaseIndex];
 
   return (
@@ -15,7 +18,7 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({ onOpenBo
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+        <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
           <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
             DOCUMENTED CLINICAL OUTCOMES
           </p>
@@ -25,60 +28,92 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({ onOpenBo
           <p className="text-sm sm:text-base text-mikael-slate leading-relaxed max-w-2xl mx-auto">
             From single-visit composite bonding to full mouth rehabilitations, we focus on natural tooth anatomy and enduring oral health.
           </p>
-        </div>
+        </ScrollReveal>
 
-        {/* Case selector tabs */}
-        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2 mb-10 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
-          {BEFORE_AFTER_CASES.map((item, idx) => (
+        {/* Case selector tabs & Interactive mode toggle */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10 pb-1">
+          <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 w-full sm:w-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+            {BEFORE_AFTER_CASES.map((item, idx) => (
+              <button
+                key={item.id}
+                onClick={() => setActiveCaseIndex(idx)}
+                className={`px-4 sm:px-5 py-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[42px] ${
+                  activeCaseIndex === idx
+                    ? 'bg-mikael-slate-dark text-white shadow-xs'
+                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                }`}
+              >
+                {item.title}
+              </button>
+            ))}
+          </div>
+
+          <div className="inline-flex p-1 rounded-lg bg-stone-100 border border-stone-200 shrink-0">
             <button
-              key={item.id}
-              onClick={() => setActiveCaseIndex(idx)}
-              className={`px-4 sm:px-5 py-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[42px] ${
-                activeCaseIndex === idx
-                  ? 'bg-mikael-slate-dark text-white shadow-xs'
-                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+              onClick={() => setViewMode('slider')}
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                viewMode === 'slider' ? 'bg-white text-mikael-slate-dark shadow-xs' : 'text-stone-500 hover:text-stone-800'
               }`}
             >
-              {item.title}
+              <Sliders className="w-3.5 h-3.5 text-mikael-teal" />
+              <span>Interactive Slider</span>
             </button>
-          ))}
+            <button
+              onClick={() => setViewMode('sideBySide')}
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                viewMode === 'sideBySide' ? 'bg-white text-mikael-slate-dark shadow-xs' : 'text-stone-500 hover:text-stone-800'
+              }`}
+            >
+              <Columns className="w-3.5 h-3.5 text-mikael-teal" />
+              <span>Side-by-Side</span>
+            </button>
+          </div>
         </div>
 
         {/* Active Case Display */}
-        <div className="bg-[#FAF7F2] rounded-2xl p-6 sm:p-10 border border-stone-200 shadow-xs max-w-5xl mx-auto">
+        <ScrollReveal direction="up" delay={100} className="bg-[#FAF7F2] rounded-2xl p-6 sm:p-10 border border-stone-200 shadow-xs max-w-5xl mx-auto">
           <div className="grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
             
-            {/* Visuals: Before vs After Side-by-Side */}
+            {/* Visuals: Interactive Split Slider OR Side-by-Side */}
             <div className="md:col-span-7">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 border border-stone-300">
-                    <img
-                      src={activeCase.beforeImage}
-                      alt={`Before ${activeCase.title}`}
-                      className="w-full h-full object-cover"
-                    />
-                    <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded backdrop-blur-xs">
-                      Before
-                    </span>
+              {viewMode === 'slider' ? (
+                <BeforeAfterSlider
+                  beforeImage={activeCase.beforeImage}
+                  afterImage={activeCase.afterImage}
+                  beforeLabel="Initial Condition"
+                  afterLabel="Clinical Restoration"
+                />
+              ) : (
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 border border-stone-300">
+                      <img
+                        src={activeCase.beforeImage}
+                        alt={`Before ${activeCase.title}`}
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded backdrop-blur-xs">
+                        Before
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-stone-500 text-center font-medium">Initial Condition</div>
                   </div>
-                  <div className="text-[11px] text-stone-500 text-center font-medium">Initial Condition</div>
-                </div>
 
-                <div className="space-y-2">
-                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 border-2 border-mikael-teal">
-                    <img
-                      src={activeCase.afterImage}
-                      alt={`After ${activeCase.title}`}
-                      className="w-full h-full object-cover"
-                    />
-                    <span className="absolute bottom-2 left-2 bg-mikael-teal text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded backdrop-blur-xs">
-                      Restored
-                    </span>
+                  <div className="space-y-2">
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 border-2 border-mikael-teal">
+                      <img
+                        src={activeCase.afterImage}
+                        alt={`After ${activeCase.title}`}
+                        className="w-full h-full object-cover"
+                      />
+                      <span className="absolute bottom-2 left-2 bg-mikael-teal text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded backdrop-blur-xs">
+                        Restored
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-mikael-teal font-semibold text-center">Post-Treatment Outcome</div>
                   </div>
-                  <div className="text-[11px] text-mikael-teal font-semibold text-center">Post-Treatment Outcome</div>
                 </div>
-              </div>
+              )}
             </div>
 
             {/* Case Details & Narrative */}
@@ -117,7 +152,7 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({ onOpenBo
             </div>
 
           </div>
-        </div>
+        </ScrollReveal>
 
       </div>
     </section>

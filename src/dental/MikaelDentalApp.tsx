@@ -9,6 +9,7 @@ import { SmileQuiz } from './components/SmileQuiz';
 import { DoctorProfile } from './components/DoctorProfile';
 import { BeforeAfterGallery } from './components/BeforeAfterGallery';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { FAQSection } from './components/FAQSection';
 import { LocationHours } from './components/LocationHours';
 import { BookingModal } from './components/BookingModal';
 import { MobileStickyBar } from './components/MobileStickyBar';
@@ -99,6 +100,11 @@ export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTall
       {/* Real Patient Google Testimonials */}
       <TestimonialsSection />
 
+      {/* Frequently Asked Questions */}
+      <FAQSection
+        onOpenBooking={handleOpenBooking}
+      />
+
       {/* Paharganj Clinic Location, Transit & Timings */}
       <LocationHours
         onOpenBooking={() => handleOpenBooking('In-Person Clinic Visit')}
@@ -152,6 +158,7 @@ export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTall
                 <li><a href="#quiz" className="hover:text-mikael-teal transition-colors">60-Second Smile Quiz</a></li>
                 <li><a href="#doctor" className="hover:text-mikael-teal transition-colors">Dr. Afreen Fatima Bio</a></li>
                 <li><a href="#reviews" className="hover:text-mikael-teal transition-colors">Google Patient Reviews</a></li>
+                <li><a href="#faqs" className="hover:text-mikael-teal transition-colors">Patient FAQs & Guides</a></li>
               </ul>
             </div>
 

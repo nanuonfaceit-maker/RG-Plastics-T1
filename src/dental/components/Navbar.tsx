@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Phone, MessageCircle, Clock, MapPin, Calendar, Menu, X, ShieldCheck, ArrowRight } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
+import { ScrollProgressBar } from './ScrollProgressBar';
+import { ClinicStatusBadge } from './ClinicStatusBadge';
 
 interface NavbarProps {
   onOpenBooking: (treatment?: string) => void;
@@ -49,6 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
     { label: '60-Second Smile Quiz', href: '#quiz' },
     { label: 'Dr. Afreen Fatima Bio', href: '#doctor' },
     { label: 'Verified Google Reviews', href: '#reviews' },
+    { label: 'Patient FAQs & Answers', href: '#faqs' },
     { label: 'Location & Metro Transit', href: '#location' },
   ];
 
@@ -76,13 +79,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
 
   return (
     <>
+      <ScrollProgressBar />
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs transition-all">
         {/* Top announcement strip (desktop & tablet) */}
         <div className="bg-[#182026] text-slate-300 text-[11px] px-4 py-2 hidden md:block border-b border-slate-800">
           <div className="max-w-7xl mx-auto flex justify-between items-center">
             <div className="flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
-              <span className="font-medium text-slate-200">Open Today: 10:00 AM – 9:00 PM</span>
+              <ClinicStatusBadge variant="nav" />
               <span className="text-slate-600">•</span>
               <span className="text-slate-400">Aram Nagar, Babu Ram Solanki Marg, Paharganj</span>
             </div>

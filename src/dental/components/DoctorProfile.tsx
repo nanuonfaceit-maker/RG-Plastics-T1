@@ -1,6 +1,8 @@
 import React from 'react';
 import { Calendar, MessageCircle, ShieldCheck, HeartHandshake, Sparkles, Star } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
+import { AnimatedCounter } from './AnimatedCounter';
+import { ScrollReveal } from './ScrollReveal';
 
 interface DoctorProfileProps {
   onOpenBooking: () => void;
@@ -14,7 +16,7 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ onOpenBooking }) =
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Dignified Portrait & Clinical Credentials */}
-          <div className="lg:col-span-5">
+          <ScrollReveal direction="right" className="lg:col-span-5">
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200/90 shadow-sm max-w-md mx-auto">
               <div className="aspect-[3/4] rounded-xl overflow-hidden bg-stone-100 relative shadow-inner">
                 <img
@@ -35,11 +37,15 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ onOpenBooking }) =
               {/* Verified Metrics Strip */}
               <div className="pt-5 grid grid-cols-3 divide-x divide-stone-200 text-center text-xs">
                 <div className="px-2">
-                  <div className="font-serif text-lg font-bold text-mikael-slate-dark">10+</div>
+                  <div className="font-serif text-lg font-bold text-mikael-slate-dark">
+                    <AnimatedCounter value={10} suffix="+" />
+                  </div>
                   <div className="text-[10px] text-stone-500 uppercase tracking-wide">Years Exp.</div>
                 </div>
                 <div className="px-2">
-                  <div className="font-serif text-lg font-bold text-mikael-slate-dark">5,000+</div>
+                  <div className="font-serif text-lg font-bold text-mikael-slate-dark">
+                    <AnimatedCounter value={5000} suffix="+" />
+                  </div>
                   <div className="text-[10px] text-stone-500 uppercase tracking-wide">Smiles Cared</div>
                 </div>
                 <div className="px-2">
@@ -48,10 +54,10 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ onOpenBooking }) =
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Editorial Narrative & Clinical Commitments */}
-          <div className="lg:col-span-7 space-y-6">
+          <ScrollReveal direction="left" delay={150} className="lg:col-span-7 space-y-6">
             
             <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
               CLINICAL LEADERSHIP & GENTLE PRACTICE
@@ -125,8 +131,7 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ onOpenBooking }) =
                 <span>Ask Dr. Afreen on WhatsApp</span>
               </a>
             </div>
-
-          </div>
+          </ScrollReveal>
 
         </div>
 

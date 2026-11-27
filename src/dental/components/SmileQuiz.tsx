@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { HelpCircle, ArrowRight, ArrowLeft, CheckCircle2, MessageCircle, Sparkles, Calendar, RotateCcw } from 'lucide-react';
 import { QUIZ_QUESTIONS, CLINIC_INFO } from '../dentalData';
+import { ScrollReveal } from './ScrollReveal';
 
 interface SmileQuizProps {
   onOpenBooking: (treatment?: string) => void;
@@ -48,7 +49,7 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3">
+        <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3">
           <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
             CLINICAL TRIAGE ASSESSMENT · 60 SECONDS
           </p>
@@ -58,7 +59,7 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
           <p className="text-sm sm:text-base text-stone-300 max-w-xl mx-auto leading-relaxed">
             Answer 3 quick questions to receive personalized clinical guidance and procedure recommendations from Dr. Afreen Fatima.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Quiz Container Box */}
         <div className="bg-[#242D34] rounded-2xl p-6 sm:p-10 border border-slate-700/80 shadow-xl">

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, MessageCircle, ChevronDown, ChevronUp, Clock, AlertTriangle, ShieldCheck } from 'lucide-react';
 import { CLINIC_INFO, EMERGENCY_STEPS, getEmergencyWhatsAppUrl } from '../dentalData';
+import { ScrollReveal } from './ScrollReveal';
 
 interface EmergencyBannerProps {
   onOpenBooking: (treatment?: string) => void;
@@ -12,7 +13,7 @@ export const EmergencyBanner: React.FC<EmergencyBannerProps> = ({ onOpenBooking 
   return (
     <section id="emergency" className="scroll-mt-24 py-8 bg-[#FBF6F4] border-y border-[#F0D5CE]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <ScrollReveal direction="up" className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           
           {/* Clinical Triage Heading */}
           <div className="space-y-2 max-w-2xl">
@@ -57,7 +58,7 @@ export const EmergencyBanner: React.FC<EmergencyBannerProps> = ({ onOpenBooking 
             </button>
           </div>
 
-        </div>
+        </ScrollReveal>
 
         {/* Expandable Clinical First-Aid Accordion */}
         {expanded && (

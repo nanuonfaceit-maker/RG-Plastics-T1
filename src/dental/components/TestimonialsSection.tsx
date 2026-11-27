@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, CheckCircle, ExternalLink } from 'lucide-react';
 import { TESTIMONIALS, CLINIC_INFO } from '../dentalData';
+import { ScrollReveal } from './ScrollReveal';
 
 export const TestimonialsSection: React.FC = () => {
   return (
@@ -8,7 +9,7 @@ export const TestimonialsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="space-y-3">
             <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
               PATIENT EXPERIENCES · GOOGLE VERIFIED
@@ -34,7 +35,7 @@ export const TestimonialsSection: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Reviews Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

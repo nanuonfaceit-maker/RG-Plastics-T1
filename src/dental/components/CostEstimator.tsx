@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Calculator, Check, MessageCircle, Sparkles, Shield, CreditCard, ArrowRight } from 'lucide-react';
 import { COST_ITEMS, CLINIC_INFO } from '../dentalData';
 import { CostItem } from '../types';
+import { AnimatedCounter } from './AnimatedCounter';
+import { ScrollReveal } from './ScrollReveal';
 
 interface CostEstimatorProps {
   onOpenBooking: (treatment?: string) => void;
@@ -37,7 +39,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 space-y-3">
+        <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 space-y-3">
           <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
             FEE TRANSPARENCY & INDICATIVE BENCHMARKS
           </p>
@@ -52,7 +54,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
               * Indicative market rates for planning guidance. Exact fee determined during clinical examination.
             </span>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Category Filter Tabs */}
         <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2 mb-10 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
@@ -145,7 +147,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
                   </button>
                 </div>
                 <div className="text-3xl sm:text-4xl font-serif text-white mt-3 font-normal">
-                  ₹{estimatedTotal.toLocaleString('en-IN')}
+                  <AnimatedCounter value={estimatedTotal} prefix="₹" />
                   <span className="text-xs text-stone-300 font-sans ml-2">approx. starting</span>
                 </div>
                 <p className="text-xs text-stone-400 mt-1.5 leading-relaxed">
@@ -209,7 +211,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
               Est. Total ({selectedItems.length} selected)
             </div>
             <div className="text-base font-bold text-white font-mono">
-              ₹{estimatedTotal.toLocaleString('en-IN')}
+              <AnimatedCounter value={estimatedTotal} prefix="₹" />
             </div>
           </div>
           <button

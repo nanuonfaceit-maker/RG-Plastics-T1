@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Star, Clock, Calendar, MessageCircle, ArrowRight, HeartHandshake, CheckCircle2 } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
+import { ScrollReveal } from './ScrollReveal';
 
 interface HeroSectionProps {
   onOpenBooking: (treatment?: string) => void;
@@ -19,7 +20,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           
           {/* Left Column: Editorial Clinical Authority */}
-          <div className="lg:col-span-7 space-y-7">
+          <ScrollReveal direction="up" className="lg:col-span-7 space-y-7">
             
             {/* Eyebrow & Credential Strip */}
             <div className="flex flex-wrap items-center gap-3 text-xs">
@@ -114,10 +115,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 Acute toothache right now? Emergency Help
               </button>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Architectural Operatory Showcase */}
-          <div className="lg:col-span-5">
+          <ScrollReveal direction="left" delay={200} className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               
               {/* Operatory Framing */}
@@ -164,7 +165,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
             </div>
-          </div>
+          </ScrollReveal>
 
         </div>
       </div>

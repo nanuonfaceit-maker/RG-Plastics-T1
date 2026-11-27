@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Clock, Phone, Navigation, Train, Car, ExternalLink } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
+import { ScrollReveal } from './ScrollReveal';
 
 interface LocationHoursProps {
   onOpenBooking: () => void;
@@ -12,7 +13,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+        <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
           <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
             PATIENT ARRIVAL & CLINIC LOCATION
           </p>
@@ -22,13 +23,13 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
           <p className="text-sm sm:text-base text-stone-300 leading-relaxed max-w-2xl mx-auto">
             Conveniently accessible across Central Delhi with evening hours until 9:00 PM for working professionals, and same-day emergency relief.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* 2-Column Grid */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Address, Hours, Transit */}
-          <div className="lg:col-span-6 space-y-6">
+          <ScrollReveal direction="right" className="lg:col-span-6 space-y-6">
             
             {/* Address Card */}
             <div className="bg-[#242D34] p-6 rounded-2xl border border-slate-700/80 space-y-4">
@@ -122,10 +123,10 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
               </div>
             </div>
 
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Google Maps Interactive Embed Card */}
-          <div className="lg:col-span-6 space-y-4">
+          <ScrollReveal direction="left" delay={150} className="lg:col-span-6 space-y-4">
             <div className="bg-[#242D34] p-4 rounded-2xl border border-slate-700/80 overflow-hidden shadow-xl">
               <div className="aspect-[4/3] rounded-xl overflow-hidden bg-slate-800 relative">
                 <iframe
@@ -150,7 +151,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
                 </button>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
         </div>
 

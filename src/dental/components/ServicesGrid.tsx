@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { TREATMENTS, CLINIC_INFO, getTreatmentWhatsAppUrl } from '../dentalData';
 import { Treatment } from '../types';
 import { ShieldCheck, Clock, MessageCircle, ArrowRight, Check, Sparkles } from 'lucide-react';
+import { ScrollReveal } from './ScrollReveal';
 
 interface ServicesGridProps {
   onOpenBooking: (treatment?: string) => void;
@@ -28,7 +29,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 space-y-3">
+        <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 space-y-3">
           <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
             CLINICAL SPECIALITIES & PROCEDURES
           </p>
@@ -38,7 +39,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
           <p className="text-sm sm:text-base text-mikael-slate leading-relaxed max-w-2xl mx-auto">
             Every procedure is planned using computerized diagnostics for microscopic precision, minimal chair time, and zero unnecessary pain.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Part 1: Flagship Asymmetric Showcases (The Two Hero Procedures) */}
         <div className="mb-16 space-y-8">
@@ -50,7 +51,8 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
           <div className="grid lg:grid-cols-2 gap-8">
             
             {/* Flagship 1: Single-Sitting RCT */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-stone-200/90 shadow-xs flex flex-col justify-between hover:border-mikael-teal/50 transition-all">
+            <ScrollReveal direction="up" delay={50} className="h-full">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-stone-200/90 shadow-xs flex flex-col justify-between hover:border-mikael-teal/50 transition-all h-full">
               <div className="space-y-5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-mikael-teal uppercase tracking-wider text-[11px] bg-mikael-teal/10 px-2.5 py-1 rounded">
@@ -116,9 +118,11 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
                 </a>
               </div>
             </div>
+            </ScrollReveal>
 
             {/* Flagship 2: Computer-Guided Dental Implants */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-stone-200/90 shadow-xs flex flex-col justify-between hover:border-mikael-teal/50 transition-all">
+            <ScrollReveal direction="up" delay={150} className="h-full">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-stone-200/90 shadow-xs flex flex-col justify-between hover:border-mikael-teal/50 transition-all h-full">
               <div className="space-y-5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-[#A67C52] uppercase tracking-wider text-[11px] bg-[#FAF3EB] px-2.5 py-1 rounded">
@@ -184,6 +188,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
                 </a>
               </div>
             </div>
+            </ScrollReveal>
 
           </div>
         </div>

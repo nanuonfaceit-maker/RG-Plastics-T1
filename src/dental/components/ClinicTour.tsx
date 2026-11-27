@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CLINIC_PHOTOS } from '../dentalData';
 import { Sparkles, ArrowRight, ShieldCheck, Check } from 'lucide-react';
+import { ScrollReveal } from './ScrollReveal';
 
 export const ClinicTour: React.FC = () => {
   const [activePhoto, setActivePhoto] = useState<'treatment' | 'waiting' | 'storefront'>('treatment');
@@ -51,7 +52,7 @@ export const ClinicTour: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+        <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
           <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
             PRACTICE ARCHITECTURE & ENVIRONMENT
           </p>
@@ -61,7 +62,7 @@ export const ClinicTour: React.FC = () => {
           <p className="text-sm sm:text-base text-mikael-slate font-normal leading-relaxed max-w-2xl mx-auto">
             No stock imagery or generic 3D renders. Step inside our authentic practice in Aram Nagar, Paharganj, where Dr. Afreen Fatima provides attentive, gentle dental care.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Space Selector Tabs */}
         <div className="flex justify-center mb-8 sm:mb-10">
