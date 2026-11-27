@@ -14,7 +14,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onOpenBooking 
         {/* Direct Phone Call */}
         <a
           href={`tel:${CLINIC_INFO.phone}`}
-          className="flex-1 min-h-[48px] py-2.5 px-2 bg-white hover:bg-mikael-slate-soft active:scale-95 text-mikael-slate-dark font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-xs border border-mikael-border transition-all"
+          className="flex-1 min-h-[48px] py-2.5 px-2 bg-white hover:bg-mikael-slate-soft active:scale-95 text-mikael-slate-dark font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-xs border border-mikael-border transition-all"
           aria-label="Direct Call Doctor"
         >
           <Phone className="w-3.5 h-3.5 text-mikael-teal" />
@@ -26,7 +26,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onOpenBooking 
           href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hi Dr. Afreen, I would like to book a dental consultation at Mikael Dental.')}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 min-h-[48px] py-2.5 px-2 bg-mikael-teal active:scale-95 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-md shadow-mikael-teal/20 transition-all"
+          className="flex-1 min-h-[48px] py-2.5 px-2 bg-mikael-teal active:scale-95 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-xs transition-all"
           aria-label="WhatsApp Doctor"
         >
           <MessageCircle className="w-3.5 h-3.5 fill-white/20" />
@@ -36,7 +36,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onOpenBooking 
         {/* Instant Booking Modal */}
         <button
           onClick={onOpenBooking}
-          className="flex-1 min-h-[48px] py-2.5 px-2 bg-mikael-slate-dark active:scale-95 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-xs cursor-pointer border border-mikael-slate transition-all"
+          className="flex-1 min-h-[48px] py-2.5 px-2 bg-mikael-slate-dark active:scale-95 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-xs cursor-pointer border border-mikael-slate transition-all"
         >
           <Calendar className="w-3.5 h-3.5 text-mikael-amber" />
           <span>Book Slot</span>

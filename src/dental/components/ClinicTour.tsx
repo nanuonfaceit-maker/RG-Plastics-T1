@@ -47,15 +47,14 @@ export const ClinicTour: React.FC = () => {
   const current = photos.find((p) => p.id === activePhoto) || photos[0];
 
   return (
-    <section id="clinic-tour" className="py-20 bg-mikael-linen border-t border-mikael-border">
+    <section id="clinic-tour" className="py-16 lg:py-24 bg-mikael-linen border-t border-mikael-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mikael-teal-soft border border-mikael-teal/20 text-xs font-bold text-mikael-teal uppercase tracking-wider">
-            <Eye className="w-3.5 h-3.5" />
-            <span>Step Inside Our Real Clinic</span>
-          </div>
+          <p className="text-xs font-bold tracking-widest uppercase text-mikael-teal font-mono">
+            02 / PHYSICAL PRACTICE & STERILIZATION
+          </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-mikael-slate-dark tracking-tight">
             Designed for calm. Equipped for clinical excellence.
           </h2>
@@ -65,19 +64,19 @@ export const ClinicTour: React.FC = () => {
         </div>
 
         {/* Tab navigation for spaces (horizontal swipeable on mobile) */}
-        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2 sm:gap-4 mb-8 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2 mb-8 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
           {photos.map((p) => (
             <button
               key={p.id}
               onClick={() => setActivePhoto(p.id)}
-              className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2 shrink-0 whitespace-nowrap min-h-[44px] ${
+              className={`px-4 sm:px-5 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2.5 shrink-0 whitespace-nowrap min-h-[44px] ${
                 activePhoto === p.id
-                  ? 'bg-mikael-slate-dark text-white shadow-md'
+                  ? 'bg-mikael-slate-dark text-white shadow-xs'
                   : 'bg-white text-mikael-slate hover:bg-mikael-slate-soft border border-mikael-border'
               }`}
             >
               <span>{p.name}</span>
-              <span className={`text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full ${
+              <span className={`text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md ${
                 activePhoto === p.id ? 'bg-mikael-teal text-white' : 'bg-mikael-slate-soft text-mikael-slate'
               }`}>
                 {p.badge}
@@ -87,11 +86,11 @@ export const ClinicTour: React.FC = () => {
         </div>
 
         {/* Interactive Tour Display Card */}
-        <div className="bg-white rounded-3xl p-4 sm:p-8 lg:p-10 shadow-xl border border-mikael-border grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <div className="bg-white rounded-2xl p-4 sm:p-8 lg:p-10 shadow-sm border border-slate-200/90 grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
           
           {/* Left: Authentic High-Res Clinic Photograph */}
           <div className="lg:col-span-7">
-            <div className="relative rounded-2xl overflow-hidden shadow-lg border border-mikael-border group aspect-[4/3] bg-mikael-slate-soft">
+            <div className="relative rounded-xl overflow-hidden shadow-xs border border-mikael-border group aspect-[4/3] bg-mikael-slate-soft">
               <img
                 src={current.photo.src}
                 alt={current.photo.alt}

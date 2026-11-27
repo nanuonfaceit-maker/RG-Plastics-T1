@@ -29,3 +29,4 @@ scratch/
 *.zip
 project/
 analysis/
+.vercel

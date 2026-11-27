@@ -37,19 +37,20 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mikael-teal-soft border border-mikael-teal/20 text-xs font-bold text-mikael-teal uppercase tracking-wider">
-            <Calculator className="w-3.5 h-3.5" />
-            Transparent Cost Estimator (Delhi NCR Benchmarks)
-          </div>
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <p className="text-xs font-bold tracking-widest uppercase text-mikael-teal font-mono">
+            04 / DELHI NCR INDICATIVE COST BENCHMARKS
+          </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-mikael-slate-dark tracking-tight">
             No surprise bills. Know indicative costs before your visit.
           </h2>
-          <p className="text-base sm:text-lg text-mikael-slate">
+          <p className="text-base sm:text-lg text-mikael-slate leading-relaxed">
             Inspired by transparent dental leaders, we provide realistic Delhi NCR market starting ranges. Final pricing is customized following an in-person clinical exam with Dr. Afreen.
           </p>
-          <div className="inline-block bg-mikael-amber-soft border border-mikael-amber/30 text-amber-900 text-xs px-3.5 py-1 rounded-full font-semibold">
-            * Sample indicative market rates for guidance only. Exact fee determined during clinical examination.
+          <div>
+            <span className="inline-block bg-mikael-linen border border-mikael-border text-mikael-slate text-xs px-3 py-1.5 rounded-lg font-medium">
+              * Indicative market rates for planning guidance. Exact fee determined during clinical examination.
+            </span>
           </div>
         </div>
 
@@ -59,10 +60,10 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[40px] ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[40px] ${
                 selectedCategory === cat
-                  ? 'bg-mikael-teal text-white shadow-sm'
-                  : 'bg-mikael-slate-soft text-mikael-slate hover:bg-mikael-slate-100'
+                  ? 'bg-mikael-teal text-white shadow-xs'
+                  : 'bg-mikael-slate-soft text-mikael-slate hover:bg-mikael-slate-100 border border-mikael-border'
               }`}
             >
               {cat}
@@ -81,10 +82,10 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
                 <div
                   key={item.id}
                   onClick={() => toggleItem(item.id)}
-                  className={`p-3.5 sm:p-5 rounded-2xl border-2 transition-all cursor-pointer flex items-start justify-between gap-3 sm:gap-4 ${
+                  className={`p-3.5 sm:p-4 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 sm:gap-4 ${
                     isSelected
                       ? 'border-mikael-teal bg-mikael-teal-soft/40 shadow-xs'
-                      : 'border-mikael-border bg-white hover:border-mikael-teal/40 hover:bg-mikael-slate-soft/30'
+                      : 'border-slate-200/90 bg-white hover:border-mikael-teal/40 hover:bg-mikael-slate-soft/30'
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
@@ -117,7 +118,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
                   </div>
 
                   <div className="text-right shrink-0">
-                    <div className="text-sm sm:text-base font-extrabold text-mikael-slate-dark">
+                    <div className="text-sm sm:text-base font-extrabold text-mikael-slate-dark font-mono">
                       {item.priceDisplay}
                     </div>
                     <span className="text-[10px] text-slate-400 font-medium block">
@@ -131,7 +132,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
 
           {/* Realtime Estimate Summary Card (5 cols) */}
           <div className="lg:col-span-5 sticky top-28">
-            <div className="bg-mikael-slate-dark text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-mikael-slate space-y-6">
+            <div className="bg-mikael-slate-dark text-white rounded-2xl p-6 sm:p-7 shadow-lg border border-mikael-slate space-y-6">
               
               <div className="border-b border-mikael-slate pb-5">
                 <div className="flex items-center justify-between text-xs text-mikael-teal font-bold uppercase tracking-wider">
@@ -143,9 +144,9 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
                     Clear all
                   </button>
                 </div>
-                <div className="text-3xl font-black text-white mt-2">
+                <div className="text-3xl font-black text-white mt-2 font-mono">
                   ₹{estimatedTotal.toLocaleString('en-IN')}
-                  <span className="text-xs text-slate-400 font-normal ml-2">approx. starting</span>
+                  <span className="text-xs text-slate-400 font-normal ml-2 font-sans">approx. starting</span>
                 </div>
                 <p className="text-xs text-slate-400 mt-1">
                   Final quote is confirmed following digital examination with Dr. Afreen.
@@ -173,7 +174,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
                 <button
                   onClick={handleSendToWhatsApp}
                   disabled={selectedItems.length === 0}
-                  className="w-full py-3.5 px-4 bg-mikael-teal hover:bg-mikael-teal-hover active:scale-98 disabled:opacity-50 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
+                  className="w-full min-h-[48px] py-3.5 px-4 bg-mikael-teal hover:bg-mikael-teal-hover active:scale-98 disabled:opacity-50 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Send Estimate to WhatsApp</span>
@@ -181,7 +182,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
 
                 <button
                   onClick={() => onOpenBooking(selectedCostObjects[0]?.name || 'General Consultation')}
-                  className="w-full py-3 px-4 bg-mikael-slate-700 hover:bg-mikael-slate-600 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 px-4 bg-mikael-slate-700 hover:bg-mikael-slate-600 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <span>Book Consultation for this Plan</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -202,18 +203,18 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
 
       {/* Mobile Floating Estimate Summary Bar (appears when procedures selected) */}
       {selectedItems.length > 0 && (
-        <div className="fixed bottom-16 inset-x-3 z-30 sm:hidden bg-mikael-slate-dark text-white p-3 rounded-2xl shadow-2xl border border-mikael-slate flex items-center justify-between gap-3 animate-in slide-in-from-bottom-4">
+        <div className="fixed bottom-20 inset-x-3 z-30 sm:hidden bg-mikael-slate-dark text-white p-3 rounded-xl shadow-2xl border border-mikael-slate flex items-center justify-between gap-3 animate-in slide-in-from-bottom-4">
           <div className="min-w-0">
             <div className="text-[10px] text-mikael-teal font-bold uppercase tracking-wider truncate">
               Est. Total ({selectedItems.length} selected)
             </div>
-            <div className="text-base font-extrabold text-white">
+            <div className="text-base font-extrabold text-white font-mono">
               ₹{estimatedTotal.toLocaleString('en-IN')}
             </div>
           </div>
           <button
             onClick={handleSendToWhatsApp}
-            className="min-h-[44px] px-3.5 py-2 bg-mikael-teal hover:bg-mikael-teal-hover text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95 transition-all shrink-0 cursor-pointer"
+            className="min-h-[44px] px-3.5 py-2 bg-mikael-teal hover:bg-mikael-teal-hover text-white text-xs font-bold rounded-lg flex items-center gap-1.5 shadow-xs active:scale-95 transition-all shrink-0 cursor-pointer"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>WhatsApp Est.</span>

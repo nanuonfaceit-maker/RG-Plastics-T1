@@ -12,19 +12,19 @@ export const EmergencyBanner: React.FC<EmergencyBannerProps> = ({ onOpenBooking 
   return (
     <section id="emergency" className="scroll-mt-24 py-8 bg-mikael-crimson-soft/70 border-y border-mikael-crimson/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl p-4 sm:p-8 shadow-sm border border-mikael-crimson/20">
+        <div className="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-mikael-crimson/25">
           
           {/* Header Row */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
             <div className="flex items-start gap-3.5 sm:gap-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-mikael-crimson-soft text-mikael-crimson flex items-center justify-center shrink-0 border border-mikael-crimson/30">
-                <HeartPulse className="w-5 h-5 sm:w-6 sm:h-6 animate-pulse" />
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-mikael-crimson-soft text-mikael-crimson flex items-center justify-center shrink-0 border border-mikael-crimson/30">
+                <HeartPulse className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-mikael-crimson bg-mikael-crimson-soft px-2.5 py-0.5 rounded-full border border-mikael-crimson/20">
+                <span className="text-xs font-bold tracking-widest uppercase text-mikael-crimson font-mono flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5" />
-                  Same-Day Acute Pain Care
-                </div>
+                  SAME-DAY ACUTE PAIN CARE
+                </span>
                 <h2 className="text-lg sm:text-2xl font-extrabold text-mikael-slate-dark leading-snug">
                   Experiencing Severe Tooth Pain or Dental Emergency?
                 </h2>
@@ -38,9 +38,9 @@ export const EmergencyBanner: React.FC<EmergencyBannerProps> = ({ onOpenBooking 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
               <a
                 href={`tel:${CLINIC_INFO.phone}`}
-                className="w-full sm:w-auto min-h-[48px] px-5 py-3.5 bg-mikael-crimson hover:bg-mikael-crimson-hover active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-mikael-crimson/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full sm:w-auto min-h-[48px] px-5 py-3.5 bg-mikael-crimson hover:bg-mikael-crimson-hover active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
-                <Phone className="w-4 h-4 animate-bounce" />
+                <Phone className="w-4 h-4" />
                 <span>Call Emergency: {CLINIC_INFO.phoneDisplay}</span>
               </a>
 
@@ -48,7 +48,7 @@ export const EmergencyBanner: React.FC<EmergencyBannerProps> = ({ onOpenBooking 
                 href={getEmergencyWhatsAppUrl('Acute toothache / severe dental pain')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[48px] px-5 py-3.5 bg-mikael-teal hover:bg-mikael-teal-hover active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-mikael-teal/20 flex items-center justify-center gap-2 transition-all"
+                className="w-full sm:w-auto min-h-[48px] px-5 py-3.5 bg-mikael-teal hover:bg-mikael-teal-hover active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>WhatsApp SOS</span>
@@ -56,7 +56,7 @@ export const EmergencyBanner: React.FC<EmergencyBannerProps> = ({ onOpenBooking 
 
               <button
                 onClick={() => setExpanded(!expanded)}
-                className="w-full sm:w-auto min-h-[44px] px-4 py-3 bg-mikael-slate-soft hover:bg-mikael-slate-100 text-mikael-slate-dark font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                className="w-full sm:w-auto min-h-[48px] px-4 py-3 bg-mikael-slate-soft hover:bg-mikael-slate-100 text-mikael-slate-dark font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-mikael-border"
               >
                 <span>{expanded ? 'Hide Triage Guide' : 'What to do right now?'}</span>
                 {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}

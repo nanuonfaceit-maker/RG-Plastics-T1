@@ -71,18 +71,18 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       
       {/* Modal Dialog Card (Bottom-Sheet on mobile, centered card on desktop) */}
       <div
-        className="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-2xl border-t sm:border border-mikael-border relative max-h-[92vh] overflow-y-auto pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:pb-8 animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200"
+        className="bg-white rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-8 shadow-2xl border-t sm:border border-slate-200/90 relative max-h-[92vh] overflow-y-auto pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:pb-8 animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-title"
       >
         {/* Mobile bottom-sheet indicator */}
-        <div className="w-12 h-1.5 bg-slate-300 rounded-full mx-auto mb-3 sm:hidden" />
+        <div className="w-12 h-1 bg-slate-300 rounded-full mx-auto mb-3 sm:hidden" />
 
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full text-mikael-slate hover:text-mikael-slate-dark hover:bg-mikael-slate-soft transition-colors cursor-pointer"
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-lg text-mikael-slate hover:text-mikael-slate-dark hover:bg-mikael-slate-soft transition-colors cursor-pointer"
           aria-label="Close booking modal"
         >
           <X className="w-5 h-5" />
@@ -92,15 +92,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           <div>
             {/* Header */}
             <div className="mb-5 sm:mb-6 space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-mikael-teal bg-mikael-teal-soft px-2.5 py-0.5 rounded-full border border-mikael-teal/20">
+              <span className="text-xs font-bold tracking-widest uppercase text-mikael-teal font-mono flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-mikael-teal" />
-                Reserve Your Doctor Slot
-              </div>
+                RESERVE YOUR DOCTOR SLOT
+              </span>
               <h2 id="booking-title" className="text-xl sm:text-2xl font-extrabold text-mikael-slate-dark">
                 Book Visit at Mikael Dental
               </h2>
               <p className="text-xs text-mikael-slate">
-                Dr. Afreen Fatima • Aram Nagar, Paharganj • Zero Booking Fee
+                Dr. Afreen Fatima • Aram Nagar, Paharganj • Zero Advance Fee
               </p>
             </div>
 

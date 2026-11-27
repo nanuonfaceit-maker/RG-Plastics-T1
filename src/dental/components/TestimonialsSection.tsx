@@ -10,20 +10,19 @@ export const TestimonialsSection: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mikael-teal-soft text-xs font-bold text-mikael-teal uppercase tracking-wider border border-mikael-teal/20">
-              <Star className="w-3.5 h-3.5 fill-mikael-amber text-mikael-amber" />
-              <span>Real Patient Feedback</span>
-            </div>
+            <p className="text-xs font-bold tracking-widest uppercase text-mikael-teal font-mono">
+              08 / VERIFIED PATIENT EXPERIENCES
+            </p>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-mikael-slate-dark tracking-tight">
               Trusted by 5,000+ patients across Delhi NCR.
             </h2>
-            <p className="text-sm sm:text-base text-mikael-slate max-w-2xl">
+            <p className="text-sm sm:text-base text-mikael-slate max-w-2xl leading-relaxed">
               Here is what patients say after experiencing Dr. Afreen's gentle, pain-free approach.
             </p>
           </div>
 
-          <div className="flex items-center gap-4 bg-mikael-slate-dark text-white p-4 rounded-2xl border border-mikael-slate shrink-0">
-            <div className="text-3xl font-black text-white">4.9</div>
+          <div className="flex items-center gap-4 bg-mikael-slate-dark text-white p-4 rounded-xl border border-mikael-slate shrink-0">
+            <div className="text-3xl font-black text-white font-mono">4.9</div>
             <div>
               <div className="flex text-mikael-amber">
                 {[...Array(5)].map((_, i) => (
@@ -42,7 +41,7 @@ export const TestimonialsSection: React.FC = () => {
           {TESTIMONIALS.map((review) => (
             <div
               key={review.id}
-              className="bg-white rounded-3xl p-5 sm:p-6 border border-mikael-border shadow-xs hover:shadow-lg transition-all flex flex-col justify-between space-y-4 relative"
+              className="bg-white rounded-xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-mikael-teal/40 transition-all flex flex-col justify-between space-y-4 relative"
             >
               <div className="space-y-3">
                 {/* Top star row */}
@@ -93,7 +92,7 @@ export const TestimonialsSection: React.FC = () => {
             href={CLINIC_INFO.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 text-xs font-bold text-mikael-teal-800 hover:text-mikael-teal bg-mikael-teal-soft hover:bg-mikael-teal/15 px-6 py-3 rounded-xl transition-colors border border-mikael-teal/30 min-h-[48px]"
+            className="inline-flex items-center justify-center gap-2 text-xs font-bold text-mikael-teal-800 hover:text-mikael-teal bg-mikael-teal-soft hover:bg-mikael-teal/15 px-6 py-3 rounded-lg transition-colors border border-mikael-teal/30 min-h-[48px]"
           >
             <span>Read all 150+ reviews on Google Maps</span>
             <ExternalLink className="w-3.5 h-3.5" />
