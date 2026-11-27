@@ -92,15 +92,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           <div>
             {/* Header */}
             <div className="mb-5 sm:mb-6 space-y-1">
-              <span className="text-xs font-bold tracking-widest uppercase text-mikael-teal font-mono flex items-center gap-1.5">
+              <span className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-mikael-teal" />
-                RESERVE YOUR DOCTOR SLOT
+                PATIENT RESERVATION · CENTRAL DELHI
               </span>
-              <h2 id="booking-title" className="text-xl sm:text-2xl font-extrabold text-mikael-slate-dark">
-                Book Visit at Mikael Dental
+              <h2 id="booking-title" className="text-xl sm:text-2xl font-serif text-mikael-slate-dark">
+                Reserve Consultation at Mikael Dental
               </h2>
               <p className="text-xs text-mikael-slate">
-                Dr. Afreen Fatima • Aram Nagar, Paharganj • Zero Advance Fee
+                Dr. Afreen Fatima • Aram Nagar, Paharganj • No Advance Deposit Required
               </p>
             </div>
 

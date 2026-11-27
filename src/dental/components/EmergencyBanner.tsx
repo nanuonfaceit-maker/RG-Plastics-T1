@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertCircle, Phone, MessageCircle, ChevronDown, ChevronUp, Clock, ShieldAlert, HeartPulse } from 'lucide-react';
+import { Phone, MessageCircle, ChevronDown, ChevronUp, Clock, AlertTriangle, ShieldCheck } from 'lucide-react';
 import { CLINIC_INFO, EMERGENCY_STEPS, getEmergencyWhatsAppUrl } from '../dentalData';
 
 interface EmergencyBannerProps {
@@ -10,98 +10,95 @@ export const EmergencyBanner: React.FC<EmergencyBannerProps> = ({ onOpenBooking 
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <section id="emergency" className="scroll-mt-24 py-8 bg-mikael-crimson-soft/70 border-y border-mikael-crimson/20">
+    <section id="emergency" className="scroll-mt-24 py-8 bg-[#FBF6F4] border-y border-[#F0D5CE]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-mikael-crimson/25">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           
-          {/* Header Row */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
-            <div className="flex items-start gap-3.5 sm:gap-4">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-mikael-crimson-soft text-mikael-crimson flex items-center justify-center shrink-0 border border-mikael-crimson/30">
-                <HeartPulse className="w-5 h-5 sm:w-6 sm:h-6" />
-              </div>
-              <div className="space-y-1">
-                <span className="text-xs font-bold tracking-widest uppercase text-mikael-crimson font-mono flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5" />
-                  SAME-DAY ACUTE PAIN CARE
-                </span>
-                <h2 className="text-lg sm:text-2xl font-extrabold text-mikael-slate-dark leading-snug">
-                  Experiencing Severe Tooth Pain or Dental Emergency?
-                </h2>
-                <p className="text-xs sm:text-sm text-mikael-slate max-w-2xl leading-relaxed">
-                  Do not wait in agony. We reserve dedicated emergency relief slots daily for throbbing nerve pain, broken teeth, and acute facial swelling in Central Delhi.
-                </p>
-              </div>
+          {/* Clinical Triage Heading */}
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#FBEAE6] text-[#A63C2C] text-[11px] font-bold tracking-wider uppercase">
+              <span className="w-2 h-2 rounded-full bg-[#A63C2C] animate-pulse" />
+              <span>Same-Day Acute Pain Triage · Central Delhi</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-serif text-mikael-slate-dark tracking-tight leading-snug">
+              Severe toothache, broken tooth, or dental emergency?
+            </h2>
+            <p className="text-xs sm:text-sm text-mikael-slate leading-relaxed">
+              We reserve emergency relief appointments every day in Paharganj for throbbing nerve pain, swelling, and acute dental trauma. No prolonged waiting.
+            </p>
+          </div>
+
+          {/* Action Triggers */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
+            <a
+              href={`tel:${CLINIC_INFO.phone}`}
+              className="min-h-[48px] px-5 py-3 bg-[#A63C2C] hover:bg-[#8F3224] active:scale-98 text-white font-bold text-xs sm:text-sm rounded-lg shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+            >
+              <Phone className="w-4 h-4" />
+              <span>Call Emergency: {CLINIC_INFO.phoneDisplay}</span>
+            </a>
+
+            <a
+              href={getEmergencyWhatsAppUrl('Acute toothache / severe dental pain')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[48px] px-5 py-3 bg-mikael-teal hover:bg-mikael-teal-hover active:scale-98 text-white font-bold text-xs sm:text-sm rounded-lg shadow-xs flex items-center justify-center gap-2 transition-all"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp SOS</span>
+            </a>
+
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className="min-h-[48px] px-4 py-3 bg-white hover:bg-slate-50 text-mikael-slate-dark font-medium text-xs rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-[#E8C5BC]"
+            >
+              <span>{expanded ? 'Close First-Aid Steps' : 'First-Aid Guide'}</span>
+              {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
+          </div>
+
+        </div>
+
+        {/* Expandable Clinical First-Aid Accordion */}
+        {expanded && (
+          <div className="mt-8 pt-6 border-t border-[#E8C5BC]/70 animate-in fade-in-50 duration-200">
+            <div className="flex items-center gap-2 mb-4 text-xs font-bold uppercase tracking-wider text-mikael-slate-dark">
+              <AlertTriangle className="w-4 h-4 text-[#A63C2C]" />
+              <span>Immediate Clinical First-Aid Protocols (While En Route)</span>
             </div>
 
-            {/* Emergency Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
-              <a
-                href={`tel:${CLINIC_INFO.phone}`}
-                className="w-full sm:w-auto min-h-[48px] px-5 py-3.5 bg-mikael-crimson hover:bg-mikael-crimson-hover active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call Emergency: {CLINIC_INFO.phoneDisplay}</span>
-              </a>
+            <div className="grid md:grid-cols-3 gap-4">
+              {EMERGENCY_STEPS.map((item) => (
+                <div key={item.step} className="bg-white p-4 sm:p-5 rounded-xl border border-[#E8C5BC]/60 space-y-2">
+                  <div className="flex items-center gap-2 text-mikael-slate-dark font-bold text-sm">
+                    <span className="w-6 h-6 rounded-md bg-[#FBEAE6] text-[#A63C2C] flex items-center justify-center text-xs font-bold font-mono">
+                      {item.step}
+                    </span>
+                    <span>{item.title}</span>
+                  </div>
+                  <p className="text-xs text-mikael-slate leading-relaxed">
+                    {item.instruction}
+                  </p>
+                </div>
+              ))}
+            </div>
 
-              <a
-                href={getEmergencyWhatsAppUrl('Acute toothache / severe dental pain')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[48px] px-5 py-3.5 bg-mikael-teal hover:bg-mikael-teal-hover active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp SOS</span>
-              </a>
-
+            <div className="mt-5 p-4 rounded-xl bg-white border border-[#E8C5BC] flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="text-xs text-mikael-slate">
+                <span className="font-bold text-mikael-slate-dark">Clinic Location:</span> {CLINIC_INFO.address} (Near RK Ashram Marg Metro)
+              </div>
               <button
-                onClick={() => setExpanded(!expanded)}
-                className="w-full sm:w-auto min-h-[48px] px-4 py-3 bg-mikael-slate-soft hover:bg-mikael-slate-100 text-mikael-slate-dark font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-mikael-border"
+                onClick={() => onOpenBooking('Dental Emergency / Severe Toothache')}
+                className="min-h-[42px] px-5 py-2.5 bg-mikael-slate-dark hover:bg-black text-white text-xs font-bold rounded-lg transition-all cursor-pointer shrink-0"
               >
-                <span>{expanded ? 'Hide Triage Guide' : 'What to do right now?'}</span>
-                {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                Reserve Urgent Relief Slot
               </button>
             </div>
           </div>
+        )}
 
-          {/* Expandable Late-Night / Urgent First-Aid Triage Guide */}
-          {expanded && (
-            <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-mikael-border animate-in fade-in-50 duration-200">
-              <div className="text-xs font-bold uppercase tracking-wider text-mikael-slate mb-4">
-                Immediate First-Aid Protocols (Until you reach our clinic)
-              </div>
-              <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
-                {EMERGENCY_STEPS.map((item) => (
-                  <div key={item.step} className="bg-mikael-amber-soft p-4 sm:p-5 rounded-2xl border border-mikael-amber/30 space-y-2">
-                    <div className="flex items-center gap-2 text-amber-900 font-black text-sm">
-                      <span className="w-6 h-6 rounded-lg bg-mikael-amber text-slate-900 flex items-center justify-center text-xs font-bold">
-                        {item.step}
-                      </span>
-                      <span>{item.title}</span>
-                    </div>
-                    <p className="text-xs text-mikael-slate leading-relaxed">
-                      {item.instruction}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 flex flex-col sm:flex-row items-center justify-between bg-mikael-slate-dark text-white p-4 rounded-2xl gap-3 sm:gap-4">
-                <div className="text-xs text-slate-300">
-                  <strong className="text-white">Clinic Address:</strong> {CLINIC_INFO.address}
-                </div>
-                <button
-                  onClick={() => onOpenBooking('Dental Emergency / Severe Toothache')}
-                  className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-mikael-amber hover:bg-mikael-amber/90 text-mikael-slate-dark font-bold text-xs rounded-xl transition-colors cursor-pointer shrink-0"
-                >
-                  Reserve Priority Pain Slot
-                </button>
-              </div>
-            </div>
-          )}
-
-        </div>
       </div>
     </section>
   );
 };
+

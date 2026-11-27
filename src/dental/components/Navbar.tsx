@@ -69,33 +69,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-mikael-border shadow-xs transition-all">
         {/* Top micro-announcement bar (tablet & desktop) */}
-        <div className="bg-mikael-slate-dark text-slate-200 text-xs px-4 py-2 hidden md:block">
+        <div className="bg-mikael-slate-dark text-slate-300 text-[11px] px-4 py-2 hidden md:block border-b border-mikael-slate-800">
           <div className="max-w-7xl mx-auto flex justify-between items-center">
-            <div className="flex items-center gap-6">
-              <span className="flex items-center gap-2 font-medium text-emerald-300">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-                </span>
-                Open Today: 10:00 AM – 9:00 PM
+            <div className="flex items-center gap-5">
+              <span className="flex items-center gap-2 font-medium text-slate-200">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>Open Today: 10:00 AM – 9:00 PM</span>
               </span>
-              <span className="flex items-center gap-1.5 text-slate-300 text-[11px] lg:text-xs">
+              <span className="text-slate-500">•</span>
+              <span className="flex items-center gap-1.5 text-slate-300">
                 <MapPin className="w-3.5 h-3.5 text-mikael-teal shrink-0" />
-                Aram Nagar, Paharganj, New Delhi (Near Mezban Restaurant)
+                <span>Babu Ram Solanki Marg, Aram Nagar, Paharganj (Near Mezban Restaurant)</span>
               </span>
             </div>
 
-            <div className="flex items-center gap-4 text-xs">
+            <div className="flex items-center gap-4 text-[11px]">
               <button
                 onClick={onOpenEmergency}
-                className="text-mikael-crimson hover:text-red-400 font-bold underline underline-offset-2 flex items-center gap-1 cursor-pointer"
+                className="text-red-300 hover:text-red-200 font-semibold underline underline-offset-4 flex items-center gap-1 cursor-pointer"
               >
                 24/7 Acute Toothache Support
               </button>
-              <span className="text-slate-600">|</span>
-              <span className="flex items-center gap-1 text-slate-300 font-medium text-[11px] lg:text-xs">
+              <span className="text-slate-600">•</span>
+              <span className="flex items-center gap-1 text-slate-300 font-medium">
                 <ShieldCheck className="w-3.5 h-3.5 text-mikael-teal shrink-0" />
-                Class B Sterilized Operatory
+                <span>Class B Autoclave Sterilization</span>
               </span>
             </div>
           </div>
@@ -103,37 +101,39 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
 
         {/* Main navigation */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16 sm:h-20">
+          <div className="flex justify-between items-center h-18 sm:h-20">
             {/* Logo & Clinical Brand */}
             <a
               href="#"
               onClick={(e) => handleNavClick(e, '#')}
-              className="flex items-center gap-2.5 sm:gap-3 group shrink-0"
+              className="flex items-center gap-3 group shrink-0"
             >
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-mikael-slate-dark flex items-center justify-center text-white border border-mikael-slate group-hover:bg-mikael-teal transition-colors">
-                <span className="font-extrabold text-base sm:text-lg tracking-tight font-mono">MD</span>
+              <div className="w-10 h-10 rounded-lg bg-mikael-slate-dark text-white flex items-center justify-center font-serif text-lg font-bold border border-mikael-slate group-hover:border-mikael-teal transition-colors">
+                M
               </div>
-              <div>
-                <div className="font-extrabold text-base sm:text-xl tracking-tight text-mikael-slate-dark flex items-center gap-2">
-                  <span>Mikael Dental</span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-mikael-teal border-l border-slate-300 pl-2">
+              <div className="flex flex-col">
+                <div className="flex items-center gap-2">
+                  <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-mikael-slate-dark">
+                    Mikael Dental
+                  </span>
+                  <span className="text-[10px] font-mono tracking-widest uppercase text-mikael-teal px-1.5 py-0.5 bg-mikael-teal-soft border border-mikael-teal/20 rounded-xs">
                     Paharganj
                   </span>
                 </div>
-                <p className="text-[11px] sm:text-xs text-mikael-slate font-medium truncate max-w-[190px] xs:max-w-[240px] sm:max-w-none">
-                  Painless & Gentle Dental Care • Since 2018
-                </p>
+                <span className="text-[11px] text-mikael-slate font-medium">
+                  Dr. Afreen Fatima • Established 2018
+                </span>
               </div>
             </a>
 
             {/* Desktop Nav Links (Visible on lg: 1024px+) */}
-            <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-mikael-slate">
+            <nav className="hidden lg:flex items-center gap-7 text-xs font-semibold tracking-wider uppercase text-mikael-slate-dark">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="hover:text-mikael-teal transition-colors py-2 relative hover:after:w-full after:w-0 after:h-0.5 after:bg-mikael-teal after:absolute after:bottom-0 after:left-0 after:transition-all"
+                  className="hover:text-mikael-teal transition-colors py-1 relative hover:after:w-full after:w-0 after:h-0.5 after:bg-mikael-teal after:absolute after:bottom-0 after:left-0 after:transition-all"
                 >
                   {link.label}
                 </a>
@@ -144,19 +144,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
             <div className="hidden sm:flex items-center gap-2.5">
               <a
                 href={`tel:${CLINIC_INFO.phone}`}
-                className="flex items-center gap-2 px-3.5 py-2 text-xs lg:text-sm font-semibold text-mikael-slate-dark hover:text-mikael-teal hover:bg-mikael-slate-soft rounded-lg transition-all border border-mikael-border"
+                className="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-mikael-slate-dark hover:text-mikael-teal hover:bg-mikael-slate-soft rounded-md transition-all border border-mikael-border"
                 title="Direct Phone Call"
               >
                 <Phone className="w-3.5 h-3.5 text-mikael-teal" />
                 <span className="hidden xl:inline">{CLINIC_INFO.phoneDisplay}</span>
-                <span className="xl:hidden">Call Clinic</span>
+                <span className="xl:hidden">Call</span>
               </a>
 
               <a
                 href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hi Dr. Afreen, I would like to consult about dental treatment at Mikael Dental.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3.5 py-2 text-xs lg:text-sm font-semibold text-mikael-teal-800 bg-mikael-teal-soft hover:bg-mikael-teal/15 rounded-lg transition-all border border-mikael-teal/30"
+                className="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-mikael-teal-800 bg-mikael-teal-soft hover:bg-mikael-teal/15 rounded-md transition-all border border-mikael-teal/30"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-mikael-teal" />
                 <span>WhatsApp</span>
@@ -164,7 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
 
               <button
                 onClick={() => onOpenBooking()}
-                className="hidden md:flex items-center gap-2 px-4 py-2.5 text-xs lg:text-sm font-bold text-white bg-mikael-teal hover:bg-mikael-teal-hover active:scale-95 rounded-lg shadow-sm transition-all cursor-pointer"
+                className="hidden md:flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-mikael-teal hover:bg-mikael-teal-hover active:scale-95 rounded-md shadow-xs transition-all cursor-pointer"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Book Visit</span>

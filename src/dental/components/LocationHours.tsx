@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Clock, Phone, Navigation, Train, Car, Calendar, ExternalLink } from 'lucide-react';
+import { MapPin, Clock, Phone, Navigation, Train, Car, ExternalLink } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
 
 interface LocationHoursProps {
@@ -8,52 +8,52 @@ interface LocationHoursProps {
 
 export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) => {
   return (
-    <section id="location" className="scroll-mt-24 py-16 lg:py-24 bg-mikael-slate-dark text-white">
+    <section id="location" className="scroll-mt-24 py-20 lg:py-28 bg-[#182026] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <p className="text-xs font-bold tracking-widest uppercase text-mikael-teal font-mono">
-            09 / CENTRAL DELHI CLINIC LOCATION & TRANSIT
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+          <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
+            PATIENT ARRIVAL & CLINIC LOCATION
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Easy to find in Paharganj. 5 minutes from RK Ashram & New Delhi Metro.
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-white tracking-tight">
+            Centrally located in Paharganj. 5 minutes from Metro.
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Conveniently situated in Central Delhi with accessible transit links, dedicated late evening hours till 9:00 PM for working professionals, and same-day priority slots.
+          <p className="text-sm sm:text-base text-stone-300 leading-relaxed max-w-2xl mx-auto">
+            Conveniently accessible across Central Delhi with evening hours until 9:00 PM for working professionals, and same-day emergency relief.
           </p>
         </div>
 
         {/* 2-Column Grid */}
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Address, Hours, Transit */}
           <div className="lg:col-span-6 space-y-6">
             
             {/* Address Card */}
-            <div className="bg-white/5 p-5 sm:p-6 rounded-xl border border-white/10 space-y-4">
+            <div className="bg-[#242D34] p-6 rounded-2xl border border-slate-700/80 space-y-4">
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-lg bg-mikael-teal/20 text-mikael-teal flex items-center justify-center shrink-0 border border-mikael-teal/30">
+                <div className="w-10 h-10 rounded-lg bg-mikael-teal/15 text-mikael-teal flex items-center justify-center shrink-0 border border-mikael-teal/30">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xs uppercase tracking-wider font-bold text-mikael-amber">Clinic Address (Aram Nagar)</div>
-                  <h3 className="text-base sm:text-lg font-bold text-white">Mikael Dental Clinic</h3>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  <div className="text-[10px] uppercase tracking-wider font-bold text-amber-400">Clinic Address</div>
+                  <h3 className="text-lg font-serif font-normal text-white">Mikael Dental Clinic</h3>
+                  <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
                     {CLINIC_INFO.address}
                   </p>
-                  <p className="text-xs text-mikael-teal pt-1 font-medium">
+                  <p className="text-xs text-mikael-teal pt-0.5">
                     Landmark: {CLINIC_INFO.landmark}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row gap-3">
                 <a
                   href={CLINIC_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-[48px] px-5 py-3 bg-mikael-teal hover:bg-mikael-teal-hover active:scale-98 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="min-h-[46px] px-5 py-2.5 bg-mikael-teal hover:bg-mikael-teal-hover text-white font-bold text-xs rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Get Driving Directions</span>
@@ -62,7 +62,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
 
                 <a
                   href={`tel:${CLINIC_INFO.phone}`}
-                  className="w-full sm:w-auto min-h-[48px] px-5 py-3 bg-white/10 hover:bg-white/20 active:scale-98 text-white font-semibold text-xs rounded-lg flex items-center justify-center gap-2 border border-white/15 transition-colors"
+                  className="min-h-[46px] px-5 py-2.5 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs rounded-lg flex items-center justify-center gap-2 border border-white/15 transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-mikael-teal" />
                   <span>Call {CLINIC_INFO.phoneDisplay}</span>
@@ -71,52 +71,52 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
             </div>
 
             {/* Operating Hours Card */}
-            <div className="bg-white/5 p-5 sm:p-6 rounded-xl border border-white/10 space-y-4">
+            <div className="bg-[#242D34] p-6 rounded-2xl border border-slate-700/80 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-mikael-teal/20 text-mikael-teal flex items-center justify-center shrink-0">
-                  <Clock className="w-5 h-5" />
+                <div className="w-9 h-9 rounded-lg bg-mikael-teal/15 text-mikael-teal flex items-center justify-center shrink-0">
+                  <Clock className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-wider font-bold text-mikael-teal">Consultation Timings</div>
-                  <div className="text-sm font-bold text-white">Open 7 Days a Week</div>
+                  <div className="text-[10px] uppercase tracking-wider font-bold text-mikael-teal">Consultation Timings</div>
+                  <div className="text-sm font-semibold text-white">Open 7 Days a Week</div>
                 </div>
               </div>
 
               <div className="space-y-2 pt-1 text-xs">
-                <div className="flex justify-between items-center py-2 border-b border-white/10">
-                  <span className="text-slate-300 font-medium">Monday – Saturday:</span>
-                  <span className="font-bold text-white bg-white/10 px-2.5 py-1 rounded-md font-mono">10:00 AM – 9:00 PM</span>
+                <div className="flex justify-between items-center py-2 border-b border-slate-700">
+                  <span className="text-stone-300">Monday – Saturday:</span>
+                  <span className="font-bold text-white bg-white/10 px-2.5 py-1 rounded font-mono">10:00 AM – 9:00 PM</span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-white/10">
-                  <span className="text-slate-300 font-medium">Sunday:</span>
-                  <span className="font-bold text-mikael-amber bg-mikael-amber/10 px-2.5 py-1 rounded-md border border-mikael-amber/20 font-mono">10:00 AM – 5:00 PM</span>
+                <div className="flex justify-between items-center py-2 border-b border-slate-700">
+                  <span className="text-stone-300">Sunday:</span>
+                  <span className="font-bold text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded border border-amber-400/20 font-mono">10:00 AM – 5:00 PM</span>
                 </div>
                 <div className="flex justify-between items-center py-2">
-                  <span className="text-slate-300 font-medium">Acute Emergencies:</span>
-                  <span className="font-semibold text-emerald-300">24/7 On-Call Assistance</span>
+                  <span className="text-stone-300">Acute Toothache Care:</span>
+                  <span className="font-semibold text-emerald-400">Same-Day Priority Slots</span>
                 </div>
               </div>
             </div>
 
             {/* Metro & Transit Guide */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              <div className="bg-white/5 p-4 rounded-xl border border-white/10 flex items-start gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="bg-[#242D34] p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
                 <Train className="w-5 h-5 text-mikael-teal shrink-0 mt-0.5" />
                 <div>
                   <div className="text-xs font-bold text-white">Nearby Metro Stations</div>
-                  <p className="text-[11px] text-slate-300 mt-0.5">
+                  <p className="text-[11px] text-stone-300 mt-0.5">
                     RK Ashram Marg (Blue Line) - 5 mins<br />
                     New Delhi Railway Metro (Yellow Line) - 7 mins
                   </p>
                 </div>
               </div>
 
-              <div className="bg-white/5 p-4 rounded-xl border border-white/10 flex items-start gap-3">
+              <div className="bg-[#242D34] p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
                 <Car className="w-5 h-5 text-mikael-teal shrink-0 mt-0.5" />
                 <div>
                   <div className="text-xs font-bold text-white">Parking & Drop-Off</div>
-                  <p className="text-[11px] text-slate-300 mt-0.5">
-                    Quick patient drop-off right outside clinic entrance on Babu Ram Solanki Marg.
+                  <p className="text-[11px] text-stone-300 mt-0.5">
+                    Quick patient drop-off directly outside clinic entrance on Babu Ram Solanki Marg.
                   </p>
                 </div>
               </div>
@@ -126,8 +126,8 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
 
           {/* Right Column: Google Maps Interactive Embed Card */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="bg-white/5 p-3.5 sm:p-4 rounded-xl border border-white/10 overflow-hidden shadow-xl">
-              <div className="aspect-[4/3] sm:aspect-video lg:aspect-[4/3] rounded-lg overflow-hidden bg-slate-800 relative">
+            <div className="bg-[#242D34] p-4 rounded-2xl border border-slate-700/80 overflow-hidden shadow-xl">
+              <div className="aspect-[4/3] rounded-xl overflow-hidden bg-slate-800 relative">
                 <iframe
                   title="Mikael Dental Clinic Google Map"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.782845607311!2d77.2085734!3d28.6362846!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd39578819ab%3A0xe5aa6333dd49b777!2sPaharganj%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1711000000000!5m2!1sen!2sin"
@@ -138,9 +138,9 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
                 />
               </div>
 
-              <div className="p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div className="text-xs text-slate-300 text-center sm:text-left">
-                  <span className="font-bold text-white">Visiting for the first time?</span> Call our front desk if you need landmark guidance.
+              <div className="p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="text-xs text-stone-300 text-center sm:text-left">
+                  <span className="font-semibold text-white">Visiting for the first time?</span> Call our desk if you need immediate landmark directions.
                 </div>
                 <button
                   onClick={onOpenBooking}
@@ -158,3 +158,4 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
     </section>
   );
 };
+

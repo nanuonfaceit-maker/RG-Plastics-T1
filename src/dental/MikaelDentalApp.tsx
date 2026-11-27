@@ -127,17 +127,17 @@ export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTall
             {/* Brand column */}
             <div className="space-y-3 md:col-span-1">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-mikael-teal flex items-center justify-center text-white font-bold text-sm">
+                <div className="w-8 h-8 rounded-lg bg-mikael-teal flex items-center justify-center text-white font-bold text-xs tracking-wider">
                   MD
                 </div>
-                <div className="text-base font-extrabold text-white">Mikael Dental</div>
+                <div className="text-lg font-serif tracking-tight text-white font-normal">Mikael Dental</div>
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Painless, anxiety-free dental care led by Dr. Afreen Fatima in Central Delhi. Certified sterilization and transparent pricing.
+              <p className="text-xs text-stone-400 leading-relaxed">
+                Painless, anxiety-free dental care led by Dr. Afreen Fatima in Central Delhi. Certified Class-B autoclave sterilization and transparent pricing.
               </p>
               <div className="pt-1 flex items-center gap-2 text-mikael-teal font-semibold text-[11px]">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Class B Autoclave Sterilization</span>
+                <span>Class-B Hospital Autoclave</span>
               </div>
             </div>
 

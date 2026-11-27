@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, ShieldCheck, HeartHandshake, CheckCircle2, Calendar, MessageCircle, Star } from 'lucide-react';
+import { Calendar, MessageCircle, ShieldCheck, HeartHandshake, Sparkles, Star } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
 
 interface DoctorProfileProps {
@@ -8,131 +8,122 @@ interface DoctorProfileProps {
 
 export const DoctorProfile: React.FC<DoctorProfileProps> = ({ onOpenBooking }) => {
   return (
-    <section id="doctor" className="scroll-mt-24 py-16 lg:py-24 bg-white">
+    <section id="doctor" className="scroll-mt-24 py-20 lg:py-28 bg-[#FAF7F2] border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="bg-gradient-to-br from-mikael-slate-dark via-mikael-slate-900 to-mikael-charcoal text-white rounded-2xl p-5 sm:p-10 lg:p-14 shadow-xl border border-slate-700/80 overflow-hidden relative">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
-            
-            {/* Left Doctor Image & Credential Card */}
-            <div className="lg:col-span-5">
-              <div className="bg-white/10 backdrop-blur-md p-3.5 sm:p-4 rounded-xl border border-white/20 shadow-lg max-w-sm mx-auto">
-                <div className="aspect-[3/4] rounded-lg overflow-hidden bg-mikael-slate-dark relative">
-                  <img
-                    src="https://mikaeldental.in/wp-content/uploads/2025/02/Website-Mainpage-Image.webp"
-                    alt="Dr. Afreen Fatima at Mikael Dental Clinic Paharganj"
-                    className="w-full h-full object-cover object-top"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/clinic/treatment_room.png';
-                    }}
-                  />
-                  <div className="absolute bottom-3 left-3 right-3 bg-mikael-charcoal/90 backdrop-blur-md p-3.5 rounded-lg border border-white/15">
-                    <div className="text-sm font-bold text-white">{CLINIC_INFO.doctorName}</div>
-                    <div className="text-[11px] text-mikael-teal">{CLINIC_INFO.doctorTitle}</div>
-                    <div className="text-[10px] text-slate-300 mt-0.5">Established Practice • Aram Nagar, Paharganj</div>
-                  </div>
+          {/* Left Column: Dignified Portrait & Clinical Credentials */}
+          <div className="lg:col-span-5">
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200/90 shadow-sm max-w-md mx-auto">
+              <div className="aspect-[3/4] rounded-xl overflow-hidden bg-stone-100 relative shadow-inner">
+                <img
+                  src="https://mikaeldental.in/wp-content/uploads/2025/02/Website-Mainpage-Image.webp"
+                  alt="Dr. Afreen Fatima at Mikael Dental Clinic Paharganj"
+                  className="w-full h-full object-cover object-top"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = '/clinic/treatment_room.png';
+                  }}
+                />
+                <div className="absolute inset-x-3 bottom-3 bg-stone-900/85 backdrop-blur-md p-3.5 rounded-lg border border-white/10 text-white">
+                  <div className="text-base font-serif font-normal">{CLINIC_INFO.doctorName}</div>
+                  <div className="text-xs text-mikael-teal font-medium">{CLINIC_INFO.doctorTitle}</div>
+                  <div className="text-[10px] text-stone-300 mt-0.5">Aram Nagar, Paharganj · Central Delhi</div>
                 </div>
+              </div>
 
-                <div className="pt-4 flex items-center justify-around text-center text-xs gap-1">
-                  <div>
-                    <div className="font-extrabold text-base text-mikael-teal font-mono">10+</div>
-                    <div className="text-[10px] text-slate-300">Years Practice</div>
-                  </div>
-                  <div className="w-px h-6 bg-white/20" />
-                  <div>
-                    <div className="font-extrabold text-base text-mikael-amber font-mono">Since 2018</div>
-                    <div className="text-[10px] text-slate-300">Central Delhi</div>
-                  </div>
-                  <div className="w-px h-6 bg-white/20" />
-                  <div>
-                    <div className="font-extrabold text-base text-mikael-amber font-mono">4.9 ★</div>
-                    <div className="text-[10px] text-slate-300">Google Reviews</div>
-                  </div>
+              {/* Verified Metrics Strip */}
+              <div className="pt-5 grid grid-cols-3 divide-x divide-stone-200 text-center text-xs">
+                <div className="px-2">
+                  <div className="font-serif text-lg font-bold text-mikael-slate-dark">10+</div>
+                  <div className="text-[10px] text-stone-500 uppercase tracking-wide">Years Exp.</div>
+                </div>
+                <div className="px-2">
+                  <div className="font-serif text-lg font-bold text-mikael-slate-dark">5,000+</div>
+                  <div className="text-[10px] text-stone-500 uppercase tracking-wide">Smiles Cared</div>
+                </div>
+                <div className="px-2">
+                  <div className="font-serif text-lg font-bold text-mikael-teal">4.9 ★</div>
+                  <div className="text-[10px] text-stone-500 uppercase tracking-wide">150+ Reviews</div>
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Right Biography & Principles */}
-            <div className="lg:col-span-7 space-y-6">
-              
-              <p className="text-xs font-bold tracking-widest uppercase text-mikael-teal font-mono">
-                06 / CLINICAL LEADERSHIP & GENTLE PRACTICE
+          {/* Right Column: Editorial Narrative & Clinical Commitments */}
+          <div className="lg:col-span-7 space-y-6">
+            
+            <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
+              CLINICAL LEADERSHIP & GENTLE PRACTICE
+            </p>
+
+            <div className="space-y-4">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-mikael-slate-dark font-normal tracking-tight leading-tight">
+                "Dental care should relieve anxiety, not cause it."
+              </h2>
+              <p className="text-sm sm:text-base text-mikael-slate leading-relaxed">
+                With over a decade of clinical experience in Central Delhi, Dr. Afreen Fatima founded Mikael Dental with one core mission: to eliminate the fear associated with dental visits. Every treatment—from simple fillings to single-sitting microscopic root canals and implant restorations—is performed with patience, meticulous micro-anesthesia, and complete honesty.
               </p>
+            </div>
 
-              <div className="space-y-3">
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                  "Dental care should relieve anxiety, not cause it."
-                </h2>
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  With over a decade of clinical experience in Central Delhi, Dr. Afreen Fatima founded Mikael Dental with one core mission: to eliminate the fear associated with dental chairs. Every treatment—from simple fillings to complex single-sitting root canals and implant restorations—is performed with patience, meticulous anesthesia, and total transparency.
+            {/* 4 Pillars Grid (Architectural dividing lines) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-3 border-t border-stone-200">
+              <div className="space-y-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-mikael-slate-dark block">
+                  Micro-Anesthesia Protocol
+                </span>
+                <p className="text-xs text-mikael-slate leading-relaxed">
+                  Ultra-fine computerized micro-needles and pre-numbing topical gels ensure you barely feel the anesthesia.
                 </p>
               </div>
 
-              {/* 4 Pillars Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-                <div className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1.5">
-                  <div className="flex items-center gap-2 text-mikael-teal font-bold text-xs uppercase tracking-wider">
-                    <HeartHandshake className="w-4 h-4" />
-                    Painless Numbing Protocol
-                  </div>
-                  <p className="text-xs text-slate-300">
-                    We use ultra-fine micro-needles and topical gels so you barely feel the anesthesia.
-                  </p>
-                </div>
-
-                <div className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1.5">
-                  <div className="flex items-center gap-2 text-mikael-teal font-bold text-xs uppercase tracking-wider">
-                    <ShieldCheck className="w-4 h-4" />
-                    Class B Autoclave Sterilization
-                  </div>
-                  <p className="text-xs text-slate-300">
-                    Hospital-grade heat and pressure sterilization for every single instrument pouch.
-                  </p>
-                </div>
-
-                <div className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1.5">
-                  <div className="flex items-center gap-2 text-mikael-teal font-bold text-xs uppercase tracking-wider">
-                    <CheckCircle2 className="w-4 h-4" />
-                    Conservative Dentistry
-                  </div>
-                  <p className="text-xs text-slate-300">
-                    We prioritize saving and protecting your natural teeth over unnecessary aggressive drilling.
-                  </p>
-                </div>
-
-                <div className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1.5">
-                  <div className="flex items-center gap-2 text-mikael-teal font-bold text-xs uppercase tracking-wider">
-                    <Star className="w-4 h-4" />
-                    Zero-Wait Appointments
-                  </div>
-                  <p className="text-xs text-slate-300">
-                    We respect your schedule. Booked slots receive dedicated operatory preparation on time.
-                  </p>
-                </div>
+              <div className="space-y-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-mikael-slate-dark block">
+                  Class-B Hospital Autoclave
+                </span>
+                <p className="text-xs text-mikael-slate leading-relaxed">
+                  Hospital-grade vacuum heat sterilization for every single instrument pouch, opened strictly in your presence.
+                </p>
               </div>
 
-              {/* Action */}
-              <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-                <button
-                  onClick={onOpenBooking}
-                  className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 bg-mikael-teal hover:bg-mikael-teal-hover active:scale-98 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4" />
-                  <span>Book Consultation with Dr. Afreen</span>
-                </button>
-
-                <a
-                  href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hi Dr. Afreen, I would like to consult you regarding my teeth at your Paharganj clinic.')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 bg-white/10 hover:bg-white/20 active:scale-98 text-white font-semibold text-sm rounded-xl flex items-center justify-center gap-2 border border-white/20 transition-all"
-                >
-                  <MessageCircle className="w-4 h-4 text-mikael-teal" />
-                  <span>Ask Dr. Afreen Directly</span>
-                </a>
+              <div className="space-y-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-mikael-slate-dark block">
+                  Conservative Preservation
+                </span>
+                <p className="text-xs text-mikael-slate leading-relaxed">
+                  We always prioritize saving and restoring your natural tooth enamel over unnecessary invasive drilling.
+                </p>
               </div>
 
+              <div className="space-y-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-mikael-slate-dark block">
+                  Zero-Wait Appointments
+                </span>
+                <p className="text-xs text-mikael-slate leading-relaxed">
+                  We respect your schedule. Booked slots receive dedicated operatory preparation on time with minimal lounge wait.
+                </p>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+              <button
+                onClick={onOpenBooking}
+                className="min-h-[48px] px-6 py-3 bg-mikael-slate-dark hover:bg-black text-white font-bold text-xs sm:text-sm rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
+              >
+                <Calendar className="w-4 h-4" />
+                <span>Book Consultation with Dr. Afreen</span>
+              </button>
+
+              <a
+                href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hi Dr. Afreen, I would like to consult you regarding my teeth at your Paharganj clinic.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[48px] px-6 py-3 bg-white hover:bg-stone-100 text-mikael-slate-dark font-semibold text-xs sm:text-sm rounded-lg flex items-center justify-center gap-2 border border-stone-300 transition-all"
+              >
+                <MessageCircle className="w-4 h-4 text-emerald-600" />
+                <span>Ask Dr. Afreen on WhatsApp</span>
+              </a>
             </div>
 
           </div>
@@ -143,3 +134,4 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ onOpenBooking }) =
     </section>
   );
 };
+

@@ -44,33 +44,33 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
   };
 
   return (
-    <section id="quiz" className="scroll-mt-24 py-16 lg:py-24 bg-gradient-to-br from-mikael-slate-dark via-mikael-slate-900 to-mikael-charcoal text-white relative overflow-hidden">
+    <section id="quiz" className="scroll-mt-24 py-20 lg:py-28 bg-[#182026] text-white relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-          <p className="text-xs font-bold tracking-widest uppercase text-mikael-teal font-mono">
-            05 / INTERACTIVE CLINICAL TRIAGE ASSESSMENT
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3">
+          <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
+            CLINICAL TRIAGE ASSESSMENT · 60 SECONDS
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Not sure what your smile needs? Find out in 3 taps.
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-white tracking-tight">
+            Not sure what your smile needs? Begin our clinical triage.
           </h2>
-          <p className="text-sm sm:text-base text-slate-300">
-            Answer 3 quick questions to receive personalized treatment options and clinical guidance from Dr. Afreen.
+          <p className="text-sm sm:text-base text-stone-300 max-w-xl mx-auto leading-relaxed">
+            Answer 3 quick questions to receive personalized clinical guidance and procedure recommendations from Dr. Afreen Fatima.
           </p>
         </div>
 
         {/* Quiz Container Box */}
-        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-8 lg:p-10 border border-white/15 shadow-xl">
+        <div className="bg-[#242D34] rounded-2xl p-6 sm:p-10 border border-slate-700/80 shadow-xl">
           
           {!completed ? (
             <div>
               {/* Progress bar */}
-              <div className="flex items-center justify-between mb-6 sm:mb-8">
-                <span className="text-xs font-bold tracking-wider text-mikael-teal uppercase">
-                  Step {currentStep + 1} of {QUIZ_QUESTIONS.length}
+              <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-700">
+                <span className="text-xs font-semibold tracking-wider text-mikael-teal uppercase">
+                  Assessment Question {currentStep + 1} of {QUIZ_QUESTIONS.length}
                 </span>
-                <div className="flex gap-1.5">
+                <div className="flex gap-2">
                   {QUIZ_QUESTIONS.map((_, idx) => (
                     <div
                       key={idx}
@@ -79,7 +79,7 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
                           ? 'w-8 bg-mikael-teal'
                           : idx < currentStep
                           ? 'w-3 bg-mikael-teal/60'
-                          : 'w-3 bg-white/20'
+                          : 'w-3 bg-slate-600'
                       }`}
                     />
                   ))}
@@ -87,31 +87,31 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
               </div>
 
               {/* Question heading */}
-              <div className="mb-5 sm:mb-6 space-y-1">
-                <h3 className="text-lg sm:text-2xl font-bold text-white">
+              <div className="mb-6 space-y-1.5">
+                <h3 className="text-xl sm:text-2xl font-serif text-white font-normal">
                   {question.question}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300">
+                <p className="text-xs sm:text-sm text-stone-300">
                   {question.subtitle}
                 </p>
               </div>
 
               {/* Options */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {question.options.map((opt) => (
                   <button
                     key={opt.label}
                     onClick={() => handleSelectOption(opt.label, opt.recommendedTreatment)}
-                    className="p-4 sm:p-5 rounded-xl bg-white/5 hover:bg-white/15 active:bg-white/20 border border-white/10 hover:border-mikael-teal/50 text-left transition-all group cursor-pointer min-h-[52px]"
+                    className="p-5 rounded-xl bg-[#2D3740] hover:bg-[#343F49] active:bg-[#3B4753] border border-slate-700 hover:border-mikael-teal/60 text-left transition-all group cursor-pointer"
                   >
-                    <div className="font-bold text-sm sm:text-base text-white group-hover:text-mikael-teal transition-colors">
+                    <div className="font-semibold text-sm sm:text-base text-white group-hover:text-mikael-teal transition-colors">
                       {opt.label}
                     </div>
-                    <p className="text-xs text-slate-300 mt-1">
+                    <p className="text-xs text-stone-300 mt-1 leading-relaxed">
                       {opt.description}
                     </p>
-                    <div className="mt-2.5 sm:mt-3 text-[11px] font-semibold text-mikael-teal flex items-center gap-1">
-                      <span>Select</span>
+                    <div className="mt-3 text-[11px] font-bold text-mikael-teal flex items-center gap-1">
+                      <span>Select This Option</span>
                       <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </button>
@@ -120,10 +120,10 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
 
               {/* Back button if past step 0 */}
               {currentStep > 0 && (
-                <div className="mt-5 sm:mt-6 flex justify-start">
+                <div className="mt-6 flex justify-start">
                   <button
                     onClick={() => setCurrentStep(currentStep - 1)}
-                    className="min-h-[44px] text-xs text-mikael-teal hover:text-white flex items-center gap-1.5 cursor-pointer font-medium"
+                    className="min-h-[44px] text-xs text-stone-400 hover:text-white flex items-center gap-1.5 cursor-pointer font-medium"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Previous Question</span>
@@ -134,37 +134,37 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
           ) : (
             /* Results Screen */
             <div className="space-y-6 text-center sm:text-left">
-              <span className="text-xs font-bold uppercase tracking-wider text-mikael-teal font-mono flex items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-mikael-teal flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-mikael-teal" />
-                ASSESSMENT READY
+                CLINICAL TRIAGE COMPLETE
               </span>
 
               <div className="space-y-2">
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-                  Here is Dr. Afreen's Recommended Plan:
+                <h3 className="text-2xl sm:text-3xl font-serif text-white font-normal">
+                  Recommended Treatment Protocol:
                 </h3>
-                <p className="text-sm text-slate-300">
-                  Based on your responses, we recommend a focused consultation for:
+                <p className="text-sm text-stone-300">
+                  Based on your selections, Dr. Afreen suggests prioritizing:
                 </p>
               </div>
 
               {/* Highlight Recommendation Card */}
-              <div className="bg-white/15 p-5 sm:p-6 rounded-xl border border-mikael-teal/30 space-y-3">
-                <div className="text-lg font-bold text-mikael-teal">
+              <div className="bg-[#1C2329] p-6 rounded-xl border border-mikael-teal/30 space-y-4">
+                <div className="text-xl font-serif text-mikael-teal font-medium">
                   {primaryConcern}
                 </div>
-                <div className="grid sm:grid-cols-3 gap-3 text-left pt-2 text-xs text-slate-200">
-                  <div className="bg-black/20 p-3 rounded-lg">
-                    <span className="text-mikael-teal font-semibold block">Primary Goal:</span>
-                    <span>{answers[0] || 'General Dental Care'}</span>
+                <div className="grid sm:grid-cols-3 gap-3 text-left pt-2 text-xs text-stone-300">
+                  <div className="bg-[#242D34] p-3 rounded-lg border border-slate-700">
+                    <span className="text-mikael-teal font-semibold block text-[10px] uppercase">Primary Goal</span>
+                    <span className="mt-0.5 block">{answers[0] || 'General Dental Care'}</span>
                   </div>
-                  <div className="bg-black/20 p-3 rounded-lg">
-                    <span className="text-mikael-teal font-semibold block">Timing:</span>
-                    <span>{answers[1] || 'Flexible'}</span>
+                  <div className="bg-[#242D34] p-3 rounded-lg border border-slate-700">
+                    <span className="text-mikael-teal font-semibold block text-[10px] uppercase">Urgency</span>
+                    <span className="mt-0.5 block">{answers[1] || 'Flexible'}</span>
                   </div>
-                  <div className="bg-black/20 p-3 rounded-lg">
-                    <span className="text-mikael-teal font-semibold block">Comfort Protocol:</span>
-                    <span>{answers[2] || 'Standard Care'}</span>
+                  <div className="bg-[#242D34] p-3 rounded-lg border border-slate-700">
+                    <span className="text-mikael-teal font-semibold block text-[10px] uppercase">Comfort Standard</span>
+                    <span className="mt-0.5 block">{answers[2] || 'Standard Gentle Protocol'}</span>
                   </div>
                 </div>
               </div>
@@ -173,7 +173,7 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
               <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
                 <button
                   onClick={handleWhatsAppResults}
-                  className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 bg-mikael-teal hover:bg-mikael-teal-hover text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-xs active:scale-98 transition-all cursor-pointer"
+                  className="w-full sm:w-auto min-h-[48px] px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-xs active:scale-98 transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 text-white" />
                   <span>Send Assessment to Dr. Afreen</span>
@@ -181,18 +181,18 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
 
                 <button
                   onClick={() => onOpenBooking(primaryConcern)}
-                  className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 bg-white hover:bg-slate-100 text-mikael-slate-dark font-bold text-sm rounded-xl flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
+                  className="w-full sm:w-auto min-h-[48px] px-6 py-3 bg-white hover:bg-stone-100 text-mikael-slate-dark font-bold text-sm rounded-xl flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer"
                 >
                   <Calendar className="w-4 h-4 text-mikael-teal" />
-                  <span>Book Consultation Slot</span>
+                  <span>Reserve Consultation Slot</span>
                 </button>
 
                 <button
                   onClick={handleReset}
-                  className="min-h-[44px] text-xs text-mikael-teal hover:text-white underline p-2 cursor-pointer flex items-center gap-1"
+                  className="min-h-[44px] text-xs text-stone-400 hover:text-white underline p-2 cursor-pointer flex items-center gap-1"
                 >
                   <RotateCcw className="w-3 h-3" />
-                  <span>Retake Quiz</span>
+                  <span>Retake</span>
                 </button>
               </div>
 
@@ -205,3 +205,4 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
     </section>
   );
 };
+

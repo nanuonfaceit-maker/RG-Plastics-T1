@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CLINIC_PHOTOS } from '../dentalData';
-import { Eye, CheckCircle2 } from 'lucide-react';
+import { Sparkles, ArrowRight, ShieldCheck, Check } from 'lucide-react';
 
 export const ClinicTour: React.FC = () => {
   const [activePhoto, setActivePhoto] = useState<'treatment' | 'waiting' | 'storefront'>('treatment');
@@ -9,37 +9,37 @@ export const ClinicTour: React.FC = () => {
     {
       id: 'treatment' as const,
       name: 'Operatory & Treatment Suite',
-      badge: 'Advanced Care',
+      badge: 'Clinical Operatory',
       photo: CLINIC_PHOTOS.treatmentRoom,
-      highlights: [
-        'Natural fluted teakwood wall creating a warm, non-sterile atmosphere',
-        'Computerized rotary endodontics for single-sitting painless RCT',
-        'Class-B medical autoclave hospital-grade instrument sterilization',
-        'Ergonomic contour dental chairs designed for patient spine support',
+      specs: [
+        { label: 'Acoustic Wall', value: 'Natural fluted teakwood wall paneling engineered to dampen clinical noise and create a serene, non-hospital ambiance.' },
+        { label: 'Endodontics', value: 'Computerized rotary endodontic equipment for single-visit, comfortable root canal therapy.' },
+        { label: 'Sterilization', value: 'Hospital-grade Class-B autoclave cycle with vacuum-sealed instrument pouches opened in your presence.' },
+        { label: 'Ergonomics', value: 'Contour memory-foam dental chair with lumbar spine support for relaxed, fatigue-free treatment.' },
       ],
     },
     {
       id: 'waiting' as const,
       name: 'Low-Anxiety Patient Lounge',
-      badge: 'Calm Environment',
+      badge: 'Patient Lounge',
       photo: CLINIC_PHOTOS.waitingRoom,
-      highlights: [
-        'Deep slate-blue feature wall engineered to reduce waiting anxiety',
-        'Comfortable seating with air-conditioned comfort and filtered air',
-        'Transparent display of verified clinical standards and treatment guides',
-        'Zero crowded clinic chaos — scheduled appointments with minimal wait',
+      specs: [
+        { label: 'Atmosphere', value: 'Deep slate-blue feature wall specifically selected to lower heart rate and reduce pre-treatment anticipation.' },
+        { label: 'Climate & Air', value: 'Full climate-controlled lounge with filtered air circulation and comfortable seating.' },
+        { label: 'Transparency', value: 'Framed certification, doctor credentials, and treatment guides clearly visible for full patient peace of mind.' },
+        { label: 'Scheduling', value: 'Strictly staggered appointment slots ensuring near-zero waiting time in the reception lounge.' },
       ],
     },
     {
       id: 'storefront' as const,
-      name: 'Storefront & Paharganj Practice',
-      badge: 'Serving Since 2018',
+      name: 'Paharganj Practice & Storefront',
+      badge: 'Central Delhi Practice',
       photo: CLINIC_PHOTOS.storefront,
-      highlights: [
-        'Central Delhi practice located on Babu Ram Solanki Marg, Aram Nagar',
-        'Immediate access from RK Ashram Marg & New Delhi Railway Metro stations',
-        '24/7 emergency contact visible on storefront for acute toothache care',
-        'Open Monday through Saturday till 9:00 PM and Sundays till 5:00 PM',
+      specs: [
+        { label: 'Location', value: 'Centrally situated on Babu Ram Solanki Marg, Aram Nagar, Paharganj — serving Central Delhi since 2018.' },
+        { label: 'Transit Access', value: '5 minutes from RK Ashram Marg Metro (Blue Line) and 7 minutes from New Delhi Railway Metro.' },
+        { label: 'Timings', value: 'Open Monday through Saturday until 9:00 PM and Sundays until 5:00 PM for working professionals.' },
+        { label: 'Immediate Relief', value: 'Same-day walk-in priority care accommodated for acute toothache and trauma.' },
       ],
     },
   ];
@@ -47,109 +47,103 @@ export const ClinicTour: React.FC = () => {
   const current = photos.find((p) => p.id === activePhoto) || photos[0];
 
   return (
-    <section id="clinic-tour" className="py-16 lg:py-24 bg-mikael-linen border-t border-mikael-border">
+    <section id="clinic-tour" className="py-20 lg:py-28 bg-[#FAF7F2] border-t border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <p className="text-xs font-bold tracking-widest uppercase text-mikael-teal font-mono">
-            02 / PHYSICAL PRACTICE & STERILIZATION
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+          <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
+            PRACTICE ARCHITECTURE & ENVIRONMENT
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-mikael-slate-dark tracking-tight">
-            Designed for calm. Equipped for clinical excellence.
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-mikael-slate-dark tracking-tight">
+            Designed for calm. Built for clinical precision.
           </h2>
-          <p className="text-base sm:text-lg text-mikael-slate font-normal leading-relaxed">
-            No stock photos or generic medical renders. See the actual space in Aram Nagar, Paharganj where Dr. Afreen Fatima and our team take care of your smile.
+          <p className="text-sm sm:text-base text-mikael-slate font-normal leading-relaxed max-w-2xl mx-auto">
+            No stock imagery or generic 3D renders. Step inside our authentic practice in Aram Nagar, Paharganj, where Dr. Afreen Fatima provides attentive, gentle dental care.
           </p>
         </div>
 
-        {/* Tab navigation for spaces (horizontal swipeable on mobile) */}
-        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2 mb-8 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
-          {photos.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => setActivePhoto(p.id)}
-              className={`px-4 sm:px-5 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2.5 shrink-0 whitespace-nowrap min-h-[44px] ${
-                activePhoto === p.id
-                  ? 'bg-mikael-slate-dark text-white shadow-xs'
-                  : 'bg-white text-mikael-slate hover:bg-mikael-slate-soft border border-mikael-border'
-              }`}
-            >
-              <span>{p.name}</span>
-              <span className={`text-[10px] uppercase font-semibold px-2 py-0.5 rounded-md ${
-                activePhoto === p.id ? 'bg-mikael-teal text-white' : 'bg-mikael-slate-soft text-mikael-slate'
-              }`}>
-                {p.badge}
-              </span>
-            </button>
-          ))}
+        {/* Space Selector Tabs */}
+        <div className="flex justify-center mb-8 sm:mb-10">
+          <div className="inline-flex p-1.5 rounded-xl bg-stone-200/70 border border-stone-300/60 overflow-x-auto no-scrollbar max-w-full">
+            {photos.map((p) => (
+              <button
+                key={p.id}
+                onClick={() => setActivePhoto(p.id)}
+                className={`px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap min-h-[42px] ${
+                  activePhoto === p.id
+                    ? 'bg-white text-mikael-slate-dark shadow-xs'
+                    : 'text-stone-600 hover:text-mikael-slate-dark'
+                }`}
+              >
+                <span>{p.name}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Interactive Tour Display Card */}
-        <div className="bg-white rounded-2xl p-4 sm:p-8 lg:p-10 shadow-sm border border-slate-200/90 grid lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        {/* Exhibition Frame */}
+        <div className="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden grid lg:grid-cols-12">
           
-          {/* Left: Authentic High-Res Clinic Photograph */}
-          <div className="lg:col-span-7">
-            <div className="relative rounded-xl overflow-hidden shadow-xs border border-mikael-border group aspect-[4/3] bg-mikael-slate-soft">
-              <img
-                src={current.photo.src}
-                alt={current.photo.alt}
-                className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-mikael-charcoal/80 via-transparent to-transparent opacity-90 flex items-end p-6">
-                <div className="text-white space-y-1">
-                  <div className="text-xs font-bold uppercase tracking-wider text-mikael-amber">
-                    Authentic Paharganj Practice • Since 2018
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white">
-                    {current.photo.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-200 line-clamp-2">
-                    {current.photo.description}
-                  </p>
-                </div>
+          {/* Photographic Exhibition Panel */}
+          <div className="lg:col-span-7 bg-stone-100 relative group aspect-[4/3] lg:aspect-auto lg:min-h-[520px]">
+            <img
+              src={current.photo.src}
+              alt={current.photo.alt}
+              className="w-full h-full object-cover object-center group-hover:scale-[1.01] transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-6 sm:p-8">
+              <div className="text-white space-y-1">
+                <span className="text-[10px] uppercase font-bold tracking-widest text-mikael-amber bg-black/40 backdrop-blur-xs px-2.5 py-1 rounded">
+                  {current.badge} · Aram Nagar, Paharganj
+                </span>
+                <h3 className="text-xl sm:text-2xl font-serif text-white font-normal mt-2">
+                  {current.photo.title}
+                </h3>
+                <p className="text-xs text-stone-300 max-w-md line-clamp-2">
+                  {current.photo.description}
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Right: Key Features of this physical space */}
-          <div className="lg:col-span-5 space-y-6">
-            <div>
-              <div className="text-xs uppercase font-extrabold tracking-wider text-mikael-teal">
-                Verified Physical Space
+          {/* Architectural & Clinical Monograph Details */}
+          <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="space-y-1">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-mikael-teal">
+                  Architectural Specifications
+                </span>
+                <h3 className="text-2xl font-serif text-mikael-slate-dark font-normal">
+                  {current.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-mikael-slate leading-relaxed pt-1">
+                  {current.photo.details}
+                </p>
               </div>
-              <h3 className="text-2xl font-extrabold text-mikael-slate-dark mt-1">
-                {current.name}
-              </h3>
-              <p className="text-sm text-mikael-slate mt-2 leading-relaxed">
-                {current.photo.details}
-              </p>
-            </div>
 
-            {/* Feature checklist */}
-            <div className="space-y-3 pt-2">
-              {current.highlights.map((h, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-mikael-teal-soft text-mikael-teal flex items-center justify-center shrink-0 mt-0.5">
-                    <CheckCircle2 className="w-4 h-4 text-mikael-teal" />
+              {/* Specification List */}
+              <div className="divide-y divide-stone-200/80 pt-2">
+                {current.specs.map((spec, i) => (
+                  <div key={i} className="py-3 text-xs space-y-0.5">
+                    <span className="font-bold text-mikael-slate-dark tracking-wide uppercase text-[10px] text-stone-500 block">
+                      {spec.label}
+                    </span>
+                    <p className="text-mikael-slate leading-relaxed text-xs">
+                      {spec.value}
+                    </p>
                   </div>
-                  <span className="text-sm text-mikael-slate-dark font-medium leading-snug">
-                    {h}
-                  </span>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
-            {/* Quick trust metrics */}
-            <div className="pt-4 grid grid-cols-2 gap-3 border-t border-mikael-border">
-              <div className="p-3 bg-mikael-linen rounded-xl">
-                <div className="text-lg font-black text-mikael-slate-dark">Central Delhi</div>
-                <div className="text-xs text-mikael-slate font-medium">Babu Ram Solanki Marg</div>
+            {/* Bottom Meta Note */}
+            <div className="pt-4 border-t border-stone-200 flex items-center justify-between text-xs text-stone-500">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-mikael-teal" />
+                <span>Class-B Hospital Autoclave</span>
               </div>
-              <div className="p-3 bg-mikael-teal-soft rounded-xl">
-                <div className="text-lg font-black text-mikael-teal-800">Mon - Sat till 9PM</div>
-                <div className="text-xs text-mikael-teal-700 font-medium">Sunday 10AM - 5PM</div>
-              </div>
+              <span className="text-stone-400 font-mono text-[11px]">Est. 2018</span>
             </div>
 
           </div>
@@ -160,3 +154,4 @@ export const ClinicTour: React.FC = () => {
     </section>
   );
 };
+

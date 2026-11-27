@@ -14,157 +14,155 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenEmergency,
 }) => {
   return (
-    <section className="relative overflow-hidden bg-white border-b border-mikael-border pt-8 pb-14 lg:pt-14 lg:pb-20">
-      {/* Subtle architectural hairline grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-60 pointer-events-none" />
-
+    <section className="relative overflow-hidden bg-mikael-linen/50 border-b border-mikael-border pt-10 pb-16 lg:pt-16 lg:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           
-          {/* Left Column: Reassuring Clinical Copy */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* Left Column: Editorial Clinical Authority */}
+          <div className="lg:col-span-7 space-y-7">
             
-            {/* Eyebrow & Social Proof Bar */}
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-bold tracking-widest uppercase text-mikael-teal font-mono">
-                CENTRAL DELHI CLINICAL PRACTICE • EST. 2018
+            {/* Eyebrow & Credential Strip */}
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <span className="font-mono font-bold tracking-widest uppercase text-mikael-teal">
+                Aram Nagar, Paharganj • Central Delhi
               </span>
-              <span className="hidden sm:inline text-slate-300">|</span>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-mikael-slate-soft border border-mikael-border text-xs font-semibold text-mikael-slate-dark">
-                <div className="flex text-mikael-amber shrink-0">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-mikael-amber text-mikael-amber" />
-                  ))}
-                </div>
-                <span>4.9 / 5</span>
-                <span className="text-mikael-slate font-normal">(150+ Reviews)</span>
+              <span className="text-slate-300">•</span>
+              <span className="text-mikael-slate font-medium">
+                Dr. Afreen Fatima ({CLINIC_INFO.experience})
+              </span>
+              <span className="text-slate-300">•</span>
+              <div className="inline-flex items-center gap-1 font-semibold text-mikael-slate-dark">
+                <Star className="w-3.5 h-3.5 fill-mikael-amber text-mikael-amber" />
+                <span>4.9</span>
+                <span className="text-slate-400 font-normal">(150+ Reviews)</span>
               </div>
             </div>
 
-            {/* Main Headline */}
+            {/* Main Editorial Headline */}
             <div className="space-y-4">
-              <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-mikael-slate-dark tracking-tight leading-[1.15]">
-                Gentle, pain-free dental care in Paharganj.
+              <h1 className="font-serif text-4xl sm:text-6xl lg:text-[4.2rem] font-normal text-mikael-slate-dark tracking-tight leading-[1.08]">
+                Anxiety-free dentistry, <span className="italic">practiced with gentle precision.</span>
               </h1>
-              <p className="text-base sm:text-lg lg:text-xl text-mikael-slate font-normal leading-relaxed max-w-2xl">
-                Led by <strong className="font-semibold text-mikael-slate-dark">Dr. Afreen Fatima</strong> ({CLINIC_INFO.experience}). We specialize in single-sitting microscopic root canals, lifetime dental implants, and anxiety-free dentistry with zero judgment and transparent pricing.
+              <p className="text-base sm:text-lg text-mikael-slate font-normal leading-relaxed max-w-xl">
+                Founded in 2018, Mikael Dental pairs hospital-grade Class B sterilization and single-sitting microscopic root canals with a quiet, unhurried chairside manner. No judgment, no surprise invoices.
               </p>
             </div>
 
-            {/* Key Clinical Guarantees */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 py-1">
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-mikael-slate-dark font-medium">
-                <CheckCircle2 className="w-4 h-4 text-mikael-teal shrink-0" />
-                <span>Painless micro-needle anesthesia protocol</span>
+            {/* Architectural 3-Pillar Ribbon */}
+            <div className="grid grid-cols-3 gap-4 pt-5 pb-1 border-y border-mikael-border/70">
+              <div>
+                <div className="font-mono text-[11px] font-bold text-mikael-teal uppercase tracking-wider">
+                  Micro-Anesthesia
+                </div>
+                <div className="text-xs text-mikael-slate-dark font-medium mt-1 leading-snug">
+                  Ultra-fine painless numbing protocol
+                </div>
               </div>
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-mikael-slate-dark font-medium">
-                <CheckCircle2 className="w-4 h-4 text-mikael-teal shrink-0" />
-                <span>100% upfront, transparent pricing</span>
+              <div className="border-l border-mikael-border/70 pl-4">
+                <div className="font-mono text-[11px] font-bold text-mikael-teal uppercase tracking-wider">
+                  Sterilization
+                </div>
+                <div className="text-xs text-mikael-slate-dark font-medium mt-1 leading-snug">
+                  Class B vacuum medical autoclave
+                </div>
               </div>
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-mikael-slate-dark font-medium">
-                <CheckCircle2 className="w-4 h-4 text-mikael-teal shrink-0" />
-                <span>Hospital-grade Class B autoclave sterilization</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-mikael-slate-dark font-medium">
-                <CheckCircle2 className="w-4 h-4 text-mikael-teal shrink-0" />
-                <span>Open 7 days a week till 9:00 PM</span>
+              <div className="border-l border-mikael-border/70 pl-4">
+                <div className="font-mono text-[11px] font-bold text-mikael-teal uppercase tracking-wider">
+                  Honest Pricing
+                </div>
+                <div className="text-xs text-mikael-slate-dark font-medium mt-1 leading-snug">
+                  Upfront itemized quotes & 0% EMI
+                </div>
               </div>
             </div>
 
             {/* CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+            <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <button
                 onClick={() => onOpenBooking()}
-                className="w-full sm:w-auto min-h-[50px] px-6 sm:px-7 py-3.5 bg-mikael-teal hover:bg-mikael-teal-hover text-white font-bold text-sm sm:text-base rounded-xl shadow-sm active:scale-98 transition-all flex items-center justify-center gap-2.5 cursor-pointer group"
+                className="w-full sm:w-auto min-h-[48px] px-7 py-3 bg-mikael-teal hover:bg-mikael-teal-hover text-white font-bold text-xs uppercase tracking-wider rounded-md shadow-xs active:scale-98 transition-all flex items-center justify-center gap-2.5 cursor-pointer group"
               >
-                <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
+                <Calendar className="w-4 h-4" />
                 <span>Schedule Consultation</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </button>
 
               <a
-                href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hi Dr. Afreen, I have a quick dental question / want to book an appointment.')}`}
+                href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hi Dr. Afreen, I have a dental question / want to book an appointment.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[50px] px-6 py-3.5 bg-white hover:bg-mikael-teal-soft text-mikael-teal-800 font-bold text-sm sm:text-base rounded-xl border border-mikael-teal/40 shadow-xs hover:border-mikael-teal active:scale-98 transition-all flex items-center justify-center gap-2.5"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3 bg-white hover:bg-mikael-slate-soft text-mikael-slate-dark font-bold text-xs uppercase tracking-wider rounded-md border border-mikael-border shadow-xs active:scale-98 transition-all flex items-center justify-center gap-2"
               >
-                <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-mikael-teal" />
+                <MessageCircle className="w-4 h-4 text-mikael-teal" />
                 <span>WhatsApp Doctor</span>
               </a>
             </div>
 
-            {/* Micro quiz & emergency prompt */}
-            <div className="pt-1 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 text-xs text-mikael-slate font-medium">
+            {/* Micro guidance footnotes */}
+            <div className="flex flex-wrap items-center gap-4 text-xs text-mikael-slate font-medium pt-1">
               <button
                 onClick={onOpenQuiz}
-                className="text-mikael-teal hover:text-mikael-teal-hover underline font-semibold flex items-center gap-1 cursor-pointer"
+                className="text-mikael-teal hover:underline font-semibold flex items-center gap-1 cursor-pointer"
               >
-                Not sure what you need? Take the 60-Sec Smile Quiz →
+                Unsure what you need? Take the 60-Sec Smile Quiz →
               </button>
-              <span className="hidden sm:inline text-slate-300">•</span>
+              <span className="text-slate-300">•</span>
               <button
                 onClick={onOpenEmergency}
-                className="text-mikael-crimson hover:text-red-700 font-bold cursor-pointer"
+                className="text-mikael-crimson hover:underline font-semibold cursor-pointer"
               >
-                Severe tooth pain right now? Emergency Help
+                Acute toothache right now? Emergency Help
               </button>
             </div>
           </div>
 
-          {/* Right Column: Visual Trust & Authentic Clinic Operatory Card */}
+          {/* Right Column: Architectural Operatory Showcase */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               
-              {/* Doctor / Operatory Hero Card */}
-              <div className="relative bg-white rounded-2xl p-4 sm:p-5 shadow-lg border border-slate-200/90 overflow-hidden space-y-4">
-                <div className="aspect-[4/3] rounded-xl overflow-hidden bg-mikael-slate-soft relative group">
+              {/* Operatory Framing */}
+              <div className="bg-white rounded-xl p-3.5 sm:p-4 shadow-sm border border-mikael-border space-y-4">
+                <div className="aspect-[4/3] rounded-lg overflow-hidden bg-mikael-slate-soft relative group">
                   <img
                     src="/clinic/treatment_room.png"
                     alt="Mikael Dental Clinic modern treatment operatory with fluted teakwood wall in Paharganj"
-                    className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-mikael-charcoal/80 via-mikael-charcoal/20 to-transparent flex items-end p-4">
+                  <div className="absolute inset-0 bg-gradient-to-t from-mikael-charcoal/85 via-transparent to-transparent flex items-end p-4">
                     <div className="text-white">
-                      <div className="text-xs uppercase tracking-wider font-bold text-mikael-amber">
-                        Authentic Operatory • Paharganj
+                      <div className="text-[10px] font-mono uppercase tracking-widest text-mikael-amber font-semibold">
+                        Operatory Suite 1 • Central Delhi
                       </div>
-                      <h3 className="text-base sm:text-lg font-bold">{CLINIC_INFO.name}</h3>
-                      <p className="text-xs text-slate-200">Fluted Teak Interior & Modern Rotary Equipment</p>
+                      <div className="font-serif text-lg font-normal text-white">
+                        Fluted Teak Interior & Rotary Endodontics
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Stat Badges */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-mikael-teal-soft rounded-lg p-3 border border-mikael-teal/20">
-                    <div className="text-xl sm:text-2xl font-black text-mikael-teal-800">10+ Yrs</div>
-                    <div className="text-xs text-mikael-teal-700 font-medium">Clinical Practice</div>
+                {/* Patient Reassurance Quote */}
+                <div className="bg-mikael-linen/60 rounded-lg p-3.5 border border-mikael-border/70 space-y-1.5">
+                  <div className="flex items-center gap-1.5 text-mikael-amber">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-3 h-3 fill-mikael-amber text-mikael-amber" />
+                    ))}
+                    <span className="text-[11px] font-semibold text-mikael-slate-dark ml-1">Verified Patient</span>
                   </div>
-                  <div className="bg-mikael-teak-soft rounded-lg p-3 border border-mikael-teak/20">
-                    <div className="text-xl sm:text-2xl font-black text-mikael-teak-dark">Since 2018</div>
-                    <div className="text-xs text-mikael-teak-dark font-medium">Serving Central Delhi</div>
-                  </div>
-                </div>
-
-                {/* Micro quote from real review */}
-                <div className="bg-mikael-linen rounded-lg p-3.5 border border-mikael-border flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-mikael-teal text-white font-bold text-xs flex items-center justify-center shrink-0">
-                    JP
-                  </div>
-                  <div>
-                    <p className="text-xs text-mikael-slate italic leading-relaxed">
-                      "Terrified of getting an extraction, but Dr. Afreen made it completely painless and anxiety-free. Did not feel a thing!"
-                    </p>
-                    <span className="text-[11px] font-semibold text-mikael-slate-dark block mt-1">— Joe Payne (Google Verified Review)</span>
+                  <p className="text-xs text-mikael-slate-dark italic leading-relaxed font-serif">
+                    "Terrified of dental extractions, but Dr. Afreen made it completely painless and anxiety-free. Did not feel a single thing."
+                  </p>
+                  <div className="text-[11px] text-mikael-slate font-medium">
+                    — Joe Payne, Google Verified Review
                   </div>
                 </div>
 
-                {/* Subtle Philosophy Footnote */}
-                <div className="pt-1 flex items-center gap-2 text-xs font-semibold text-mikael-slate-dark border-t border-mikael-border/60">
-                  <HeartHandshake className="w-4 h-4 text-mikael-teal shrink-0" />
-                  <span>Zero Judgment • Gentle Dental Philosophy</span>
+                {/* Operating hours micro-strip */}
+                <div className="flex items-center justify-between text-[11px] text-mikael-slate px-1">
+                  <span>Open Mon–Sat till 9:00 PM • Sun till 5:00 PM</span>
+                  <span className="text-mikael-teal font-semibold">Paharganj Practice</span>
                 </div>
               </div>
+
             </div>
           </div>
 
