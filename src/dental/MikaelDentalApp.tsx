@@ -49,21 +49,6 @@ export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTall
   return (
     <div className="min-h-screen bg-white text-mikael-slate-dark font-sans antialiased selection:bg-mikael-teal selection:text-white pb-28 sm:pb-0">
       
-      {/* Optional Top Developer Switcher Banner (allows toggling to Tally Prime) */}
-      {onSwitchToTally && (
-        <div className="bg-mikael-slate-dark text-slate-300 text-[11px] py-1.5 px-4 flex justify-between items-center border-b border-mikael-slate">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-mikael-teal"></span>
-            <span>Mikael Dental Overhaul (Authentic Clinic Color Architecture)</span>
-          </div>
-          <button
-            onClick={onSwitchToTally}
-            className="text-mikael-teal hover:text-white underline cursor-pointer font-medium"
-          >
-            Switch to Tally Accounting Demo →
-          </button>
-        </div>
-      )}
 
       {/* Main Header */}
       <Navbar
