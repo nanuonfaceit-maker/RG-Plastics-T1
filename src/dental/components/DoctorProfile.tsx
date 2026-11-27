@@ -18,7 +18,7 @@ export const DoctorProfile: React.FC<DoctorProfileProps> = ({ onOpenBooking }) =
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200/90 shadow-sm max-w-md mx-auto">
               <div className="aspect-[3/4] rounded-xl overflow-hidden bg-stone-100 relative shadow-inner">
                 <img
-                  src="https://mikaeldental.in/wp-content/uploads/2025/02/Website-Mainpage-Image.webp"
+                  src="/clinic/doctor_afreen.webp"
                   alt="Dr. Afreen Fatima at Mikael Dental Clinic Paharganj"
                   className="w-full h-full object-cover object-top"
                   onError={(e) => {
