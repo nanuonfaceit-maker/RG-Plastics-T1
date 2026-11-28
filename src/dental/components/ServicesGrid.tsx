@@ -25,7 +25,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
       });
 
   return (
-    <section id="treatments" className="scroll-mt-24 py-20 lg:py-28 bg-[#FBF9F5] border-b border-stone-200">
+    <section id="treatments" className="scroll-mt-24 py-20 lg:py-28 bg-white border-b border-mikael-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -43,7 +43,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
 
         {/* Part 1: Flagship Asymmetric Showcases (The Two Hero Procedures) */}
         <div className="mb-16 space-y-8">
-          <div className="text-xs font-bold uppercase tracking-wider text-stone-500 border-b border-stone-200 pb-2 flex items-center justify-between">
+          <div className="text-xs font-bold uppercase tracking-wider text-stone-500 border-b border-mikael-border pb-2 flex items-center justify-between">
             <span>Primary Restorative Specialities</span>
             <span className="font-mono text-[11px] text-mikael-teal font-semibold">Micro-Anesthesia Standard</span>
           </div>
@@ -52,10 +52,10 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
             
             {/* Flagship 1: Single-Sitting RCT */}
             <ScrollReveal direction="up" delay={50} className="h-full">
-            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-stone-200/90 shadow-xs flex flex-col justify-between hover:border-mikael-teal/50 transition-all h-full">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-mikael-border shadow-xs flex flex-col justify-between hover:border-mikael-teal/50 transition-all h-full relative group overflow-hidden after:absolute after:top-0 after:left-0 after:right-0 after:h-1 after:bg-mikael-teal after:opacity-0 group-hover:after:opacity-100 after:transition-opacity">
               <div className="space-y-5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-mikael-teal uppercase tracking-wider text-[11px] bg-mikael-teal/10 px-2.5 py-1 rounded">
+                  <span className="font-bold text-mikael-teal uppercase tracking-wider text-[11px] bg-mikael-teal-soft px-2.5 py-1 rounded">
                     Flagship Endodontics · 1 Visit
                   </span>
                   <span className="font-mono text-stone-600 bg-stone-100 px-2.5 py-1 rounded text-xs">
@@ -122,10 +122,10 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
 
             {/* Flagship 2: Computer-Guided Dental Implants */}
             <ScrollReveal direction="up" delay={150} className="h-full">
-            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-stone-200/90 shadow-xs flex flex-col justify-between hover:border-mikael-teal/50 transition-all h-full">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-mikael-border shadow-xs flex flex-col justify-between hover:border-mikael-teal/50 transition-all h-full relative group overflow-hidden after:absolute after:top-0 after:left-0 after:right-0 after:h-1 after:bg-mikael-teak after:opacity-0 group-hover:after:opacity-100 after:transition-opacity">
               <div className="space-y-5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#A67C52] uppercase tracking-wider text-[11px] bg-[#FAF3EB] px-2.5 py-1 rounded">
+                  <span className="font-bold text-mikael-teak-dark uppercase tracking-wider text-[11px] bg-mikael-teak-soft px-2.5 py-1 rounded">
                     Osseointegrated Restoration · Lifetime
                   </span>
                   <span className="font-mono text-stone-600 bg-stone-100 px-2.5 py-1 rounded text-xs">
@@ -195,7 +195,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
 
         {/* Part 2: Specialized Clinical Catalog (Directory Layout) */}
         <div>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-stone-200 pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-mikael-border pb-3">
             <div>
               <h3 className="text-xl font-serif text-mikael-slate-dark">Specialized Clinical Services</h3>
               <p className="text-xs text-mikael-slate mt-0.5">Aesthetic orthodontics, surgical extractions, and prosthetics.</p>
@@ -206,7 +206,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
                 <button
                   key={cat}
                   onClick={() => setFilter(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer min-h-[40px] ${
                     filter === cat
                       ? 'bg-mikael-slate-dark text-white'
                       : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
@@ -222,7 +222,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
             {filteredCatalog.map((t) => (
               <div
                 key={t.id}
-                className="bg-white p-5 sm:p-6 rounded-xl border border-stone-200 hover:border-mikael-teal/50 transition-all flex flex-col justify-between space-y-4"
+                className="bg-white p-5 sm:p-6 rounded-xl border border-mikael-border hover:border-mikael-teal/50 transition-all flex flex-col justify-between space-y-4 relative group overflow-hidden after:absolute after:top-0 after:left-0 after:right-0 after:h-0.5 after:bg-mikael-teal after:opacity-0 group-hover:after:opacity-100 after:transition-opacity"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
@@ -248,7 +248,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
                 <div className="pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
                   <button
                     onClick={() => onOpenBooking(t.title)}
-                    className="text-xs font-bold text-mikael-slate-dark hover:text-mikael-teal flex items-center gap-1 cursor-pointer transition-colors"
+                    className="min-h-[40px] px-2 text-xs font-bold text-mikael-slate-dark hover:text-mikael-teal flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <span>Book Procedure</span>
                     <ArrowRight className="w-3 h-3" />
@@ -258,7 +258,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
                     href={getTreatmentWhatsAppUrl(t.title, t.startingPrice)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-medium text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
+                    className="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-medium text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 transition-colors flex items-center gap-1"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>WhatsApp Inquiry</span>

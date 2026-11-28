@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Calculator, Check, MessageCircle, Sparkles, Shield, CreditCard, ArrowRight } from 'lucide-react';
-import { COST_ITEMS, CLINIC_INFO } from '../dentalData';
+import { COST_ITEMS, CLINIC_INFO, getCostEstimateWhatsAppUrl } from '../dentalData';
 import { CostItem } from '../types';
 import { AnimatedCounter } from './AnimatedCounter';
 import { ScrollReveal } from './ScrollReveal';
@@ -29,13 +29,12 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
   const estimatedTotal = selectedCostObjects.reduce((acc, curr) => acc + curr.startingPrice, 0);
 
   const handleSendToWhatsApp = () => {
-    const itemNames = selectedCostObjects.map((i) => `• ${i.name} (from ${i.priceDisplay})`).join('\n');
-    const msg = `*Estimated Cost Request for Mikael Dental*\n━━━━━━━━━━━━━━━━━━━━\nI am interested in:\n${itemNames}\n\n*Estimated Starting Total:* ₹${estimatedTotal.toLocaleString('en-IN')}\n\nCould you please let me know when Dr. Afreen is available for a clinical exam?`;
-    window.open(`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    const url = getCostEstimateWhatsAppUrl(selectedCostObjects, estimatedTotal);
+    window.open(url, '_blank');
   };
 
   return (
-    <section id="pricing" className="scroll-mt-24 py-20 lg:py-28 bg-white border-b border-stone-200">
+    <section id="pricing" className="scroll-mt-24 py-20 lg:py-28 bg-mikael-sand border-b border-mikael-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -50,7 +49,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
             We provide realistic Delhi NCR market starting ranges upfront. Final customized quotes are provided following an in-person digital exam with Dr. Afreen Fatima.
           </p>
           <div className="pt-1">
-            <span className="inline-block bg-[#FAF7F2] border border-stone-200 text-stone-600 text-xs px-3.5 py-1.5 rounded-lg font-medium">
+            <span className="inline-block bg-white border border-mikael-border text-stone-600 text-xs px-3.5 py-1.5 rounded-lg font-medium">
               * Indicative market rates for planning guidance. Exact fee determined during clinical examination.
             </span>
           </div>
@@ -62,10 +61,10 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[40px] ${
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[44px] ${
                 selectedCategory === cat
                   ? 'bg-mikael-slate-dark text-white shadow-xs'
-                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                  : 'bg-white text-stone-600 hover:bg-stone-100 border border-mikael-border'
               }`}
             >
               {cat}
@@ -90,8 +89,8 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
                   onClick={() => toggleItem(item.id)}
                   className={`p-4 sm:p-5 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-4 ${
                     isSelected
-                      ? 'border-mikael-teal bg-[#F4F9F8] shadow-xs'
-                      : 'border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50/50'
+                      ? 'border-mikael-teal bg-mikael-teal-soft shadow-xs'
+                      : 'border-mikael-border bg-white hover:border-mikael-teal/40 hover:bg-stone-50/50'
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
@@ -180,7 +179,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
                 <button
                   onClick={handleSendToWhatsApp}
                   disabled={selectedItems.length === 0}
-                  className="w-full min-h-[48px] py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-98 disabled:opacity-50 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+                  className="w-full min-h-[48px] py-3.5 px-4 bg-[#25D366] hover:bg-[#20BD5A] active:scale-98 disabled:opacity-50 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Send Estimate to WhatsApp</span>
@@ -209,7 +208,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
 
       {/* Mobile Floating Estimate Summary Bar (appears when procedures selected) */}
       {selectedItems.length > 0 && (
-        <div className="fixed bottom-20 inset-x-3 z-30 sm:hidden bg-mikael-slate-dark text-white p-3 rounded-xl shadow-2xl border border-slate-700 flex items-center justify-between gap-3 animate-in slide-in-from-bottom-4">
+        <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] inset-x-3 z-30 sm:hidden bg-mikael-slate-dark text-white p-3 rounded-xl shadow-2xl border border-slate-700 flex items-center justify-between gap-3 animate-in slide-in-from-bottom-4">
           <div className="min-w-0">
             <div className="text-[10px] text-mikael-teal font-bold uppercase tracking-wider truncate">
               Est. Total ({selectedItems.length} selected)
@@ -220,7 +219,7 @@ export const CostEstimator: React.FC<CostEstimatorProps> = ({ onOpenBooking }) =
           </div>
           <button
             onClick={handleSendToWhatsApp}
-            className="min-h-[44px] px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 shadow-xs active:scale-95 transition-all shrink-0 cursor-pointer"
+            className="min-h-[44px] px-3.5 py-2 bg-[#25D366] hover:bg-[#20BD5A] text-white text-xs font-bold rounded-lg flex items-center gap-1.5 shadow-xs active:scale-95 transition-all shrink-0 cursor-pointer"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>WhatsApp Est.</span>

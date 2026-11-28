@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Clock, Phone, Navigation, Train, Car, ExternalLink } from 'lucide-react';
+import { MapPin, Clock, Phone, Navigation, Train, Car, ExternalLink, MessageCircle } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -9,7 +9,7 @@ interface LocationHoursProps {
 
 export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) => {
   return (
-    <section id="location" className="scroll-mt-24 py-20 lg:py-28 bg-[#182026] text-white">
+    <section id="location" className="scroll-mt-24 py-20 lg:py-28 bg-mikael-charcoal text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -32,7 +32,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
           <ScrollReveal direction="right" className="lg:col-span-6 space-y-6">
             
             {/* Address Card */}
-            <div className="bg-[#242D34] p-6 rounded-2xl border border-slate-700/80 space-y-4">
+            <div className="bg-mikael-slate-dark p-6 rounded-2xl border border-slate-700/80 space-y-4">
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-lg bg-mikael-teal/15 text-mikael-teal flex items-center justify-center shrink-0 border border-mikael-teal/30">
                   <MapPin className="w-5 h-5" />
@@ -49,12 +49,12 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-col sm:flex-row gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
                 <a
                   href={CLINIC_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[46px] px-5 py-2.5 bg-mikael-teal hover:bg-mikael-teal-hover text-white font-bold text-xs rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="min-h-[46px] px-4 py-2.5 bg-mikael-teal hover:bg-mikael-teal-hover text-white font-bold text-xs rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Get Driving Directions</span>
@@ -62,8 +62,18 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
                 </a>
 
                 <a
+                  href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hi Dr. Afreen, I need assistance finding your clinic on Babu Ram Solanki Marg, Paharganj.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[46px] px-4 py-2.5 bg-[#25D366] hover:bg-[#20BD5A] text-white font-bold text-xs rounded-lg flex items-center justify-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>WhatsApp Location</span>
+                </a>
+
+                <a
                   href={`tel:${CLINIC_INFO.phone}`}
-                  className="min-h-[46px] px-5 py-2.5 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs rounded-lg flex items-center justify-center gap-2 border border-white/15 transition-colors"
+                  className="min-h-[46px] px-4 py-2.5 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs rounded-lg flex items-center justify-center gap-2 border border-white/15 transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-mikael-teal" />
                   <span>Call {CLINIC_INFO.phoneDisplay}</span>
@@ -72,7 +82,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
             </div>
 
             {/* Operating Hours Card */}
-            <div className="bg-[#242D34] p-6 rounded-2xl border border-slate-700/80 space-y-4">
+            <div className="bg-mikael-slate-dark p-6 rounded-2xl border border-slate-700/80 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-mikael-teal/15 text-mikael-teal flex items-center justify-center shrink-0">
                   <Clock className="w-4 h-4" />
@@ -101,7 +111,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
 
             {/* Metro & Transit Guide */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-[#242D34] p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+              <div className="bg-mikael-slate-dark p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
                 <Train className="w-5 h-5 text-mikael-teal shrink-0 mt-0.5" />
                 <div>
                   <div className="text-xs font-bold text-white">Nearby Metro Stations</div>
@@ -112,7 +122,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
                 </div>
               </div>
 
-              <div className="bg-[#242D34] p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+              <div className="bg-mikael-slate-dark p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
                 <Car className="w-5 h-5 text-mikael-teal shrink-0 mt-0.5" />
                 <div>
                   <div className="text-xs font-bold text-white">Parking & Drop-Off</div>
@@ -127,7 +137,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
 
           {/* Right Column: Google Maps Interactive Embed Card */}
           <ScrollReveal direction="left" delay={150} className="lg:col-span-6 space-y-4">
-            <div className="bg-[#242D34] p-4 rounded-2xl border border-slate-700/80 overflow-hidden shadow-xl">
+            <div className="bg-mikael-slate-dark p-4 rounded-2xl border border-slate-700/80 overflow-hidden shadow-xl">
               <div className="aspect-[4/3] rounded-xl overflow-hidden bg-slate-800 relative">
                 <iframe
                   title="Mikael Dental Clinic Google Map"

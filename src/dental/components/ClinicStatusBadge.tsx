@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export const ClinicStatusBadge: React.FC<{ variant?: 'nav' | 'hero' | 'footer' }> = ({ variant = 'nav' }) => {
   const [status, setStatus] = useState<{
@@ -74,10 +74,10 @@ export const ClinicStatusBadge: React.FC<{ variant?: 'nav' | 'hero' | 'footer' }
             }`}
           />
         </span>
-        <span className="font-semibold text-slate-800 tracking-tight">
+        <span className="font-semibold text-slate-200 tracking-tight">
           {status.text}:
         </span>
-        <span className="text-slate-600 font-mono">
+        <span className="text-slate-400 font-mono">
           {status.subtext}
         </span>
       </div>

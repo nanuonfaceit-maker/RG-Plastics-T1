@@ -453,3 +453,29 @@ export const getEmergencyWhatsAppUrl = (symptom?: string) => {
   return `https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent(text)}`;
 };
 
+/**
+ * Template 5: Transparent Cost Estimate Export
+ */
+export const getCostEstimateWhatsAppUrl = (
+  items: { name: string; priceDisplay: string }[],
+  totalStartingPrice: number
+) => {
+  const itemNames = items.map((i) => `• ${i.name} (from ${i.priceDisplay})`).join('\n');
+  const msg = `*Estimated Cost Request for Mikael Dental*\n━━━━━━━━━━━━━━━━━━━━\nI am interested in:\n${itemNames}\n\n*Estimated Starting Total:* ₹${totalStartingPrice.toLocaleString('en-IN')}\n\nCould you please let me know when Dr. Afreen is available for a clinical exam?`;
+  return `https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent(msg)}`;
+};
+
+/**
+ * Template 6: 60-Second Smile Assessment Quiz Export
+ */
+export const getSmileQuizWhatsAppUrl = (answers: Record<number, string>) => {
+  let msg = `*Mikael Dental Smile Assessment Results*\n━━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `1️⃣ *Primary Concern:* ${answers[0] || 'N/A'}\n`;
+  msg += `2️⃣ *Urgency:* ${answers[1] || 'N/A'}\n`;
+  msg += `3️⃣ *Anxiety / Comfort Preference:* ${answers[2] || 'N/A'}\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `_Hi Dr. Afreen, based on these quiz results, I would like to know the best time to visit your Paharganj clinic._`;
+  return `https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent(msg)}`;
+};
+
+

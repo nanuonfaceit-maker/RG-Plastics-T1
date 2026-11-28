@@ -5,7 +5,7 @@ import { ScrollReveal } from './ScrollReveal';
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section id="reviews" className="scroll-mt-24 py-20 lg:py-28 bg-[#FAF7F2] border-b border-stone-200">
+    <section id="reviews" className="scroll-mt-24 py-20 lg:py-28 bg-mikael-sand border-b border-mikael-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
@@ -22,7 +22,7 @@ export const TestimonialsSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 bg-white p-4 rounded-xl border border-stone-200 shadow-xs shrink-0">
+          <div className="flex items-center gap-4 bg-white p-4 rounded-xl border border-mikael-border shadow-xs shrink-0">
             <div className="text-3xl font-serif font-bold text-mikael-slate-dark">4.9</div>
             <div>
               <div className="flex text-amber-500">
@@ -42,7 +42,7 @@ export const TestimonialsSection: React.FC = () => {
           {TESTIMONIALS.map((review) => (
             <div
               key={review.id}
-              className="bg-white rounded-xl p-6 border border-stone-200 shadow-xs hover:border-stone-300 transition-all flex flex-col justify-between space-y-5"
+              className="bg-white rounded-xl p-6 border border-mikael-border shadow-xs hover:border-mikael-teal/40 transition-all flex flex-col justify-between space-y-5"
             >
               <div className="space-y-3">
                 {/* Top star row */}
@@ -67,7 +67,7 @@ export const TestimonialsSection: React.FC = () => {
               {/* Author footer */}
               <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-stone-100 text-stone-700 font-bold text-xs flex items-center justify-center shrink-0 border border-stone-200">
+                  <div className="w-8 h-8 rounded-full bg-stone-100 text-stone-700 font-bold text-xs flex items-center justify-center shrink-0 border border-mikael-border">
                     {review.initials}
                   </div>
                   <div>
@@ -93,7 +93,7 @@ export const TestimonialsSection: React.FC = () => {
             href={CLINIC_INFO.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 text-xs font-bold text-mikael-slate-dark hover:text-black bg-white hover:bg-stone-50 px-6 py-3 rounded-lg transition-colors border border-stone-300 min-h-[46px] shadow-xs"
+            className="inline-flex items-center justify-center gap-2 text-xs font-bold text-mikael-slate-dark hover:text-black bg-white hover:bg-stone-50 px-6 py-3 rounded-lg transition-colors border border-mikael-border min-h-[46px] shadow-xs"
           >
             <span>Read all 150+ reviews on Google Maps</span>
             <ExternalLink className="w-3.5 h-3.5" />

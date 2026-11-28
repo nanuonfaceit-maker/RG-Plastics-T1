@@ -1,140 +1,147 @@
-# Test Infrastructure & Opaque-Box E2E Testing Guide
+# Test Infrastructure & Opaque-Box E2E Testing Guide: Mikael Dental Clinic
 
 ## 1. Executive Summary & Testing Philosophy
 
-The testing infrastructure for **RG Plastics** is architected to guarantee deterministic, requirement-driven verification across all core accounting workflows, state persistence layers, and calculation engines.
+The automated test infrastructure for **Mikael Dental Clinic** is architected to guarantee deterministic, opaque-box, requirement-driven verification across all public patient touchpoints, appointment reservation workflows, WhatsApp automated messaging integrations, and architectural design tokens.
 
 ### Opaque-Box Requirement-Driven Strategy
-- **Decoupled from Implementation Details**: Tests are derived strictly from authoritative specifications documented in `ORIGINAL_REQUEST.md` and `PROJECT.md § Interface Contracts`.
-- **Pure Functional Isolation & Zero Network Flakiness**: Tests execute against deterministic in-memory calculation engines and validated data service contracts without external network dependencies or flaky HTTP timeouts.
-- **Progressive Testability**: The test harness supports dual-track execution—foundational accounting logic and existing regression suites pass continuously, while milestone-specific contract endpoints (e.g. `computeHandCashSummary`, `loadOpeningHandCash`) are asserted with actionable failure diagnostics until implemented by respective milestone workers.
+- **Decoupled from Transient Internal State**: Tests treat UI components and data services as black boxes, verifying inputs, visible DOM structures, accessible aria semantics, generated external URLs, and clinical triage flows without relying on brittle private implementation hooks.
+- **Pure In-Memory Isolation & Zero Network Flakiness**: The test harness executes directly within Node.js using React Server-Side static markup rendering and in-memory transpilation (`esbuild`). Tests run with zero external HTTP latency, zero live Meta WhatsApp API dependencies, and zero headless browser flakiness.
+- **Sub-Second Deterministic Execution**: All 103 automated test cases execute end-to-end in ~400ms via `node scratch/test_e2e_dental.mjs`.
 
 ---
 
 ## 2. Test Execution Environment & Toolchain
 
 ### Runner Environment
-- **Runtime**: Node.js (v18+) with standard assertion library (`node:assert`).
-- **Execution Engine**: `npx vite-node` (bundled with `vite`).
-- **Why `vite-node`**:
-  1. Resolves Vite TypeScript path aliases (`@/*` -> `./src/*`) defined in `tsconfig.app.json`.
-  2. Synthesizes Vite's `import.meta.env` context without requiring global Node loader hooks or external transpile steps.
-  3. Executes TypeScript files (`.ts`, `.tsx`, `.mjs`) directly with sub-second startup times.
+- **Runtime**: Node.js (v20+; validated on Node.js v24.19.0).
+- **Test Framework**: Native Node.js test runner (`node:test`, `describe`, `it`).
+- **Assertion Library**: Native Node.js strict assertions (`node:assert/strict`).
+- **JSX/TSX Transpiler**: `esbuild` in-memory CommonJS bundling (packaged via Vite/Vite ecosystem).
+- **SSR Virtual DOM Engine**: `react-dom/server` (`renderToStaticMarkup`) for high-fidelity HTML and component markup evaluation.
+- **SSR Environment Polyfill**: Lightweight global mock for browser-only CSS layout queries (`globalThis.CSS = { supports: () => false }`) ensuring safe server rendering of modern scroll-driven animations without DOMException crashes.
 
-### Test Suites Inventory
-| Suite File | Scope / Purpose | Test Count | Execution Command |
-|---|---|---|---|
-| `scratch/test_e2e_opaque.mjs` | Comprehensive Opaque-Box Requirement-Driven E2E Suite (Tiers 1–4) | 81 tests | `npx vite-node scratch/test_e2e_opaque.mjs` |
-| `scratch/test_comprehensive.mjs` | Core System Regression Suite (Party mapping, Dashboard, Summaries, Suspense, CSV, Precision) | 32 tests | `npx vite-node scratch/test_comprehensive.mjs` |
-| `scratch/test_suspense_features.mjs` | Suspense Account Smoke Suite (Status transitions, claims, reversals, CSV exports) | 7 assertions | `npx vite-node scratch/test_suspense_features.mjs` |
-
----
-
-## 3. Tiered Testing Architecture
-
-The opaque-box test suite (`scratch/test_e2e_opaque.mjs`) is structured into four progressive tiers:
-
-### Tier 1: Feature Coverage (24 Tests)
-Validates baseline functional requirements across the four core modules:
-1. **Hand Cash Formula & Balance Aggregation (7 tests)**:
-   - Baseline zero state ($Current\ Hand\ Cash = Opening\ Hand\ Cash$).
-   - Cash receipt inflows.
-   - Cash sales inflows vs. cash purchase outflows.
-   - Suspense entry deposit cash inflow.
-   - Anti-double-counting rule: Suspense claim settlement receipts are excluded from cash inflows.
-   - Cash transfer role routing (debitor as inflow, creditor as outflow).
-   - Bank-sourced transaction exclusion.
-2. **Receipt Transactions & Itemless Workflow (6 tests)**:
-   - Debtor party balance deduction (accounting sign convention: $balance -= receipt$).
-   - Enforcement of itemless data model (`items: []`, zero phantom item rows).
-   - Validation rejection for non-positive amount ($amount \le 0$).
-   - Validation rejection for missing/unselected party.
-   - Rapid double-click submission prevention guard.
-   - CSV export formatting without phantom unit rates or NaN.
-3. **Suspense Deposits, Lifecycle & Claims (6 tests)**:
-   - New entry initialization as `unclaimed` with full available balance.
-   - Partial claim transition to `partially_claimed` and available balance reduction.
-   - Full claim transition to `fully_claimed` ($available = 0$).
-   - Party ledger balance crediting on suspense claim.
-   - Reconciled cash drawer invariant: Hand Cash remains unchanged upon claim.
-   - Reversal of suspense claim restoring available balance and status.
-4. **Opening Cash Persistence & Role Security (5 tests)**:
-   - Default opening cash of 0 when unconfigured.
-   - Data structure compliance with `OpeningCashSetting`.
-   - Audit trail tracking with `OpeningCashHistory`.
-   - Security rule: Administrator role required; non-admin modification rejected.
-   - Persistent load/save service interface contract.
-
-### Tier 2: Boundary & Corner Cases (32 Tests)
-Tests rigorous edge conditions and stress limits:
-1. **Zero Opening Cash (5 tests)**: Exact 0.00 handling, zero-cash inflows, cash deficit handling (-₹300), suspense inflows from zero base, and non-nullish preservation.
-2. **Negative and Zero Amount Rejection (6 tests)**: Rejection of zero amount, negative amount, non-numeric strings, NaN, zero suspense deposit, and negative claim amounts.
-3. **Claiming Exact Available Balance (5 tests)**: Single claim for 100% entry amount, two sequential claims summing to exact balance, three fractional claims, remaining balance exhaustion, and partial reversal from fully claimed entry.
-4. **Claiming 0.01 Under Limit (5 tests)**: Claiming ₹4,999.99 on ₹5,000.00 entry leaving ₹0.01 available, status retention as `partially_claimed`, hand cash invariant preservation, and final ₹0.01 claim to zero out balance.
-5. **Claiming 0.01 Over Limit (5 tests)**: Strict rejection of ₹5,000.01 on ₹5,000.00 entry, rejection of ₹2,000.01 on ₹2,000.00 available balance, rejection of 0.02 on 0.01 balance, rejection of 0.01 on fully claimed entry, and state mutation immunity upon rejection.
-6. **Float Precision Roundings (6 tests)**: IEEE 754 precision correction ($0.10 + 0.20 = 0.30$), half-up rounding (100.005 -> 100.01), three-way fractional summation (333.33 + 333.33 + 333.34 = 1000.00), breakdown fractional roundings, high-magnitude rupee values (₹15,000,001.00), and rate-quantity multiplication.
-
-### Tier 3: Cross-Feature Combinations (18 Tests)
-Validates pairwise interactions between independent subsystems:
-1. **Receipt + Suspense Claiming Interaction (4 tests)**: Simultaneous direct receipt and suspense claim on same party, linked claim settlement receipts without double-counting, balance clearance, and ledger summary isolation.
-2. **Multiple Partial Claims Across Multiple Parties (5 tests)**: Single ₹10,000 suspense entry distributed across Party A (₹4,000), Party B (₹3,500), and Party C (₹2,500), sequential claim hand cash invariance, individual ledger balance deductions, incremental available balance drops, and selective claim reversal.
-3. **Mixed Bank/Cash Transactions (5 tests)**: Interleaved Cash and Bank receipts, interleaved Cash and Bank payments, mixed inflow classification, Payment Transfer source routing, and comprehensive multi-source ledger reconciliation.
-4. **Inactive / Deleted Party Handling (4 tests)**: Exclusion of inactive party with receipt from active summaries while preserving cash drawer inflow, tracking claims against inactive parties in suspense logs, unique party count exclusion on Dashboard, and ledger restoration upon party reactivation.
-
-### Tier 4: Real-World Acceptance Scenarios (7 Tests)
-Executes the authoritative 6-step cumulative end-to-end acceptance sequence from `ORIGINAL_REQUEST.md`:
-1. **Step 1**: Setting Opening Hand Cash to ₹10,000 -> Current Hand Cash = ₹10,000, Unclaimed Suspense = ₹0.
-2. **Step 2**: Saving ₹3,000 Receipt -> Hand Cash = ₹13,000, Party A balance reduced by ₹3,000, 0 phantom items.
-3. **Step 3**: Recording ₹5,000 Suspense entry -> Hand Cash = ₹18,000, Unclaimed Suspense = ₹5,000.
-4. **Step 4**: Claiming ₹2,000 against Party A -> Hand Cash remains ₹18,000, Unclaimed Suspense = ₹3,000, Party A credited ₹2,000.
-5. **Step 5**: Claiming remaining ₹3,000 against Party B -> Hand Cash remains ₹18,000, Unclaimed Suspense = ₹0, Party B credited ₹3,000.
-6. **Step 6**: Attempting claim > available balance (e.g. ₹500 on fully claimed entry) is strictly rejected.
-7. **Step 7**: Cumulative reconciliation state audit verifying total inflows (₹8,000), total outflows (₹0), net hand cash (₹18,000), and party ledger balance credits.
-
----
-
-## 4. Authoritative Calculation Rules & Formulas
-
-### Hand Cash Authoritative Formula
-$$\text{Current Hand Cash} = \text{Opening Hand Cash} + \text{Total Cash Inflows} - \text{Total Cash Outflows}$$
-
-Where:
-- $\text{Total Cash Inflows} = \text{Cash Receipts} + \text{Cash Sales} + \text{Transfers into Cash} + \text{Cash Suspense Deposits}$
-- $\text{Total Cash Outflows} = \text{Cash Payments} + \text{Cash Purchases} + \text{Transfers from Cash}$
-
-### Anti-Double-Counting Reconciliation Rule
-When funds are deposited into Suspense, physical cash enters the drawer ($\text{Inflow} += \text{Suspense Amount}$).
-When a Suspense claim is later matched to a customer/debtor, a settlement `Receipt` transaction is generated for the party's ledger.
-**Rule**: Any Receipt transaction with a suspense settlement origin (`narration` contains `[Suspense Claim: ...]`, `itemName` is `Suspense Claim Settlement`, or `source: 'Suspense'`) is **strictly excluded** from Hand Cash inflows to prevent double-counting.
-
-### Accounting Ledger Sign Conventions
-- **Debtors (Receivables)**:
-  - $\text{Sale} \implies \text{Balance} += \text{Amount}$
-  - $\text{Receipt} \implies \text{Balance} -= \text{Amount}$
-- **Creditors (Payables)**:
-  - $\text{Purchase} \implies \text{Balance} -= \text{Amount}$
-  - $\text{Payment} \implies \text{Balance} += \text{Amount}$
-- **Payment Transfers**:
-  - Creditor Party $\implies \text{Balance} -= \text{Amount}$
-  - Debtor Party $\implies \text{Balance} += \text{Amount}$
-
----
-
-## 5. Standard Verification Commands
-
+### Single Canonical Execution Command
 ```bash
-# 1. Run the Opaque-Box E2E Test Suite (81 tests across Tiers 1-4)
-npx vite-node scratch/test_e2e_opaque.mjs
-
-# 2. Run the Core Regression Suite (32 tests)
-npx vite-node scratch/test_comprehensive.mjs
-
-# 3. Run the Suspense Smoke Test (7 assertions)
-npx vite-node scratch/test_suspense_features.mjs
-
-# 4. Verify TypeScript Typechecking (0 errors)
-npx tsc --noEmit
-
-# 5. Verify Production Build (0 errors)
-npm run build
+node scratch/test_e2e_dental.mjs
 ```
+
+---
+
+## 3. Comprehensive Feature Inventory (15 Core Areas)
+
+| # | Feature Area | Primary Component(s) | Source File | Contract / Requirement | Tier 1 Tests |
+|---|--------------|----------------------|-------------|------------------------|--------------|
+| 1 | **Navbar** | `Navbar`, `ScrollProgressBar`, `ClinicStatusBadge` | `src/dental/components/Navbar.tsx` | R3, R5, PROJECT § 4 | 6 tests |
+| 2 | **Hero Section** | `HeroSection`, `ScrollReveal` | `src/dental/components/HeroSection.tsx` | R2, R3, PROJECT § 5 | 6 tests |
+| 3 | **Emergency Triage** | `EmergencyBanner`, `EMERGENCY_STEPS` | `src/dental/components/EmergencyBanner.tsx` | R3, R4, PROJECT § 6 | 5 tests |
+| 4 | **Clinic Tour** | `ClinicTour`, `CLINIC_PHOTOS` | `src/dental/components/ClinicTour.tsx` | R2, R3, PROJECT § 7 | 5 tests |
+| 5 | **Services Grid** | `ServicesGrid`, `TREATMENTS` | `src/dental/components/ServicesGrid.tsx` | R3, R4, PROJECT § 8 | 6 tests |
+| 6 | **Cost Estimator** | `CostEstimator`, `COST_ITEMS` | `src/dental/components/CostEstimator.tsx` | R3, R4, PROJECT § 9 | 6 tests |
+| 7 | **Smile Quiz** | `SmileQuiz`, `QUIZ_QUESTIONS` | `src/dental/components/SmileQuiz.tsx` | R3, R4, PROJECT § 10 | 5 tests |
+| 8 | **Doctor Profile** | `DoctorProfile`, `CLINIC_INFO` | `src/dental/components/DoctorProfile.tsx` | R3, PROJECT § 11 | 5 tests |
+| 9 | **Before/After Gallery** | `BeforeAfterGallery`, `BEFORE_AFTER_CASES` | `src/dental/components/BeforeAfterGallery.tsx` | R3, PROJECT § 12 | 5 tests |
+| 10 | **Testimonials** | `TestimonialsSection`, `TESTIMONIALS` | `src/dental/components/TestimonialsSection.tsx` | R3, PROJECT § 13 | 5 tests |
+| 11 | **FAQ Section** | `FAQSection` | `src/dental/components/FAQSection.tsx` | R3, PROJECT § 14 | 5 tests |
+| 12 | **Location & Hours** | `LocationHours`, `ClinicStatusBadge` | `src/dental/components/LocationHours.tsx` | R3, PROJECT § 15 | 5 tests |
+| 13 | **Booking Modal** | `BookingModal` | `src/dental/components/BookingModal.tsx` | R3, R4, PROJECT § 16 | 5 tests |
+| 14 | **Mobile Sticky Bar** | `MobileStickyBar` | `src/dental/components/MobileStickyBar.tsx` | R3, R5, PROJECT § 17 | 5 tests |
+| 15 | **WhatsApp Link Format** | `createWhatsAppBookingUrl`, `getTreatmentWhatsAppUrl`, `getEmergencyWhatsAppUrl` | `src/dental/dentalData.ts` | R4, PROJECT § 18 | 5 tests |
+
+---
+
+## 4. Tiered Testing Architecture & Thresholds
+
+The automated test suite (`scratch/test_e2e_dental.mjs`) is organized into four distinct tiers of testing depth, supplemented by an architectural integrity validation tier:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                        MIKAEL DENTAL E2E SUITE                         │
+├────────────────────────────────────────────────────────────────────────┤
+│  Tier 1: Feature Coverage (79 tests)                                   │
+│  ├── Navbar (6)              ├── Clinic Tour (5)   ├── Services (6)    │
+│  ├── Hero Section (6)        ├── Emergency (5)     ├── Estimator (6)   │
+│  ├── Smile Quiz (5)          ├── Doctor Bio (5)    ├── Gallery (5)     │
+│  ├── Testimonials (5)        ├── FAQ (5)           ├── Location (5)    │
+│  ├── Booking Modal (5)       ├── Sticky Bar (5)    ├── WhatsApp (5)    │
+├────────────────────────────────────────────────────────────────────────┤
+│  Tier 2: Boundary & Corner Cases (8 tests)                             │
+│  ├── Empty form validation   ├── Indian phone sanitization             │
+│  ├── Non-standard options    ├── UTF-8 Hindi / emoji URL encoding      │
+│  ├── Viewport <640px classes ├── Zero / Full selection cost sums       │
+│  └── IST operating schedule boundary transitions                       │
+├────────────────────────────────────────────────────────────────────────┤
+│  Tier 3: Cross-Feature Combinations (6 tests)                          │
+│  ├── Quiz completion -> WhatsApp message synthesis                    │
+│  ├── Service card select -> Prefilled treatment WhatsApp link          │
+│  ├── Cost Estimator multi-select -> Aggregate WhatsApp itemization     │
+│  ├── Doctor profile -> Direct consult CTA message                      │
+│  ├── Emergency Banner -> Urgent booking modal prefilled flow           │
+│  └── Services Grid flagship cards -> Booking modal title flow          │
+├────────────────────────────────────────────────────────────────────────┤
+│  Tier 4: Real-World Acceptance Scenarios (4 tests)                     │
+│  ├── Scenario 4.1: Acute toothache emergency triage journey            │
+│  ├── Scenario 4.2: High-value dental implant consultation flow         │
+│  ├── Scenario 4.3: Sunday off-hours inquiry journey                    │
+│  └── Scenario 4.4: Dental anxiety patient reassurance flow             │
+├────────────────────────────────────────────────────────────────────────┤
+│  Architectural Integrity: Tailwind Design Tokens Contract (6 tests)    │
+│  ├── mikael-teal (#1E8E82)   ├── mikael-slate (#384955)                │
+│  ├── mikael-teak (#C49258)   ├── mikael-crimson (#DC2626)              │
+│  ├── mikael-amber (#E5A93B)  └── Restored amber-400 (#fbbf24)          │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### Coverage Thresholds vs. Actual Results
+
+| Testing Tier | Mandated Threshold | Actual Implemented | Passing | Pass Rate | Status |
+|---|---|---|---|---|---|
+| **Tier 1: Feature Coverage** | >= 5 tests per area (>= 75 total) | 79 tests | 79 | 100% | **PASSED** |
+| **Tier 2: Boundary & Corner Cases** | >= 5 edge cases | 8 tests | 8 | 100% | **PASSED** |
+| **Tier 3: Cross-Feature Combinations** | >= 4 journeys | 6 tests | 6 | 100% | **PASSED** |
+| **Tier 4: Real-World Scenarios** | >= 3 end-to-end flows | 4 tests | 4 | 100% | **PASSED** |
+| **Architectural Integrity** | Strict token conformance | 6 tests | 6 | 100% | **PASSED** |
+| **Total Test Suite** | **>= 87 tests** | **103 tests** | **103** | **100%** | **PASSED** |
+
+---
+
+## 5. Authoritative Contracts & Sources of Truth
+
+### A. WhatsApp Link Generation Contract (`PROJECT.md § Interface Contracts`)
+1. **Base URL Format**: `https://wa.me/919910944124?text=${encodeURIComponent(message)}`
+2. **Director Phone**: `919910944124` (Dr. Afreen Fatima)
+3. **Secondary Helpline**: `+91 70118 83131` / `917011883131`
+4. **Message Templates Asserted**:
+   - General enquiry template
+   - Treatment-specific template with starting price
+   - Emergency toothache triage template with `🚨 *DENTAL EMERGENCY ALERT*` prefix
+   - Appointment booking template with structured markdown fields (Name, Phone, Treatment, Date, Window)
+   - Cost estimator export with itemized bullet points and aggregate starting total
+
+### B. Color Tokens Contract (`PROJECT.md § Color Tokens Contract`)
+- `mikael-teal`: `#1E8E82` (hover `#166E65`) — Verified
+- `mikael-slate`: `#384955` (dark `#26323C`) — Verified
+- `mikael-teak`: `#C49258` (dark `#986831`) — Verified
+- `mikael-crimson`: `#DC2626` (hover `#B91C1C`) — Verified
+- `mikael-amber`: `#E5A93B` (soft `#FEF9EE`) — Verified
+- Standard Tailwind `amber-400`: `#fbbf24` (restored, zero collision with Catppuccin) — Verified
+
+### C. Zero Fabrication Standards (`ORIGINAL_REQUEST.md § Acceptance Criteria`)
+- Doctor verified: Dr. Afreen Fatima (Founder & Lead Dental Surgeon, 10+ Yrs Exp).
+- Address verified: 7317-7318, Babu Ram Solanki Marg, near Mezban Restaurant, Opposite Fauji Dhaba, Aram Nagar, Paharganj, New Delhi, Delhi 110055.
+- Operating Hours verified: Mon–Sat 10:00 AM – 9:00 PM, Sunday 10:00 AM – 5:00 PM, 24/7 on-call emergency triage.
+- Testimonials verified: 5 real Google reviews (Joe Payne, Owais Ahmad, Kanishka Bidlan, Shilpi Nagar, Meraj Ahamad).
+
+---
+
+## 6. Verification and Maintenance
+
+To verify the test suite at any point:
+```bash
+# Run the complete test suite
+node scratch/test_e2e_dental.mjs
+
+# Run with Node.js built-in spec reporter
+node --test-reporter=spec scratch/test_e2e_dental.mjs
+```
+The test suite is completely independent of external servers, APIs, or database connections. All tests are isolated, stateless, and safe for continuous integration.

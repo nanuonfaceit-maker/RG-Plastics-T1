@@ -48,7 +48,7 @@ export const ClinicTour: React.FC = () => {
   const current = photos.find((p) => p.id === activePhoto) || photos[0];
 
   return (
-    <section id="clinic-tour" className="py-20 lg:py-28 bg-[#FAF7F2] border-t border-stone-200">
+    <section id="clinic-tour" className="py-20 lg:py-28 bg-white border-b border-mikael-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -66,7 +66,7 @@ export const ClinicTour: React.FC = () => {
 
         {/* Space Selector Tabs */}
         <div className="flex justify-center mb-8 sm:mb-10">
-          <div className="inline-flex p-1.5 rounded-xl bg-stone-200/70 border border-stone-300/60 overflow-x-auto no-scrollbar max-w-full">
+          <div className="inline-flex p-1.5 rounded-xl bg-mikael-linen border border-mikael-border overflow-x-auto no-scrollbar max-w-full">
             {photos.map((p) => (
               <button
                 key={p.id}
@@ -84,7 +84,7 @@ export const ClinicTour: React.FC = () => {
         </div>
 
         {/* Exhibition Frame */}
-        <div className="bg-white rounded-2xl border border-stone-200 shadow-xs overflow-hidden grid lg:grid-cols-12">
+        <div className="bg-white rounded-2xl border border-mikael-border shadow-xs overflow-hidden grid lg:grid-cols-12">
           
           {/* Photographic Exhibition Panel */}
           <div className="lg:col-span-7 bg-stone-100 relative group aspect-[4/3] lg:aspect-auto lg:min-h-[520px]">
@@ -124,7 +124,7 @@ export const ClinicTour: React.FC = () => {
               </div>
 
               {/* Specification List */}
-              <div className="divide-y divide-stone-200/80 pt-2">
+              <div className="divide-y divide-mikael-border pt-2">
                 {current.specs.map((spec, i) => (
                   <div key={i} className="py-3 text-xs space-y-0.5">
                     <span className="font-bold text-mikael-slate-dark tracking-wide uppercase text-[10px] text-stone-500 block">
@@ -139,7 +139,7 @@ export const ClinicTour: React.FC = () => {
             </div>
 
             {/* Bottom Meta Note */}
-            <div className="pt-4 border-t border-stone-200 flex items-center justify-between text-xs text-stone-500">
+            <div className="pt-4 border-t border-mikael-border flex items-center justify-between text-xs text-stone-500">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-mikael-teal" />
                 <span>Class-B Hospital Autoclave</span>

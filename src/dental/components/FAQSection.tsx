@@ -55,7 +55,7 @@ export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void 
   };
 
   return (
-    <section id="faqs" className="scroll-mt-24 py-20 lg:py-28 bg-[#FAF7F2] border-b border-stone-200">
+    <section id="faqs" className="scroll-mt-24 py-20 lg:py-28 bg-white border-b border-mikael-border">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
@@ -79,7 +79,7 @@ export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void 
               <ScrollReveal key={idx} direction="up" delay={idx * 60}>
                 <div
                   className={`bg-white rounded-2xl border transition-all duration-200 overflow-hidden ${
-                    isOpen ? 'border-mikael-teal/60 shadow-sm' : 'border-stone-200 hover:border-stone-300'
+                    isOpen ? 'border-mikael-teal/60 shadow-sm' : 'border-mikael-border hover:border-mikael-teal/30'
                   }`}
                 >
                   <button
@@ -122,7 +122,7 @@ export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void 
         </div>
 
         {/* Bottom Help Strip */}
-        <ScrollReveal direction="up" delay={200} className="mt-12 bg-white rounded-2xl p-6 sm:p-8 border border-stone-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
+        <ScrollReveal direction="up" delay={200} className="mt-12 bg-white rounded-2xl p-6 sm:p-8 border border-mikael-border shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="font-serif text-lg text-mikael-slate-dark font-normal">
               Have a specific clinical question not answered here?
@@ -137,7 +137,7 @@ export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void 
               href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hi Dr. Afreen, I have a specific question about dental treatment at Mikael Dental.')}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[46px] px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-bold text-xs rounded-lg flex items-center gap-2 transition-all shadow-xs"
+              className="min-h-[46px] px-5 py-2.5 bg-[#25D366] hover:bg-[#20BD5A] active:scale-98 text-white font-bold text-xs rounded-lg flex items-center gap-2 transition-all shadow-xs"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Ask Dr. Afreen on WhatsApp</span>

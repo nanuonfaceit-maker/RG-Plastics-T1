@@ -80,9 +80,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
   return (
     <>
       <ScrollProgressBar />
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs transition-all">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-mikael-border shadow-xs transition-all">
         {/* Top announcement strip (desktop & tablet) */}
-        <div className="bg-[#182026] text-slate-300 text-[11px] px-4 py-2 hidden md:block border-b border-slate-800">
+        <div className="bg-mikael-charcoal text-slate-300 text-[11px] px-4 py-2 hidden md:block border-b border-slate-800">
           <div className="max-w-7xl mx-auto flex justify-between items-center">
             <div className="flex items-center gap-3">
               <ClinicStatusBadge variant="nav" />
@@ -218,7 +218,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
                 MD
               </div>
               <div>
-                <span className="font-extrabold text-base text-mikael-slate-dark tracking-tight">Mikael Dental</span>
+                <span className="font-serif font-bold text-base text-mikael-slate-dark tracking-tight">Mikael Dental</span>
                 <span className="block text-[10px] text-mikael-slate font-medium">Paharganj, Central Delhi</span>
               </div>
             </div>

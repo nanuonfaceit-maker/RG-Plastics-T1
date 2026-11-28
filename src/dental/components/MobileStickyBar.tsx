@@ -26,7 +26,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onOpenBooking 
           href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hi Dr. Afreen, I would like to book a dental consultation at Mikael Dental.')}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 min-h-[48px] py-2.5 px-2 bg-mikael-teal active:scale-95 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-xs transition-all"
+          className="flex-1 min-h-[48px] py-2.5 px-2 bg-[#25D366] hover:bg-[#20BD5A] active:scale-95 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-xs transition-all"
           aria-label="WhatsApp Doctor"
         >
           <MessageCircle className="w-3.5 h-3.5 fill-white/20" />

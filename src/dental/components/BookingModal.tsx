@@ -9,16 +9,47 @@ interface BookingModalProps {
   onClose: () => void;
 }
 
+const normalizeTreatment = (val: string): string => {
+  if (!val) return 'General Consultation & Digital X-Ray';
+  const lower = val.toLowerCase();
+  if (lower.includes('emergency') || lower.includes('toothache') || lower.includes('acute') || lower.includes('severe pain')) {
+    return 'Acute Dental Emergency / Severe Pain';
+  }
+  return val;
+};
+
+const getTodayISTString = () => {
+  const now = new Date();
+  const utcTime = now.getTime() + now.getTimezoneOffset() * 60000;
+  const istDate = new Date(utcTime + 3600000 * 5.5);
+  const year = istDate.getFullYear();
+  const month = String(istDate.getMonth() + 1).padStart(2, '0');
+  const day = String(istDate.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const STANDARD_TREATMENTS = [
+  'General Consultation & Digital X-Ray',
+  'Single-Sitting Root Canal (RCT)',
+  'Permanent Dental Implants',
+  'Invisible Clear Aligners Assessment',
+  'Wisdom Tooth Pain / Extraction',
+  'Teeth Cleaning & Laser Whitening',
+  'Precision Dentures & Crown Fitting',
+  'Acute Dental Emergency / Severe Pain',
+];
+
 export const BookingModal: React.FC<BookingModalProps> = ({
   isOpen,
   initialTreatment = '',
   onClose,
 }) => {
+  const todayIST = getTodayISTString();
   const [formData, setFormData] = useState<AppointmentFormData>({
     name: '',
     phone: '',
-    treatment: initialTreatment || 'General Consultation & Digital X-Ray',
-    preferredDate: new Date().toISOString().split('T')[0],
+    treatment: normalizeTreatment(initialTreatment) || 'General Consultation & Digital X-Ray',
+    preferredDate: todayIST,
     preferredTimeWindow: 'Morning (10 AM - 1 PM)',
     notes: '',
   });
@@ -27,7 +58,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   useEffect(() => {
     if (initialTreatment) {
-      setFormData((prev) => ({ ...prev, treatment: initialTreatment }));
+      setFormData((prev) => ({ ...prev, treatment: normalizeTreatment(initialTreatment) }));
     }
   }, [initialTreatment]);
 
@@ -63,6 +94,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   const handlePhoneCallback = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.name.trim() || formData.phone.trim().length < 10) {
+      alert('Please provide your name and a valid 10-digit mobile number so our reception can call you back.');
+      return;
+    }
     setSubmitted(true);
   };
 
@@ -71,7 +106,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       
       {/* Modal Dialog Card (Bottom-Sheet on mobile, centered card on desktop) */}
       <div
-        className="bg-white rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-8 shadow-2xl border-t sm:border border-slate-200/90 relative max-h-[92vh] overflow-y-auto pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:pb-8 animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200"
+        className="bg-white rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-8 shadow-2xl border-t sm:border border-mikael-border relative max-h-[92vh] overflow-y-auto pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:pb-8 animate-in slide-in-from-bottom-6 sm:zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-title"
@@ -104,13 +139,27 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </p>
             </div>
 
+            {/* 3-Step Visual Progress Tracker */}
+            <div className="grid grid-cols-3 gap-2 mb-5 pb-3 border-b border-mikael-border text-center text-[10px] font-bold text-mikael-slate">
+              <div className="bg-mikael-teal-soft text-mikael-teal py-1.5 px-2 rounded-md border border-mikael-teal/20">
+                1. Procedure
+              </div>
+              <div className="bg-mikael-slate-soft text-mikael-slate-dark py-1.5 px-2 rounded-md border border-mikael-border">
+                2. Schedule
+              </div>
+              <div className="bg-mikael-slate-soft text-mikael-slate-dark py-1.5 px-2 rounded-md border border-mikael-border">
+                3. Contact
+              </div>
+            </div>
+
             <form onSubmit={handleWhatsAppSubmit} className="space-y-4">
               
-              {/* Treatment selector */}
-              <div>
-                <label className="block text-xs font-bold text-mikael-slate-dark mb-1">
-                  Select Treatment or Chief Complaint
-                </label>
+              {/* Step 1: Clinical Procedure & Care Tier */}
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-bold text-mikael-teal uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="w-4 h-4 rounded-full bg-mikael-teal text-white flex items-center justify-center text-[10px]">1</span>
+                  <span>Select Clinical Procedure</span>
+                </div>
                 <select
                   value={formData.treatment}
                   onChange={(e) => setFormData({ ...formData, treatment: e.target.value })}
@@ -124,81 +173,97 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <option value="Teeth Cleaning & Laser Whitening">Teeth Cleaning & Laser Whitening</option>
                   <option value="Precision Dentures & Crown Fitting">Precision Dentures & Crown Fitting</option>
                   <option value="Acute Dental Emergency / Severe Pain">Acute Dental Emergency / Severe Pain</option>
+                  {!STANDARD_TREATMENTS.includes(formData.treatment) && (
+                    <option value={formData.treatment}>{formData.treatment}</option>
+                  )}
                 </select>
               </div>
 
-              {/* Date & Time Slot Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-mikael-slate-dark mb-1">
-                    Preferred Date
-                  </label>
-                  <input
-                    type="date"
-                    required
-                    value={formData.preferredDate}
-                    onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                    className="w-full min-h-[48px] text-base sm:text-sm p-3 rounded-xl border border-mikael-border focus:border-mikael-teal focus:ring-2 focus:ring-mikael-teal/20 outline-hidden bg-mikael-linen"
-                  />
+              {/* Step 2: Preferred Schedule & Time Window */}
+              <div className="space-y-1.5 pt-1">
+                <div className="text-[11px] font-bold text-mikael-teal uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="w-4 h-4 rounded-full bg-mikael-teal text-white flex items-center justify-center text-[10px]">2</span>
+                  <span>Preferred Schedule & Time Window</span>
                 </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-mikael-slate mb-1">
+                      Date (Today or Future)
+                    </label>
+                    <input
+                      type="date"
+                      required
+                      min={todayIST}
+                      value={formData.preferredDate}
+                      onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
+                      className="w-full min-h-[48px] text-base sm:text-sm p-3 rounded-xl border border-mikael-border focus:border-mikael-teal focus:ring-2 focus:ring-mikael-teal/20 outline-hidden bg-mikael-linen"
+                    />
+                  </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-mikael-slate-dark mb-1">
-                    Time Window
-                  </label>
-                  <select
-                    value={formData.preferredTimeWindow}
-                    onChange={(e) => setFormData({ ...formData, preferredTimeWindow: e.target.value as any })}
-                    className="w-full min-h-[48px] text-base sm:text-sm p-3 rounded-xl border border-mikael-border focus:border-mikael-teal focus:ring-2 focus:ring-mikael-teal/20 outline-hidden bg-mikael-linen font-medium"
-                  >
-                    <option value="Morning (10 AM - 1 PM)">Morning (10 AM - 1 PM)</option>
-                    <option value="Afternoon (2 PM - 5 PM)">Afternoon (2 PM - 5 PM)</option>
-                    <option value="Evening (5 PM - 9 PM)">Evening (5 PM - 9 PM)</option>
-                    <option value="Urgent / Emergency">Immediate / Urgent</option>
-                  </select>
+                  <div>
+                    <label className="block text-xs font-semibold text-mikael-slate mb-1">
+                      Time Window
+                    </label>
+                    <select
+                      value={formData.preferredTimeWindow}
+                      onChange={(e) => setFormData({ ...formData, preferredTimeWindow: e.target.value as any })}
+                      className="w-full min-h-[48px] text-base sm:text-sm p-3 rounded-xl border border-mikael-border focus:border-mikael-teal focus:ring-2 focus:ring-mikael-teal/20 outline-hidden bg-mikael-linen font-medium"
+                    >
+                      <option value="Morning (10 AM - 1 PM)">Morning (10 AM - 1 PM)</option>
+                      <option value="Afternoon (2 PM - 5 PM)">Afternoon (2 PM - 5 PM)</option>
+                      <option value="Evening (5 PM - 9 PM)">Evening (5 PM - 9 PM)</option>
+                      <option value="Urgent / Emergency">Immediate / Urgent</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 
-              {/* Patient Name & Mobile */}
-              <div className="space-y-3">
-                <div>
-                  <label className="block text-xs font-bold text-mikael-slate-dark mb-1">
-                    Patient Full Name
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 text-mikael-slate absolute left-3.5 top-4" />
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Rahul Sharma"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full min-h-[48px] text-base sm:text-sm pl-10 pr-4 py-3 rounded-xl border border-mikael-border focus:border-mikael-teal focus:ring-2 focus:ring-mikael-teal/20 outline-hidden bg-mikael-linen"
-                    />
-                  </div>
+              {/* Step 3: Patient Contact Details */}
+              <div className="space-y-1.5 pt-1">
+                <div className="text-[11px] font-bold text-mikael-teal uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="w-4 h-4 rounded-full bg-mikael-teal text-white flex items-center justify-center text-[10px]">3</span>
+                  <span>Patient Contact Details</span>
                 </div>
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-mikael-slate mb-1">
+                      Patient Full Name
+                    </label>
+                    <div className="relative">
+                      <User className="w-4 h-4 text-mikael-slate absolute left-3.5 top-4" />
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Rahul Sharma"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full min-h-[48px] text-base sm:text-sm pl-10 pr-4 py-3 rounded-xl border border-mikael-border focus:border-mikael-teal focus:ring-2 focus:ring-mikael-teal/20 outline-hidden bg-mikael-linen"
+                      />
+                    </div>
+                  </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-mikael-slate-dark mb-1">
-                    Mobile Number (WhatsApp Preferred)
-                  </label>
-                  <div className="relative">
-                    <Phone className="w-4 h-4 text-mikael-slate absolute left-3.5 top-4" />
-                    <input
-                      type="tel"
-                      required
-                      placeholder="e.g. +91 98765 43210"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full min-h-[48px] text-base sm:text-sm pl-10 pr-4 py-3 rounded-xl border border-mikael-border focus:border-mikael-teal focus:ring-2 focus:ring-mikael-teal/20 outline-hidden bg-mikael-linen"
-                    />
+                  <div>
+                    <label className="block text-xs font-semibold text-mikael-slate mb-1">
+                      Mobile Number (WhatsApp Preferred)
+                    </label>
+                    <div className="relative">
+                      <Phone className="w-4 h-4 text-mikael-slate absolute left-3.5 top-4" />
+                      <input
+                        type="tel"
+                        required
+                        placeholder="e.g. +91 98765 43210"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="w-full min-h-[48px] text-base sm:text-sm pl-10 pr-4 py-3 rounded-xl border border-mikael-border focus:border-mikael-teal focus:ring-2 focus:ring-mikael-teal/20 outline-hidden bg-mikael-linen"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* Optional note */}
               <div>
-                <label className="block text-xs font-bold text-mikael-slate-dark mb-1">
+                <label className="block text-xs font-semibold text-mikael-slate mb-1">
                   Symptoms or Special Requests (Optional)
                 </label>
                 <textarea
@@ -214,7 +279,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="pt-2 space-y-2.5">
                 <button
                   type="submit"
-                  className="w-full min-h-[48px] py-3.5 px-4 bg-mikael-teal hover:bg-mikael-teal-hover active:scale-98 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-md shadow-mikael-teal/20 transition-all cursor-pointer"
+                  className="w-full min-h-[48px] py-3.5 px-4 bg-[#25D366] hover:bg-[#20BD5A] active:scale-98 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 transition-all cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 fill-white/20" />
                   <span>Confirm Slot via WhatsApp (Instant)</span>
@@ -223,7 +288,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <button
                   type="button"
                   onClick={handlePhoneCallback}
-                  className="w-full min-h-[44px] py-2.5 px-4 bg-mikael-slate-soft hover:bg-mikael-slate-100 text-mikael-slate-dark font-semibold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 px-4 bg-mikael-slate-soft hover:bg-mikael-slate-100 text-mikael-slate-dark font-semibold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer border border-mikael-border"
                 >
                   <span>Or request a phone call back</span>
                 </button>

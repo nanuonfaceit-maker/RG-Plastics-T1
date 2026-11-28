@@ -14,7 +14,7 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({ onOpenBo
   const activeCase = BEFORE_AFTER_CASES[activeCaseIndex];
 
   return (
-    <section id="results" className="scroll-mt-24 py-20 lg:py-28 bg-white border-b border-stone-200">
+    <section id="results" className="scroll-mt-24 py-20 lg:py-28 bg-white border-b border-mikael-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
@@ -48,7 +48,7 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({ onOpenBo
             ))}
           </div>
 
-          <div className="inline-flex p-1 rounded-lg bg-stone-100 border border-stone-200 shrink-0">
+          <div className="inline-flex p-1 rounded-lg bg-stone-100 border border-mikael-border shrink-0">
             <button
               onClick={() => setViewMode('slider')}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
@@ -71,7 +71,7 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({ onOpenBo
         </div>
 
         {/* Active Case Display */}
-        <ScrollReveal direction="up" delay={100} className="bg-[#FAF7F2] rounded-2xl p-6 sm:p-10 border border-stone-200 shadow-xs max-w-5xl mx-auto">
+        <ScrollReveal direction="up" delay={100} className="bg-mikael-linen rounded-2xl p-6 sm:p-10 border border-mikael-border shadow-xs max-w-5xl mx-auto">
           <div className="grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Visuals: Interactive Split Slider OR Side-by-Side */}
@@ -86,11 +86,14 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({ onOpenBo
               ) : (
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 border border-stone-300">
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 border border-mikael-border">
                       <img
                         src={activeCase.beforeImage}
                         alt={`Before ${activeCase.title}`}
                         className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = '/clinic/treatment_room.png';
+                        }}
                       />
                       <span className="absolute bottom-2 left-2 bg-black/60 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded backdrop-blur-xs">
                         Before
@@ -105,6 +108,9 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({ onOpenBo
                         src={activeCase.afterImage}
                         alt={`After ${activeCase.title}`}
                         className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = '/clinic/treatment_room.png';
+                        }}
                       />
                       <span className="absolute bottom-2 left-2 bg-mikael-teal text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded backdrop-blur-xs">
                         Restored
@@ -118,7 +124,7 @@ export const BeforeAfterGallery: React.FC<BeforeAfterGalleryProps> = ({ onOpenBo
 
             {/* Case Details & Narrative */}
             <div className="md:col-span-5 space-y-4">
-              <div className="inline-flex items-center gap-1.5 text-xs text-stone-600 bg-white px-2.5 py-1 rounded-md border border-stone-200">
+              <div className="inline-flex items-center gap-1.5 text-xs text-stone-600 bg-white px-2.5 py-1 rounded-md border border-mikael-border">
                 <Clock className="w-3.5 h-3.5 text-mikael-teal" />
                 <span>Treatment Duration: <strong>{activeCase.duration}</strong></span>
               </div>

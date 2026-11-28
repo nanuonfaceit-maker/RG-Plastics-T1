@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { ChevronsLeftRight, Sparkles } from 'lucide-react';
 
 interface BeforeAfterSliderProps {
@@ -43,7 +43,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`relative select-none overflow-hidden rounded-2xl border border-stone-200/90 shadow-md ${aspectRatio} ${className} cursor-ew-resize group`}
+      className={`relative select-none overflow-hidden rounded-2xl border border-mikael-border shadow-md ${aspectRatio} ${className} cursor-ew-resize group`}
       onMouseDown={() => setIsDragging(true)}
       onMouseUp={() => setIsDragging(false)}
       onMouseLeave={() => setIsDragging(false)}
@@ -58,6 +58,9 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         alt={afterLabel}
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         loading="lazy"
+        onError={(e) => {
+          (e.target as HTMLImageElement).src = '/clinic/treatment_room.png';
+        }}
       />
       <div className="absolute top-3 right-3 z-10 bg-mikael-teal/90 backdrop-blur-xs text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow-xs flex items-center gap-1">
         <Sparkles className="w-3 h-3" />
@@ -75,6 +78,9 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           className="absolute inset-0 w-full h-full object-cover object-center max-w-none"
           style={{ width: containerRef.current ? `${containerRef.current.offsetWidth}px` : '100%' }}
           loading="lazy"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = '/clinic/treatment_room.png';
+          }}
         />
         <div className="absolute top-3 left-3 z-10 bg-stone-900/80 backdrop-blur-xs text-stone-200 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow-xs">
           {beforeLabel}
