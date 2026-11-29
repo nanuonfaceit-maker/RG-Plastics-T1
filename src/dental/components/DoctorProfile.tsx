@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, MessageCircle, ShieldCheck, HeartHandshake, Sparkles, Star } from 'lucide-react';
+import { Calendar, MessageCircle } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
 import { AnimatedCounter } from './AnimatedCounter';
 import { ScrollReveal } from './ScrollReveal';
@@ -10,18 +10,20 @@ interface DoctorProfileProps {
 
 export const DoctorProfile: React.FC<DoctorProfileProps> = ({ onOpenBooking }) => {
   return (
-    <section id="doctor" className="scroll-mt-24 py-20 lg:py-28 bg-mikael-linen border-b border-mikael-border">
+    <section id="doctor" className="scroll-mt-24 py-12 sm:py-16 lg:py-28 bg-mikael-linen border-b border-mikael-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Dignified Portrait & Clinical Credentials */}
           <ScrollReveal direction="right" className="lg:col-span-5">
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-mikael-border shadow-sm max-w-md mx-auto">
+            <div className="bg-white p-4 sm:p-5 rounded-xl border border-mikael-border shadow-sm max-w-md mx-auto">
               <div className="aspect-[3/4] rounded-xl overflow-hidden bg-stone-100 relative shadow-inner">
                 <img
                   src="/clinic/doctor_afreen.webp"
                   alt="Dr. Afreen Fatima at Mikael Dental Clinic Paharganj"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = '/clinic/treatment_room.png';

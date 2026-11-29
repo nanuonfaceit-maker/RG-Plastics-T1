@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, MessageCircle, ArrowRight } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -9,8 +9,8 @@ interface FAQItem {
   category: string;
 }
 
-export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void }> = ({ onOpenBooking }) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void }> = ({ onOpenBooking: _onOpenBooking }) => {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const faqs: FAQItem[] = [
     {
@@ -55,13 +55,13 @@ export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void 
   };
 
   return (
-    <section id="faqs" className="scroll-mt-24 py-20 lg:py-28 bg-white border-b border-mikael-border">
+    <section id="faqs" className="scroll-mt-24 py-12 sm:py-16 lg:py-28 bg-white border-b border-mikael-border">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-          <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
-            PATIENT QUESTIONS & HONEST ANSWERS
+          <p className="text-xs font-semibold tracking-wide uppercase text-mikael-teal">
+            Patient questions
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-mikael-slate-dark tracking-tight">
             Everything you need to know before visiting.
@@ -78,14 +78,15 @@ export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void 
             return (
               <ScrollReveal key={idx} direction="up" delay={idx * 60}>
                 <div
-                  className={`bg-white rounded-2xl border transition-all duration-200 overflow-hidden ${
+                  className={`bg-white rounded-xl border transition-colors duration-200 overflow-hidden ${
                     isOpen ? 'border-mikael-teal/60 shadow-sm' : 'border-mikael-border hover:border-mikael-teal/30'
                   }`}
                 >
                   <button
                     onClick={() => toggle(idx)}
-                    className="w-full p-5 sm:p-6 text-left flex items-start justify-between gap-4 cursor-pointer focus:outline-hidden"
+                    className="w-full p-5 sm:p-6 text-left flex items-start justify-between gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-mikael-teal"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${idx}`}
                   >
                     <div className="space-y-1">
                       <span className="text-[10px] uppercase font-bold tracking-wider text-mikael-teal">
@@ -109,7 +110,7 @@ export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void 
                       isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                     }`}
                   >
-                    <div className="overflow-hidden">
+                    <div id={`faq-panel-${idx}`} className="overflow-hidden" role="region" aria-label={faq.question}>
                       <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-xs sm:text-sm text-mikael-slate leading-relaxed border-t border-stone-100 pt-4 space-y-3">
                         <p>{faq.answer}</p>
                       </div>
@@ -122,7 +123,7 @@ export const FAQSection: React.FC<{ onOpenBooking: (treatment?: string) => void 
         </div>
 
         {/* Bottom Help Strip */}
-        <ScrollReveal direction="up" delay={200} className="mt-12 bg-white rounded-2xl p-6 sm:p-8 border border-mikael-border shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
+        <ScrollReveal direction="up" delay={200} className="mt-10 bg-white rounded-xl p-5 sm:p-8 border border-mikael-border shadow-xs flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="font-serif text-lg text-mikael-slate-dark font-normal">
               Have a specific clinical question not answered here?

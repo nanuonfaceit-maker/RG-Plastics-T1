@@ -1,14 +1,16 @@
 /**
- * Service Worker for Tally Prime PWA
- * Provides full offline capabilities and caches application shell.
+ * Service Worker for Mikael Dental Clinic PWA.
+ * Caches the public application shell only; appointment requests always use
+ * the network and are never stored in the browser cache.
  */
-const CACHE_NAME = 'tally-pwa-v1';
+const CACHE_NAME = 'mikael-dental-pwa-v2';
 
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/icon.svg',
+  '/privacy.html',
 ];
 
 // Install: Cache core static assets

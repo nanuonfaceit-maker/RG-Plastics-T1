@@ -9,13 +9,12 @@ interface LocationHoursProps {
 
 export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) => {
   return (
-    <section id="location" className="scroll-mt-24 py-20 lg:py-28 bg-mikael-charcoal text-white">
+    <section id="location" className="scroll-mt-24 py-12 sm:py-16 lg:py-28 bg-mikael-charcoal text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
-          <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
-            PATIENT ARRIVAL & CLINIC LOCATION
+          <p className="text-xs font-semibold tracking-wide uppercase text-mikael-teal">
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-white tracking-tight">
             Centrally located in Paharganj. 5 minutes from Metro.
@@ -32,7 +31,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
           <ScrollReveal direction="right" className="lg:col-span-6 space-y-6">
             
             {/* Address Card */}
-            <div className="bg-mikael-slate-dark p-6 rounded-2xl border border-slate-700/80 space-y-4">
+            <div className="bg-mikael-slate-dark p-5 sm:p-6 rounded-xl border border-slate-700/80 space-y-4">
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-lg bg-mikael-teal/15 text-mikael-teal flex items-center justify-center shrink-0 border border-mikael-teal/30">
                   <MapPin className="w-5 h-5" />
@@ -82,7 +81,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
             </div>
 
             {/* Operating Hours Card */}
-            <div className="bg-mikael-slate-dark p-6 rounded-2xl border border-slate-700/80 space-y-4">
+            <div className="bg-mikael-slate-dark p-5 sm:p-6 rounded-xl border border-slate-700/80 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-mikael-teal/15 text-mikael-teal flex items-center justify-center shrink-0">
                   <Clock className="w-4 h-4" />
@@ -137,7 +136,7 @@ export const LocationHours: React.FC<LocationHoursProps> = ({ onOpenBooking }) =
 
           {/* Right Column: Google Maps Interactive Embed Card */}
           <ScrollReveal direction="left" delay={150} className="lg:col-span-6 space-y-4">
-            <div className="bg-mikael-slate-dark p-4 rounded-2xl border border-slate-700/80 overflow-hidden shadow-xl">
+            <div className="bg-mikael-slate-dark p-4 rounded-xl border border-slate-700/80 overflow-hidden shadow-lg">
               <div className="aspect-[4/3] rounded-xl overflow-hidden bg-slate-800 relative">
                 <iframe
                   title="Mikael Dental Clinic Google Map"

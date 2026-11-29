@@ -3,6 +3,28 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/leads.js": {
+      "maxDuration": 10
+    }
+  },
+  "redirects": [
+    {
+      "source": "/best-dentist-in-patel-nagar-delhi/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/#treatments",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/:path*",
+      "destination": "/#location",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

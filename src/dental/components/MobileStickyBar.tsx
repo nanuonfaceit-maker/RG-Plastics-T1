@@ -8,7 +8,7 @@ interface MobileStickyBarProps {
 
 export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onOpenBooking }) => {
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-mikael-border px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] shadow-2xl sm:hidden animate-in slide-in-from-bottom-2">
+    <nav aria-label="Quick contact actions" className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-mikael-border px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] shadow-lg sm:hidden">
       <div className="flex items-center gap-2 max-w-md mx-auto">
         
         {/* Direct Phone Call */}
@@ -43,6 +43,6 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onOpenBooking 
         </button>
 
       </div>
-    </div>
+    </nav>
   );
 };

@@ -14,17 +14,21 @@ import { LocationHours } from './components/LocationHours';
 import { BookingModal } from './components/BookingModal';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { CLINIC_INFO } from './dentalData';
-import { Phone, MessageCircle, MapPin, Heart, ShieldCheck, ArrowUp } from 'lucide-react';
+import { Phone, ShieldCheck, ArrowUp } from 'lucide-react';
+import { trackDentalConversion } from './analytics';
 
 interface MikaelDentalAppProps {
   onSwitchToTally?: () => void;
 }
 
-export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTally }) => {
+export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTally: _onSwitchToTally }) => {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [selectedTreatment, setSelectedTreatment] = useState<string>('');
 
   const handleOpenBooking = (treatment?: string) => {
+    trackDentalConversion('mikael_dental_booking_opened', {
+      treatment: treatment || 'General Consultation & Digital X-Ray',
+    });
     setSelectedTreatment(treatment || 'General Consultation & Digital X-Ray');
     setBookingModalOpen(true);
   };
@@ -37,6 +41,7 @@ export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTall
   };
 
   const handleOpenQuiz = () => {
+    trackDentalConversion('mikael_dental_smile_quiz_started');
     const el = document.getElementById('quiz');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -47,8 +52,25 @@ export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTall
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleConversionLinkClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const link = (event.target as HTMLElement).closest('a');
+    if (!link) return;
+
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('https://wa.me/')) {
+      trackDentalConversion('mikael_dental_whatsapp_clicked');
+    } else if (href.startsWith('tel:')) {
+      trackDentalConversion('mikael_dental_phone_clicked');
+    } else if (href.includes('maps.google.com')) {
+      trackDentalConversion('mikael_dental_directions_clicked');
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-white text-mikael-slate-dark font-sans antialiased selection:bg-mikael-teal selection:text-white pb-28 sm:pb-0">
+    <div
+      className="min-h-screen bg-white text-mikael-slate-dark font-sans antialiased selection:bg-mikael-teal selection:text-white pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-0"
+      onClickCapture={handleConversionLinkClick}
+    >
       
 
       {/* Main Header */}
@@ -193,9 +215,9 @@ export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTall
               © 2026 Mikael Dental Clinic. All rights reserved. Paharganj, New Delhi.
             </div>
             <div className="flex items-center gap-4">
-              <span>Privacy Policy</span>
+              <a href="/privacy.html" className="hover:text-white transition-colors">Privacy Policy</a>
               <span>•</span>
-              <span>Patient Terms</span>
+              <a href="/patient-terms.html" className="hover:text-white transition-colors">Patient Terms</a>
               <span>•</span>
               <button
                 onClick={scrollToTop}

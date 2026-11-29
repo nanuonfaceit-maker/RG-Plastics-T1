@@ -5,14 +5,14 @@ import { ScrollReveal } from './ScrollReveal';
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section id="reviews" className="scroll-mt-24 py-20 lg:py-28 bg-mikael-sand border-b border-mikael-border">
+    <section id="reviews" className="scroll-mt-24 py-12 sm:py-16 lg:py-28 bg-mikael-sand border-b border-mikael-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="space-y-3">
-            <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
-              PATIENT EXPERIENCES · GOOGLE VERIFIED
+            <p className="text-xs font-semibold tracking-wide uppercase text-mikael-teal">
+              Patient experiences · Google verified
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-mikael-slate-dark tracking-tight">
               What patients say about Dr. Afreen's gentle care.

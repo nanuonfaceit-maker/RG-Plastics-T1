@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { Phone, MessageCircle, Clock, MapPin, Calendar, Menu, X, ShieldCheck, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { Phone, MessageCircle, Calendar, Menu, X, ShieldCheck, ArrowRight } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
 import { ScrollProgressBar } from './ScrollProgressBar';
 import { ClinicStatusBadge } from './ClinicStatusBadge';
@@ -11,29 +12,63 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  // Prevent background scrolling when mobile drawer is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [mobileMenuOpen]);
+  const closeMobileMenu = useCallback(() => {
+    setMobileMenuOpen(false);
+  }, []);
 
-  // Handle ESC key to dismiss drawer
+  const openMobileMenu = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+    previousFocusRef.current = event.currentTarget;
+    setMobileMenuOpen(true);
+  }, []);
+
+  // The drawer is portalled to body so the entire app can be inert while it is open.
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
-        setMobileMenuOpen(false);
+    if (!mobileMenuOpen) return;
+
+    const appRoot = document.getElementById('root');
+    const previousOverflow = document.body.style.overflow;
+    appRoot?.setAttribute('inert', '');
+    document.body.style.overflow = 'hidden';
+
+    const focusFrame = window.requestAnimationFrame(() => closeButtonRef.current?.focus());
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMobileMenu();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusable = drawerRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), select:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable?.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      window.removeEventListener('keydown', handleKeyDown);
+      appRoot?.removeAttribute('inert');
+      document.body.style.overflow = previousOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [mobileMenuOpen, closeMobileMenu]);
 
   const desktopNavLinks = [
     { label: 'Treatments', href: '#treatments' },
@@ -43,23 +78,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
     { label: 'Location', href: '#location' },
   ];
 
-  const drawerNavLinks = [
+  const primaryDrawerLinks = [
     { label: 'Treatments & Procedures', href: '#treatments' },
     { label: 'Indicative Fee Guide', href: '#pricing' },
-    { label: 'Inside the Physical Practice', href: '#clinic-tour' },
-    { label: 'Emergency Toothache Care', href: '#emergency' },
-    { label: '60-Second Smile Quiz', href: '#quiz' },
-    { label: 'Dr. Afreen Fatima Bio', href: '#doctor' },
     { label: 'Verified Google Reviews', href: '#reviews' },
     { label: 'Patient FAQs & Answers', href: '#faqs' },
     { label: 'Location & Metro Transit', href: '#location' },
   ];
 
+  const exploreDrawerLinks = [
+    { label: 'Inside the Physical Practice', href: '#clinic-tour' },
+    { label: 'Dr. Afreen Fatima Bio', href: '#doctor' },
+    { label: '60-Second Smile Quiz', href: '#quiz' },
+  ];
+
   const handleNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
       e.preventDefault();
-      setMobileMenuOpen(false);
-      document.body.style.overflow = 'unset';
+      closeMobileMenu();
 
       if (href === '#' || href === '') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -74,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
         }, 100);
       }
     },
-    []
+    [closeMobileMenu]
   );
 
   return (
@@ -109,7 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
 
         {/* Main navigation */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-18 sm:h-20 gap-4">
+          <div className="flex justify-between items-center h-18 sm:h-20 gap-2 sm:gap-4">
             {/* Logo & Clinical Brand */}
             <a
               href="#"
@@ -121,10 +157,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2">
-                  <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-mikael-slate-dark whitespace-nowrap">
+                  <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-mikael-slate-dark whitespace-nowrap">
                     Mikael Dental
                   </span>
-                  <span className="text-[10px] font-mono tracking-widest uppercase text-mikael-teal px-1.5 py-0.5 bg-mikael-teal-soft border border-mikael-teal/20 rounded-xs shrink-0">
+                  <span className="hidden sm:inline text-[10px] font-mono tracking-widest uppercase text-mikael-teal px-1.5 py-0.5 bg-mikael-teal-soft border border-mikael-teal/20 rounded-xs shrink-0">
                     Paharganj
                   </span>
                 </div>
@@ -190,7 +226,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
               </a>
 
               <button
-                onClick={() => setMobileMenuOpen(true)}
+                ref={menuButtonRef}
+                onClick={openMobileMenu}
                 className="min-h-[44px] min-w-[44px] p-2 flex items-center justify-center rounded-lg text-mikael-slate-dark hover:bg-stone-100 active:scale-95 transition-all border border-transparent hover:border-stone-200"
                 aria-label="Open navigation menu"
                 aria-expanded={mobileMenuOpen}
@@ -203,9 +240,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
       </header>
 
 
-      {/* Dedicated Full-Screen Mobile Drawer (Rendered outside header flow to avoid clipping/stacking issues) */}
-      {mobileMenuOpen && (
+      {/* Portalled so the app background can be inert without disabling the drawer. */}
+      {mobileMenuOpen && createPortal(
         <div
+          ref={drawerRef}
           className="fixed inset-0 z-50 flex flex-col bg-white overflow-hidden animate-in fade-in-50 duration-200"
           role="dialog"
           aria-modal="true"
@@ -224,7 +262,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
             </div>
 
             <button
-              onClick={() => setMobileMenuOpen(false)}
+              ref={closeButtonRef}
+              onClick={closeMobileMenu}
               className="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-lg text-mikael-slate-dark hover:bg-mikael-slate-soft active:scale-95 transition-all cursor-pointer"
               aria-label="Close navigation menu"
             >
@@ -242,7 +281,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
               </div>
               <button
                 onClick={() => {
-                  setMobileMenuOpen(false);
+                  closeMobileMenu();
                   onOpenEmergency();
                 }}
                 className="min-h-[40px] px-3 py-1.5 text-xs font-bold text-white bg-mikael-crimson hover:bg-mikael-crimson-hover rounded-lg cursor-pointer shrink-0"
@@ -251,9 +290,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
               </button>
             </div>
 
-            {/* Navigation Links */}
+            {/* Primary patient tasks */}
             <nav className="flex flex-col divide-y divide-mikael-border/50 border-y border-mikael-border/60">
-              {drawerNavLinks.map((link) => (
+              {primaryDrawerLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
@@ -266,11 +305,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
               ))}
             </nav>
 
+            <section aria-labelledby="explore-clinic-title" className="space-y-2">
+              <h2 id="explore-clinic-title" className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+                Explore the clinic
+              </h2>
+              <nav className="flex flex-col divide-y divide-mikael-border/50 border-y border-mikael-border/60">
+                {exploreDrawerLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={(event) => handleNavClick(event, link.href)}
+                    className="min-h-[48px] flex items-center justify-between text-sm font-semibold text-mikael-slate-dark hover:text-mikael-teal active:bg-mikael-slate-soft px-1 transition-colors"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowRight className="w-4 h-4 text-slate-400" />
+                  </a>
+                ))}
+              </nav>
+            </section>
+
             {/* Action CTAs */}
             <div className="space-y-2.5 pt-2">
               <button
                 onClick={() => {
-                  setMobileMenuOpen(false);
+                  closeMobileMenu();
                   onOpenBooking();
                 }}
                 className="w-full min-h-[50px] py-3 px-4 bg-mikael-teal hover:bg-mikael-teal-hover active:scale-98 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
@@ -279,23 +337,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
                 <span>Schedule Consultation</span>
               </button>
 
-              <a
-                href={`https://wa.me/${CLINIC_INFO.whatsapp}?text=${encodeURIComponent('Hi Dr. Afreen, I would like to consult about dental treatment at Mikael Dental.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[50px] py-3 px-4 bg-mikael-teal-soft text-mikael-teal-800 font-bold text-sm rounded-xl flex items-center justify-center gap-2 border border-mikael-teal/30 active:scale-98 transition-all"
-              >
-                <MessageCircle className="w-4 h-4 text-mikael-teal" />
-                <span>Direct WhatsApp with Doctor</span>
-              </a>
-
-              <a
-                href={`tel:${CLINIC_INFO.phone}`}
-                className="w-full min-h-[48px] py-2.5 px-4 bg-white text-mikael-slate-dark font-semibold text-xs rounded-xl flex items-center justify-center gap-2 border border-mikael-border active:scale-98 transition-all"
-              >
-                <Phone className="w-3.5 h-3.5 text-mikael-teal" />
-                <span>Call Front Desk: {CLINIC_INFO.phoneDisplay}</span>
-              </a>
             </div>
 
             {/* Address micro-details in drawer */}
@@ -305,7 +346,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
               <p className="text-[11px] text-slate-500">Mon–Sat 10:00 AM – 9:00 PM • Sun 10:00 AM – 5:00 PM</p>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

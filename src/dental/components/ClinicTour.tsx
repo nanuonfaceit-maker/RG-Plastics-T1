@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { CLINIC_PHOTOS } from '../dentalData';
-import { Sparkles, ArrowRight, ShieldCheck, Check } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
 
+type ClinicSpace = 'treatment' | 'waiting' | 'storefront';
+
 export const ClinicTour: React.FC = () => {
-  const [activePhoto, setActivePhoto] = useState<'treatment' | 'waiting' | 'storefront'>('treatment');
+  const [activePhoto, setActivePhoto] = useState<ClinicSpace>('treatment');
 
   const photos = [
     {
-      id: 'treatment' as const,
+      id: 'treatment' as ClinicSpace,
       name: 'Operatory & Treatment Suite',
       badge: 'Clinical Operatory',
       photo: CLINIC_PHOTOS.treatmentRoom,
@@ -20,7 +22,7 @@ export const ClinicTour: React.FC = () => {
       ],
     },
     {
-      id: 'waiting' as const,
+      id: 'waiting' as ClinicSpace,
       name: 'Low-Anxiety Patient Lounge',
       badge: 'Patient Lounge',
       photo: CLINIC_PHOTOS.waitingRoom,
@@ -32,7 +34,7 @@ export const ClinicTour: React.FC = () => {
       ],
     },
     {
-      id: 'storefront' as const,
+      id: 'storefront' as ClinicSpace,
       name: 'Paharganj Practice & Storefront',
       badge: 'Central Delhi Practice',
       photo: CLINIC_PHOTOS.storefront,
@@ -48,13 +50,13 @@ export const ClinicTour: React.FC = () => {
   const current = photos.find((p) => p.id === activePhoto) || photos[0];
 
   return (
-    <section id="clinic-tour" className="py-20 lg:py-28 bg-white border-b border-mikael-border">
+    <section id="clinic-tour" className="py-12 sm:py-16 lg:py-28 bg-white border-b border-mikael-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
-          <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
-            PRACTICE ARCHITECTURE & ENVIRONMENT
+          <p className="text-xs font-semibold tracking-wide uppercase text-mikael-teal">
+            Inside the clinic
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-mikael-slate-dark tracking-tight">
             Designed for calm. Built for clinical precision.
@@ -64,14 +66,31 @@ export const ClinicTour: React.FC = () => {
           </p>
         </ScrollReveal>
 
+        {/* Native selection avoids hiding spaces behind a horizontal chip row on phones. */}
+        <div className="md:hidden mb-7">
+          <label htmlFor="clinic-space" className="block text-sm font-semibold text-mikael-slate-dark mb-2">
+            Explore a clinic space
+          </label>
+          <select
+            id="clinic-space"
+            value={activePhoto}
+            onChange={(event) => setActivePhoto(event.target.value as ClinicSpace)}
+            className="w-full min-h-[48px] rounded-lg border border-mikael-border bg-mikael-linen px-3 text-base text-mikael-slate-dark focus:border-mikael-teal focus:ring-2 focus:ring-mikael-teal/20 outline-hidden"
+          >
+            {photos.map((photo) => (
+              <option key={photo.id} value={photo.id}>{photo.name}</option>
+            ))}
+          </select>
+        </div>
+
         {/* Space Selector Tabs */}
-        <div className="flex justify-center mb-8 sm:mb-10">
-          <div className="inline-flex p-1.5 rounded-xl bg-mikael-linen border border-mikael-border overflow-x-auto no-scrollbar max-w-full">
+        <div className="hidden md:flex justify-center mb-8 md:mb-10">
+          <div className="inline-flex p-1 rounded-lg bg-mikael-linen border border-mikael-border">
             {photos.map((p) => (
               <button
                 key={p.id}
                 onClick={() => setActivePhoto(p.id)}
-                className={`px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap min-h-[42px] ${
+                className={`px-4 lg:px-6 py-2.5 rounded-md text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap min-h-[44px] ${
                   activePhoto === p.id
                     ? 'bg-white text-mikael-slate-dark shadow-xs'
                     : 'text-stone-600 hover:text-mikael-slate-dark'
@@ -84,13 +103,17 @@ export const ClinicTour: React.FC = () => {
         </div>
 
         {/* Exhibition Frame */}
-        <div className="bg-white rounded-2xl border border-mikael-border shadow-xs overflow-hidden grid lg:grid-cols-12">
+        <div className="bg-white rounded-xl border border-mikael-border shadow-xs overflow-hidden grid lg:grid-cols-12">
           
           {/* Photographic Exhibition Panel */}
           <div className="lg:col-span-7 bg-stone-100 relative group aspect-[4/3] lg:aspect-auto lg:min-h-[520px]">
             <img
               src={current.photo.src}
               alt={current.photo.alt}
+              width={860}
+              height={645}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-center group-hover:scale-[1.01] transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-6 sm:p-8">
@@ -112,8 +135,8 @@ export const ClinicTour: React.FC = () => {
           <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-mikael-teal">
-                  Architectural Specifications
+                <span className="text-xs font-semibold uppercase tracking-wide text-mikael-teal">
+                  Care details
                 </span>
                 <h3 className="text-2xl font-serif text-mikael-slate-dark font-normal">
                   {current.name}
@@ -126,11 +149,11 @@ export const ClinicTour: React.FC = () => {
               {/* Specification List */}
               <div className="divide-y divide-mikael-border pt-2">
                 {current.specs.map((spec, i) => (
-                  <div key={i} className="py-3 text-xs space-y-0.5">
-                    <span className="font-bold text-mikael-slate-dark tracking-wide uppercase text-[10px] text-stone-500 block">
+                  <div key={i} className="py-3 text-sm space-y-0.5">
+                    <span className="font-semibold text-mikael-slate-dark tracking-wide uppercase text-xs text-stone-500 block">
                       {spec.label}
                     </span>
-                    <p className="text-mikael-slate leading-relaxed text-xs">
+                    <p className="text-mikael-slate leading-relaxed text-sm">
                       {spec.value}
                     </p>
                   </div>

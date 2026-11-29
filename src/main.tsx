@@ -4,6 +4,10 @@ import App from './App.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import './index.css';
 
+// Server integration details remain private. This optional public endpoint only
+// tells the browser where to POST a consented appointment request.
+window.__MIKAEL_LEAD_CAPTURE_ENDPOINT__ = import.meta.env.VITE_LEAD_CAPTURE_ENDPOINT;
+
 // Register Service Worker for offline PWA
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {

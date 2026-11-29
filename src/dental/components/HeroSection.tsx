@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Star, Clock, Calendar, MessageCircle, ArrowRight, HeartHandshake, CheckCircle2 } from 'lucide-react';
+import { Star, Calendar, MessageCircle, ArrowRight } from 'lucide-react';
 import { CLINIC_INFO } from '../dentalData';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -15,16 +15,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenEmergency,
 }) => {
   return (
-    <section className="relative overflow-hidden bg-mikael-linen/50 border-b border-mikael-border pt-10 pb-16 lg:pt-16 lg:pb-24">
+    <section className="relative overflow-hidden bg-mikael-linen/50 border-b border-mikael-border pt-8 pb-12 sm:pt-10 sm:pb-16 lg:pt-16 lg:pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           
           {/* Left Column: Editorial Clinical Authority */}
-          <ScrollReveal direction="up" className="lg:col-span-7 space-y-7">
+          <ScrollReveal direction="up" className="lg:col-span-7 space-y-5 sm:space-y-7">
             
             {/* Eyebrow & Credential Strip */}
-            <div className="flex flex-wrap items-center gap-3 text-xs">
-              <span className="font-mono font-bold tracking-widest uppercase text-mikael-teal">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm">
+              <span className="font-semibold tracking-wide uppercase text-mikael-teal">
                 Aram Nagar, Paharganj • Central Delhi
               </span>
               <span className="text-slate-300">•</span>
@@ -41,7 +41,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Main Editorial Headline */}
             <div className="space-y-4">
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-[4.2rem] font-normal text-mikael-slate-dark tracking-tight leading-[1.08]">
+              <h1 className="font-serif text-[2.2rem] sm:text-6xl lg:text-[4.2rem] font-normal text-mikael-slate-dark tracking-tight leading-[1.08]">
                 Anxiety-free dentistry, <span className="italic">practiced with gentle precision.</span>
               </h1>
               <p className="text-base sm:text-lg text-mikael-slate font-normal leading-relaxed max-w-xl">
@@ -50,29 +50,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Architectural 3-Pillar Ribbon */}
-            <div className="grid grid-cols-3 gap-4 pt-5 pb-1 border-y border-mikael-border/70">
-              <div>
-                <div className="font-mono text-[11px] font-bold text-mikael-teal uppercase tracking-wider">
-                  Micro-Anesthesia
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 sm:gap-4 border-y border-mikael-border/70">
+              <div className="flex items-baseline justify-between gap-3 py-3 sm:block sm:py-5">
+                <div className="text-sm font-semibold text-mikael-teal">
+                  Gentle numbing
                 </div>
-                <div className="text-xs text-mikael-slate-dark font-medium mt-1 leading-snug">
-                  Ultra-fine painless numbing protocol
+                <div className="text-sm sm:text-xs text-right sm:text-left text-mikael-slate-dark font-medium sm:mt-1 leading-snug">
+                  Ultra-fine comfort protocol
                 </div>
               </div>
-              <div className="border-l border-mikael-border/70 pl-4">
-                <div className="font-mono text-[11px] font-bold text-mikael-teal uppercase tracking-wider">
+              <div className="flex items-baseline justify-between gap-3 border-t sm:border-t-0 sm:border-l border-mikael-border/70 py-3 sm:py-5 sm:pl-4">
+                <div className="text-sm font-semibold text-mikael-teal">
                   Sterilization
                 </div>
-                <div className="text-xs text-mikael-slate-dark font-medium mt-1 leading-snug">
-                  Class B vacuum medical autoclave
+                <div className="text-sm sm:text-xs text-right sm:text-left text-mikael-slate-dark font-medium sm:mt-1 leading-snug">
+                  Class B medical autoclave
                 </div>
               </div>
-              <div className="border-l border-mikael-border/70 pl-4">
-                <div className="font-mono text-[11px] font-bold text-mikael-teal uppercase tracking-wider">
-                  Honest Pricing
+              <div className="flex items-baseline justify-between gap-3 border-t sm:border-t-0 sm:border-l border-mikael-border/70 py-3 sm:py-5 sm:pl-4">
+                <div className="text-sm font-semibold text-mikael-teal">
+                  Clear fees
                 </div>
-                <div className="text-xs text-mikael-slate-dark font-medium mt-1 leading-snug">
-                  Upfront itemized quotes & 0% EMI
+                <div className="text-sm sm:text-xs text-right sm:text-left text-mikael-slate-dark font-medium sm:mt-1 leading-snug">
+                  Itemized quotes and EMI
                 </div>
               </div>
             </div>
@@ -100,7 +100,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Micro guidance footnotes */}
-            <div className="flex flex-wrap items-center gap-4 text-xs text-mikael-slate font-medium pt-1">
+            <div className="hidden sm:flex flex-wrap items-center gap-4 text-xs text-mikael-slate font-medium pt-1">
               <button
                 onClick={onOpenQuiz}
                 className="text-mikael-teal hover:underline font-semibold flex items-center gap-1 cursor-pointer"
@@ -127,6 +127,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <img
                     src="/clinic/treatment_room.png"
                     alt="Mikael Dental Clinic modern treatment operatory with fluted teakwood wall in Paharganj"
+                    width={860}
+                    height={645}
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-mikael-charcoal/85 via-transparent to-transparent flex items-end p-4">

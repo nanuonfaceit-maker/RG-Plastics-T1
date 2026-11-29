@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { HelpCircle, ArrowRight, ArrowLeft, CheckCircle2, MessageCircle, Sparkles, Calendar, RotateCcw } from 'lucide-react';
-import { QUIZ_QUESTIONS, CLINIC_INFO, getSmileQuizWhatsAppUrl } from '../dentalData';
+import { ArrowRight, ArrowLeft, CheckCircle2, MessageCircle, Calendar, RotateCcw } from 'lucide-react';
+import { QUIZ_QUESTIONS, getSmileQuizWhatsAppUrl } from '../dentalData';
 import { ScrollReveal } from './ScrollReveal';
 
 interface SmileQuizProps {
@@ -59,13 +59,13 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
   };
 
   return (
-    <section id="quiz" className="scroll-mt-24 py-20 lg:py-28 bg-mikael-slate-dark text-white relative overflow-hidden">
+    <section id="quiz" className="scroll-mt-24 py-12 sm:py-16 lg:py-28 bg-mikael-slate-dark text-white relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
         <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto mb-12 sm:mb-14 space-y-3">
-          <p className="text-[11px] font-bold tracking-widest uppercase text-mikael-teal">
-            CLINICAL TRIAGE ASSESSMENT · 60 SECONDS
+          <p className="text-xs font-semibold tracking-wide uppercase text-mikael-teal">
+            60-second care guide
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-white tracking-tight">
             Not sure what your smile needs? Begin our clinical triage.
@@ -76,7 +76,7 @@ export const SmileQuiz: React.FC<SmileQuizProps> = ({ onOpenBooking }) => {
         </ScrollReveal>
 
         {/* Quiz Container Box */}
-        <div className="bg-mikael-charcoal rounded-2xl p-6 sm:p-10 border border-slate-700/80 shadow-xl">
+        <div className="bg-mikael-charcoal rounded-xl p-5 sm:p-10 border border-slate-700/80 shadow-lg">
           
           {!completed ? (
             <div>
