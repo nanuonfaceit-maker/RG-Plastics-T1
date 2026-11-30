@@ -1,0 +1,2602 @@
+/* ==========================================================================
+   Mikael Dental Aesthetic Catalogue — Strictly Scoped Styles
+   All selectors are prefixed with .catalogue-shell (no :root, html, body, *).
+   Flat descendant selectors only (no @scope, no native CSS nesting).
+   ========================================================================== */
+
+.catalogue-shell {
+  --cat-shell-bg: #F3F1EC;
+  --cat-shell-surface: #FAF9F5;
+  --cat-shell-ink: #161918;
+  --cat-shell-muted: #555852;
+  --cat-shell-border: #D3CFC5;
+  --cat-shell-border-strong: #161918;
+  --cat-shell-radius: 2px;
+  --cat-shell-sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --cat-shell-serif: 'Newsreader', Georgia, serif;
+  --cat-shell-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  box-sizing: border-box;
+  min-block-size: 100dvh;
+  background-color: var(--cat-shell-bg);
+  color: var(--cat-shell-ink);
+  font-family: var(--cat-shell-sans);
+  line-height: 1.5;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.catalogue-shell *,
+.catalogue-shell *::before,
+.catalogue-shell *::after {
+  box-sizing: border-box;
+}
+
+.catalogue-shell ::selection {
+  background-color: #161918;
+  color: #F3F1EC;
+}
+
+.catalogue-shell .aesthetic-preview-root ::selection {
+  background-color: var(--cat-accent);
+  color: var(--cat-accent-ink);
+}
+
+/* ==========================================================================
+   Specimen-Index Shell (M3 UI Components)
+   ========================================================================== */
+
+.catalogue-shell .cat-shell-container {
+  max-inline-size: 1440px;
+  margin-inline: auto;
+  padding-block: 24px 64px;
+  padding-inline: clamp(16px, 3vw, 48px);
+}
+
+.catalogue-shell .cat-shell-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--cat-shell-border);
+}
+
+.catalogue-shell .cat-shell-topbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalogue-shell .cat-shell-header {
+  padding-block: 24px 20px;
+  border-block-end: 1px solid var(--cat-shell-border);
+  margin-block-end: 24px;
+}
+
+.catalogue-shell .cat-shell-eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--cat-shell-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cat-shell-muted);
+}
+
+.catalogue-shell .cat-shell-title {
+  margin: 0 0 10px;
+  font-family: var(--cat-shell-serif);
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cat-shell-ink);
+}
+
+.catalogue-shell .cat-shell-lead {
+  margin: 0;
+  max-inline-size: 64ch;
+  font-size: 0.95rem;
+  color: var(--cat-shell-muted);
+}
+
+.catalogue-shell .cat-shell-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-block-end: 24px;
+}
+
+.catalogue-shell .cat-shell-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catalogue-shell .cat-shell-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--cat-shell-border);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+  color: var(--cat-shell-ink);
+  font-family: var(--cat-shell-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.catalogue-shell .cat-shell-tab:hover {
+  border-color: var(--cat-shell-border-strong);
+}
+
+.catalogue-shell .cat-shell-tab[aria-selected="true"] {
+  background-color: var(--cat-shell-ink);
+  color: var(--cat-shell-bg);
+  border-color: var(--cat-shell-ink);
+}
+
+.catalogue-shell .cat-shell-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--cat-shell-border);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+  color: var(--cat-shell-ink);
+  font-family: var(--cat-shell-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.catalogue-shell .cat-shell-btn:hover {
+  border-color: var(--cat-shell-border-strong);
+}
+
+.catalogue-shell .cat-shell-btn--primary {
+  background-color: var(--cat-shell-ink);
+  color: var(--cat-shell-bg);
+  border-color: var(--cat-shell-ink);
+}
+
+.catalogue-shell .cat-shell-btn--primary:hover {
+  background-color: #2B302E;
+  border-color: #2B302E;
+}
+
+.catalogue-shell .cat-shell-btn--ghost {
+  background-color: transparent;
+  border-color: var(--cat-shell-border);
+  color: var(--cat-shell-ink);
+}
+
+.catalogue-shell .cat-shell-btn--sm {
+  min-block-size: 36px;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+}
+
+.catalogue-shell .cat-shell-tab:focus-visible,
+.catalogue-shell .cat-shell-btn:focus-visible,
+.catalogue-shell .cat-shell-select:focus-visible,
+.catalogue-shell .cat-shell-card-trigger:focus-visible {
+  outline: 2px solid var(--cat-shell-ink);
+  outline-offset: 2px;
+}
+
+.catalogue-shell .cat-shell-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--cat-shell-border);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+  font-family: var(--cat-shell-mono);
+  font-size: 12px;
+  color: var(--cat-shell-ink);
+}
+
+.catalogue-shell .cat-shell-feedback {
+  margin-block-end: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--cat-shell-ink);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+  font-family: var(--cat-shell-mono);
+  font-size: 12px;
+  color: var(--cat-shell-ink);
+}
+
+/* 12-Direction Overview Grid */
+.catalogue-shell .cat-shell-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 24px;
+}
+
+.catalogue-shell .cat-shell-card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: 1px solid var(--cat-shell-border);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+}
+
+.catalogue-shell .cat-shell-card.is-selected {
+  border-color: var(--cat-shell-ink);
+  box-shadow: inset 0 0 0 1px var(--cat-shell-ink);
+}
+
+.catalogue-shell .cat-shell-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  border-block-end: 1px solid var(--cat-shell-border);
+}
+
+.catalogue-shell .cat-shell-card-num {
+  font-family: var(--cat-shell-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cat-shell-muted);
+}
+
+.catalogue-shell .cat-shell-card-title {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cat-shell-ink);
+}
+
+.catalogue-shell .cat-shell-card-desc {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: var(--cat-shell-muted);
+  border-block-end: 1px solid var(--cat-shell-border);
+}
+
+.catalogue-shell .cat-shell-card-preview {
+  padding: 12px;
+  background-color: var(--cat-shell-bg);
+  border-block-end: 1px solid var(--cat-shell-border);
+  min-inline-size: 0;
+}
+
+.catalogue-shell .cat-shell-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  font-family: var(--cat-shell-mono);
+  font-size: 11px;
+  color: var(--cat-shell-muted);
+  border-block-end: 1px solid var(--cat-shell-border);
+}
+
+.catalogue-shell .cat-shell-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  margin-block-start: auto;
+}
+
+/* Full-Width Stage & Spec Sheet */
+.catalogue-shell .cat-shell-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.catalogue-shell .cat-shell-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--cat-shell-border);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+}
+
+.catalogue-shell .cat-shell-stage-viewport {
+  padding: 16px;
+  border: 1px solid var(--cat-shell-border);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-bg);
+}
+
+.catalogue-shell .cat-shell-stage-viewport[data-viewport="mobile"] {
+  background-color: #E7E3DA;
+}
+
+.catalogue-shell .cat-shell-stage-viewport[data-viewport="mobile"] .preview-stage-frame {
+  border: 1px solid var(--cat-shell-ink);
+}
+
+.catalogue-shell .cat-shell-specs-panel {
+  padding: 20px;
+  border: 1px solid var(--cat-shell-border);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+}
+
+.catalogue-shell .cat-shell-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin: 0;
+}
+
+.catalogue-shell .cat-shell-spec-item {
+  min-inline-size: 0;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--cat-shell-border);
+}
+
+.catalogue-shell .cat-shell-spec-item dt {
+  margin: 0 0 6px;
+  font-family: var(--cat-shell-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cat-shell-muted);
+}
+
+.catalogue-shell .cat-shell-spec-item dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cat-shell-ink);
+}
+
+.catalogue-shell .cat-shell-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.catalogue-shell .cat-shell-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 1px solid var(--cat-shell-border);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-bg);
+  font-family: var(--cat-shell-mono);
+  font-size: 11px;
+}
+
+.catalogue-shell .cat-shell-swatch-chip {
+  inline-size: 20px;
+  block-size: 20px;
+  flex-shrink: 0;
+  border: 1px solid var(--cat-shell-border);
+}
+
+/* Comparison View */
+.catalogue-shell .cat-shell-compare-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block-end: 20px;
+}
+
+.catalogue-shell .cat-shell-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.catalogue-shell .cat-shell-select-label {
+  font-family: var(--cat-shell-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cat-shell-muted);
+}
+
+.catalogue-shell .cat-shell-select {
+  min-block-size: 40px;
+  inline-size: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--cat-shell-border-strong);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+  color: var(--cat-shell-ink);
+  font-family: var(--cat-shell-sans);
+  font-size: 0.9rem;
+}
+
+.catalogue-shell .cat-shell-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.catalogue-shell .cat-shell-compare-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-inline-size: 0;
+  padding: 16px;
+  border: 1px solid var(--cat-shell-border);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+}
+
+.catalogue-shell .cat-shell-compare-specs {
+  display: grid;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+/* R1 Audit Panel */
+.catalogue-shell .cat-shell-audit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 20px;
+}
+
+.catalogue-shell .cat-shell-audit-card {
+  padding: 20px;
+  border: 1px solid var(--cat-shell-border);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+}
+
+.catalogue-shell .cat-shell-audit-obs {
+  display: inline-block;
+  margin-block: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--cat-shell-border);
+  background-color: var(--cat-shell-bg);
+  font-family: var(--cat-shell-mono);
+  font-size: 11px;
+  color: var(--cat-shell-ink);
+}
+
+/* Export Dialog */
+.catalogue-shell .cat-shell-dialog {
+  inline-size: min(92vw, 760px);
+  max-block-size: 88dvh;
+  padding: 24px;
+  border: 1px solid var(--cat-shell-ink);
+  border-radius: var(--cat-shell-radius);
+  background-color: var(--cat-shell-surface);
+  color: var(--cat-shell-ink);
+}
+
+.catalogue-shell .cat-shell-dialog::backdrop {
+  background-color: rgba(22, 25, 24, 0.55);
+}
+
+.catalogue-shell .cat-shell-export-pre {
+  font-family: var(--cat-shell-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: auto;
+  max-block-size: 46dvh;
+  padding: 14px;
+  border: 1px solid var(--cat-shell-border);
+  background-color: var(--cat-shell-bg);
+  color: var(--cat-shell-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .catalogue-shell .cat-shell-compare-grid,
+  .catalogue-shell .cat-shell-compare-selectors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .catalogue-shell .cat-shell-specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Preview Stage Container & Base Tokens
+   ========================================================================== */
+
+.catalogue-shell .preview-stage-frame {
+  container: preview / inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.catalogue-shell .preview-stage-frame[data-viewport="mobile"],
+.catalogue-shell [data-viewport="mobile"] .preview-stage-frame {
+  max-inline-size: 390px;
+  margin-inline: auto;
+}
+
+.catalogue-shell .aesthetic-preview-root {
+  --cat-accent-text: var(--cat-accent);
+  --cat-radius: 0px;
+  --cat-shadow: none;
+
+  inline-size: 100%;
+  min-inline-size: 0;
+  background-color: var(--cat-bg);
+  color: var(--cat-ink);
+  font-family: var(--cat-body-font);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  border: 1px solid var(--cat-border);
+  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+}
+
+.catalogue-shell .aesthetic-preview-root *,
+.catalogue-shell .aesthetic-preview-root *::before,
+.catalogue-shell .aesthetic-preview-root *::after {
+  min-inline-size: 0;
+}
+
+.catalogue-shell .aesthetic-preview-root img {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-portrait-img {
+  object-position: top center;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--cat-radius);
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-media {
+  aspect-ratio: 16 / 10;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-portrait-frame {
+  aspect-ratio: 3 / 4;
+  inline-size: 100%;
+  max-inline-size: 240px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-proof-photo {
+  aspect-ratio: 16 / 10;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-media-caption {
+  padding: 6px 10px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  color: var(--cat-muted);
+  background-color: var(--cat-surface);
+  border-block-start: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-kicker {
+  margin: 0 0 8px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cat-accent-text);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-title {
+  margin: 0 0 12px;
+  font-family: var(--cat-display-font);
+  font-size: clamp(1.35rem, 4.4cqi, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--cat-ink);
+  text-wrap: balance;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-subline {
+  margin: 0 0 14px;
+  max-inline-size: 58ch;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-section-title {
+  margin: 0;
+  font-family: var(--cat-display-font);
+  font-size: clamp(1.15rem, 3cqi, 1.85rem);
+  line-height: 1.15;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-band-accent {
+  background-color: var(--cat-accent);
+  color: var(--cat-accent-ink);
+  --cat-ink: var(--cat-accent-ink);
+  --cat-muted: #E6E8FF;
+  --cat-accent-text: var(--cat-accent-ink);
+  --cat-border: rgba(255, 255, 255, 0.3);
+}
+
+/* Preview Buttons & Interactive Controls */
+.catalogue-shell .aesthetic-preview-root button {
+  font-family: inherit;
+  cursor: pointer;
+  min-block-size: 24px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-mode="full"] .ap-btn-primary,
+.catalogue-shell .aesthetic-preview-root[data-mode="full"] .ap-btn-secondary {
+  min-block-size: 44px;
+}
+
+.catalogue-shell .aesthetic-preview-root button:focus-visible {
+  outline: 2px solid var(--cat-ink);
+  outline-offset: 2px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid var(--cat-accent);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-accent);
+  color: var(--cat-accent-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: normal;
+  text-align: center;
+  box-shadow: var(--cat-shadow);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+  color: var(--cat-ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: normal;
+  text-align: center;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-btn-on-accent {
+  background-color: #FFFFFF;
+  color: #1A1821;
+  border-color: #FFFFFF;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-inline-action,
+.catalogue-shell .aesthetic-preview-root .ap-table-action,
+.catalogue-shell .aesthetic-preview-root .ap-service-btn,
+.catalogue-shell .aesthetic-preview-root .ap-footer-phone,
+.catalogue-shell .aesthetic-preview-root .ap-footer-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+  color: var(--cat-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-footer-phone,
+.catalogue-shell .aesthetic-preview-root .ap-footer-action {
+  padding: 4px 0;
+  border: none;
+  background-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Per-Aesthetic Tokens & Typographic Signatures (All 12)
+   ========================================================================== */
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="swiss-grid"] {
+  --cat-radius: 0px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="editorial-minimalism"] {
+  --cat-radius: 2px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="modern-corporate"] {
+  --cat-radius: 6px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="brutalist"] {
+  --cat-radius: 0px;
+  --cat-accent-text: var(--cat-ink);
+  --cat-shadow: 4px 4px 0 #111111;
+  border: 2px solid #111111;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="brutalist"] .ap-btn-primary,
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="brutalist"] .ap-btn-secondary {
+  border: 2px solid #111111;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="brutalist"] .ap-hero-title,
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="brutalist"] .ap-section-title,
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="brutalist"] .ap-brand-name {
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="scandinavian-minimalism"] {
+  --cat-radius: 10px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="scandinavian-minimalism"] .ap-btn-primary,
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="scandinavian-minimalism"] .ap-btn-secondary {
+  border-radius: 999px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="luxury-premium"] {
+  --cat-radius: 2px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="japanese-minimalism"] {
+  --cat-radius: 2px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="modernist-typography"] {
+  --cat-radius: 0px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="modernist-typography"] .ap-hero-title {
+  font-size: clamp(1.65rem, 6cqi, 3.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="contemporary-agency"] {
+  --cat-radius: 8px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="soft-minimalism"] {
+  --cat-radius: 16px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="soft-minimalism"] .ap-btn-primary,
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="soft-minimalism"] .ap-btn-secondary,
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="soft-minimalism"] .ap-service-btn,
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="soft-minimalism"] .ap-nav-link {
+  border-radius: 999px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="industrial-architectural"] {
+  --cat-radius: 2px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="industrial-architectural"] .ap-hero-title,
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="industrial-architectural"] .ap-section-title {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-aesthetic="high-end-saas"] {
+  --cat-radius: 8px;
+}
+
+/* ==========================================================================
+   Section 1: Navigation (12 navVariant Archetypes)
+   ========================================================================== */
+
+.catalogue-shell .aesthetic-preview-root .ap-nav {
+  border-block-end: 1px solid var(--cat-border);
+  background-color: var(--cat-bg);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-main-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px clamp(14px, 3cqi, 28px);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--cat-ink);
+  text-align: start;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brand-name {
+  font-family: var(--cat-display-font);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brand-sub,
+.catalogue-shell .aesthetic-preview-root .ap-nav-folio,
+.catalogue-shell .aesthetic-preview-root .ap-tech-code {
+  font-family: var(--cat-mono-font);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-link {
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  color: var(--cat-ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-mono-prefix {
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+  color: var(--cat-accent-text);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-actions,
+.catalogue-shell .aesthetic-preview-root .ap-nav-brand-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-phone {
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  color: var(--cat-muted);
+  font-family: var(--cat-mono-font);
+  font-size: 0.78rem;
+}
+
+/* Ruled Bar (Swiss) & Bordered Cells (Brutalist) */
+.catalogue-shell .aesthetic-preview-root .ap-nav--ruled-bar,
+.catalogue-shell .aesthetic-preview-root .ap-nav--bordered-cells {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: stretch;
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav--bordered-cells {
+  border-block-end: 2px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-cell {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-inline-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-cell:last-child {
+  border-inline-end: none;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav--bordered-cells .ap-nav-cell {
+  border-inline-end: 2px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav--bordered-cells .ap-nav-cell:last-child {
+  border-inline-end: none;
+}
+
+/* Editorial Center */
+.catalogue-shell .aesthetic-preview-root .ap-nav--editorial-center {
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-masthead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px clamp(14px, 3cqi, 28px);
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-masthead .ap-nav-phone {
+  justify-self: end;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px clamp(14px, 3cqi, 28px);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-compact-note {
+  font-size: 0.75rem;
+  color: var(--cat-muted);
+}
+
+/* Modern Corporate 2-tier utility bar */
+.catalogue-shell .aesthetic-preview-root .ap-nav--utility-sticky {
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-utility-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 6px clamp(14px, 3cqi, 28px);
+  background-color: var(--cat-ink);
+  color: var(--cat-surface);
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-utility-phone {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--cat-surface);
+  font-family: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav-phone-text {
+  font-family: var(--cat-mono-font);
+  font-size: 0.75rem;
+  color: var(--cat-muted);
+}
+
+/* Dot Compact (Agency), Pill Quiet (Soft), Technical Tabs, Numbered Index, SaaS Bar */
+.catalogue-shell .aesthetic-preview-root .ap-dot-marker {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 999px;
+  background-color: var(--cat-accent);
+  flex-shrink: 0;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav--pill-quiet .ap-nav-link {
+  padding: 5px 11px;
+  background-color: var(--cat-surface);
+  border: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav--technical-tabs .ap-nav-link {
+  border-inline-start: 1px solid var(--cat-border);
+  padding-inline-start: 10px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav--numbered-index {
+  border-block-end: 2px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-saas-status-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--cat-accent);
+  background-color: var(--cat-surface);
+  color: var(--cat-ink);
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-nav--brass-split {
+  background-color: var(--cat-surface);
+}
+
+/* ==========================================================================
+   Section 2: Hero (12 heroVariant Archetypes)
+   ========================================================================== */
+
+.catalogue-shell .aesthetic-preview-root .ap-hero {
+  padding: clamp(16px, 3.5cqi, 36px) clamp(14px, 3cqi, 28px);
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 14px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-fact-item {
+  padding: 3px 8px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-meta-footnote,
+.catalogue-shell .aesthetic-preview-root .ap-agency-stat-bar,
+.catalogue-shell .aesthetic-preview-root .ap-brutal-caption-strip,
+.catalogue-shell .aesthetic-preview-root .ap-bento-telemetry-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: 8px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  color: var(--cat-muted);
+}
+
+/* Split Heroes: Swiss 12-col, Asymmetric Magazine, Corporate Band, Dark Gallery */
+.catalogue-shell .aesthetic-preview-root .ap-hero--swiss-12col {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero--asymmetric-magazine {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero--asymmetric-magazine .ap-hero-media {
+  aspect-ratio: 4 / 5;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero--corporate-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 22px;
+  align-items: center;
+  background-color: var(--cat-surface);
+  border-inline-start: 4px solid var(--cat-accent);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero--dark-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero--dark-gallery .ap-hero-media {
+  padding: 6px;
+  border: 1px solid var(--cat-accent);
+  background-color: var(--cat-surface);
+}
+
+/* Brutalist Poster Split */
+.catalogue-shell .aesthetic-preview-root .ap-hero--poster-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: start;
+  border-block-end: 2px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brutal-sticker {
+  display: inline-block;
+  margin-block-end: 10px;
+  padding: 4px 10px;
+  background-color: var(--cat-accent);
+  color: var(--cat-accent-ink);
+  border: 2px solid #111111;
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brutal-frame {
+  padding: 8px;
+  border: 2px solid #111111;
+  background-color: var(--cat-surface);
+  box-shadow: var(--cat-shadow);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brutal-caption-strip {
+  color: var(--cat-ink);
+  font-weight: 700;
+}
+
+/* Daylight Centered (Scandinavian) */
+.catalogue-shell .aesthetic-preview-root .ap-hero--daylight-centered .ap-hero-centered-stack {
+  max-inline-size: 56ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero--daylight-centered .ap-hero-subline {
+  margin-inline: auto;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero--daylight-centered .ap-hero-actions,
+.catalogue-shell .aesthetic-preview-root .ap-hero--daylight-centered .ap-hero-facts {
+  justify-content: center;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-wide-media {
+  margin-block-start: 18px;
+}
+
+/* Japanese Ma Spine */
+.catalogue-shell .aesthetic-preview-root .ap-ma-spine-inner {
+  max-inline-size: 62ch;
+  margin-inline: auto;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ma-title-rail {
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--cat-accent);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ma-media {
+  margin-block-start: 18px;
+}
+
+/* Modernist Oversized Type */
+.catalogue-shell .aesthetic-preview-root .ap-hero--oversized-type {
+  border-block-end: 2px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-top-display {
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--cat-border);
+  margin-block-end: 16px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-sub-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 20px;
+  align-items: center;
+}
+
+/* Contemporary Agency Color Block */
+.catalogue-shell .aesthetic-preview-root .ap-hero--color-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 0;
+  padding: 0;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-color-panel {
+  padding: clamp(18px, 3.5cqi, 34px);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-color-panel .ap-hero-fact-item {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--cat-accent-ink);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-color-panel .ap-btn-secondary {
+  background-color: transparent;
+  color: var(--cat-accent-ink);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hero-plaster-panel {
+  padding: clamp(16px, 3cqi, 28px);
+  background-color: var(--cat-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Soft Minimalism Oasis */
+.catalogue-shell .aesthetic-preview-root .ap-soft-oasis-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 20px;
+  align-items: center;
+  padding: clamp(16px, 3cqi, 28px);
+  border-radius: 20px;
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-soft-pill-badge {
+  display: inline-block;
+  margin-block-end: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-bg);
+  font-size: 0.75rem;
+  color: var(--cat-muted);
+}
+
+/* Industrial Blueprint Zone */
+.catalogue-shell .aesthetic-preview-root .ap-hero--blueprint-zone {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-blueprint-zone-a {
+  padding: 16px;
+  border: 1px solid var(--cat-border);
+  border-inline-start: 4px solid var(--cat-accent);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-blueprint-meta-row,
+.catalogue-shell .aesthetic-preview-root .ap-blueprint-plate-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 8px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-blueprint-zone-b {
+  padding: 12px;
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-surface);
+}
+
+/* High-End SaaS Bento Hero */
+.catalogue-shell .aesthetic-preview-root .ap-hero--bento-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 12px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-bento-hero-main,
+.catalogue-shell .aesthetic-preview-root .ap-bento-hero-side {
+  padding: 18px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+}
+
+/* ==========================================================================
+   Section 3: Services & Pricing (12 servicesVariant Archetypes)
+   ========================================================================== */
+
+.catalogue-shell .aesthetic-preview-root .ap-services {
+  padding: clamp(16px, 3.5cqi, 32px) clamp(14px, 3cqi, 28px);
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-block-end: 16px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-consult-benchmark {
+  padding: 8px 12px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+  font-size: 0.78rem;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-benchmark-label {
+  display: block;
+  font-weight: 600;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-benchmark-meta {
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-services-footnote {
+  margin: 12px 0 0;
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-item-desc {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-emi-note {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 2px 6px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  font-family: var(--cat-mono-font);
+  font-size: 0.7rem;
+  color: var(--cat-ink);
+  background-color: var(--cat-bg);
+}
+
+/* Spec Table & Schedule Board */
+.catalogue-shell .aesthetic-preview-root .ap-table-wrap {
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-table th,
+.catalogue-shell .aesthetic-preview-root .ap-table td {
+  padding: 10px 12px;
+  text-align: start;
+  vertical-align: middle;
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-table thead th {
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cat-muted);
+  background-color: var(--cat-bg);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-table tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-table-title {
+  display: block;
+  font-weight: 600;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-table-desc {
+  display: block;
+  margin-block-start: 2px;
+  font-size: 0.78rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-td-mono,
+.catalogue-shell .aesthetic-preview-root .ap-td-price {
+  font-family: var(--cat-mono-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-td-price {
+  font-weight: 600;
+  color: var(--cat-ink);
+}
+
+/* Editorial Ruled Index */
+.catalogue-shell .aesthetic-preview-root .ap-ruled-ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ruled-item {
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ruled-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ruled-num {
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+  color: var(--cat-accent-text);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ruled-title {
+  font-family: var(--cat-display-font);
+  font-size: 1.08rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ruled-price {
+  font-family: var(--cat-mono-font);
+  font-weight: 600;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ruled-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 6px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ruled-duration {
+  font-size: 0.78rem;
+  color: var(--cat-muted);
+}
+
+/* Luxury Dark Menu */
+.catalogue-shell .aesthetic-preview-root .ap-menu-surface {
+  padding: clamp(14px, 3cqi, 24px);
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-menu-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-menu-row {
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-menu-row:last-child {
+  padding-block-end: 0;
+  border-block-end: none;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-menu-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-menu-title {
+  font-family: var(--cat-display-font);
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-menu-leader {
+  flex: 1;
+  border-block-end: 1px dotted var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-menu-price {
+  font-family: var(--cat-mono-font);
+  color: var(--cat-accent);
+  font-weight: 600;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-menu-sub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 4px;
+  font-size: 0.78rem;
+  color: var(--cat-muted);
+}
+
+/* Japanese Minimal Spine */
+.catalogue-shell .aesthetic-preview-root .ap-spine-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-spine-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-spine-title {
+  font-weight: 600;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-spine-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.8rem;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-spine-duration {
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-spine-price {
+  font-weight: 600;
+}
+
+/* Modernist Giant Numerals */
+.catalogue-shell .aesthetic-preview-root .ap-numerals-stack {
+  display: grid;
+  border-block-start: 2px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-numeral-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 18px;
+  padding-block: 12px;
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-giant-num {
+  font-family: var(--cat-mono-font);
+  font-size: clamp(1.35rem, 3.2cqi, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cat-accent-text);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-numeral-title {
+  display: block;
+  font-family: var(--cat-display-font);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-numeral-meta {
+  font-size: 0.78rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-numeral-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-numeral-price {
+  font-family: var(--cat-mono-font);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+/* Brutalist Rows */
+.catalogue-shell .aesthetic-preview-root .ap-brutal-list {
+  border: 2px solid #111111;
+  background-color: var(--cat-surface);
+  box-shadow: var(--cat-shadow);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brutal-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border-block-end: 2px solid #111111;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brutal-row:nth-child(even) {
+  background-color: var(--cat-bg);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brutal-row:last-child {
+  border-block-end: none;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brutal-row-title {
+  display: block;
+  font-weight: 700;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brutal-row-meta {
+  font-family: var(--cat-mono-font);
+  font-size: 0.75rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brutal-row-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brutal-price-tag {
+  padding: 4px 8px;
+  border: 2px solid #111111;
+  background-color: var(--cat-surface);
+  font-family: var(--cat-mono-font);
+  font-weight: 700;
+}
+
+/* Scandinavian Borderless List */
+.catalogue-shell .aesthetic-preview-root .ap-borderless-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  padding: 18px;
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-borderless-item {
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-borderless-top,
+.catalogue-shell .aesthetic-preview-root .ap-borderless-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-borderless-title {
+  font-weight: 600;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-borderless-price {
+  font-family: var(--cat-mono-font);
+  font-weight: 600;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-borderless-bottom {
+  margin-block-start: 4px;
+  font-size: 0.78rem;
+  color: var(--cat-muted);
+}
+
+/* Card & Bento Grids: cards-2x2, bento-blocks, oat-pills, saas-bento */
+.catalogue-shell .aesthetic-preview-root .ap-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-services-grid--bento-blocks {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-service-card--bento-blocks {
+  grid-column: span 6;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-service-card--bento-blocks.ap-bento-featured {
+  grid-column: span 12;
+  background-color: var(--cat-bg);
+  border-color: var(--cat-accent);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-service-card--saas-bento .ap-service-btn {
+  background-color: var(--cat-accent);
+  color: var(--cat-accent-ink);
+  border-color: var(--cat-accent);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-service-card-top,
+.catalogue-shell .aesthetic-preview-root .ap-service-card-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-service-card-bottom {
+  margin-block-start: auto;
+  padding-block-start: 6px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-service-code,
+.catalogue-shell .aesthetic-preview-root .ap-service-duration {
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-service-title {
+  margin: 0;
+  font-family: var(--cat-display-font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-service-price {
+  font-family: var(--cat-mono-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Section 4: Clinical Proof (12 proofVariant Archetypes)
+   ========================================================================== */
+
+.catalogue-shell .aesthetic-preview-root .ap-proof {
+  padding: clamp(16px, 3.5cqi, 32px) clamp(14px, 3cqi, 28px);
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-credential {
+  margin: 0 0 6px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+  color: var(--cat-accent-text);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-doctor-quote {
+  margin: 8px 0;
+  font-family: var(--cat-display-font);
+  font-size: 1.08rem;
+  font-style: italic;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-doctor-bio {
+  margin: 8px 0;
+  font-size: 0.85rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-proof-stats,
+.catalogue-shell .aesthetic-preview-root .ap-vignette-stats,
+.catalogue-shell .aesthetic-preview-root .ap-kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-block: 8px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-pillars-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-pillar-item {
+  padding: 8px 10px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+  font-size: 0.78rem;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-pillar-title {
+  display: block;
+  margin-block-end: 2px;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-pillar-detail {
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-review-block {
+  margin-block-start: 10px;
+  padding: 12px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-review-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin-block-end: 6px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-rating-badge {
+  font-weight: 700;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-review-source {
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-review-quote {
+  margin: 0 0 6px;
+  font-size: 0.84rem;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-review-author {
+  margin: 0;
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-secondary-review {
+  margin-block-start: 10px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--cat-border);
+}
+
+/* Proof Layouts */
+.catalogue-shell .aesthetic-preview-root .ap-proof-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-proof-layout--lounge-50-50 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-proof-layout--lounge-50-50 .ap-proof-aside {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-proof-layout--pullquote-marginalia .ap-review-block {
+  border: none;
+  border-inline-start: 3px solid var(--cat-accent);
+  border-radius: 0;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-proof--trust-panel .ap-proof-layout--trust-panel,
+.catalogue-shell .aesthetic-preview-root .ap-proof--dark-dossier .ap-proof-layout--dark-dossier,
+.catalogue-shell .aesthetic-preview-root .ap-proof--soft-hospitality .ap-proof-layout--soft-hospitality {
+  padding: 18px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+}
+
+/* Brutalist Sticker Box */
+.catalogue-shell .aesthetic-preview-root .ap-proof--sticker-box {
+  border-block-end: 2px solid #111111;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-sticker-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: var(--cat-accent);
+  color: var(--cat-accent-ink);
+  border: 2px solid #111111;
+  border-block-end: none;
+  font-family: var(--cat-mono-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-sticker-header h3 {
+  margin: 0;
+  font-family: var(--cat-display-font);
+  font-size: 1rem;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-sticker-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px;
+  padding: 14px;
+  border: 2px solid #111111;
+  background-color: var(--cat-surface);
+  box-shadow: var(--cat-shadow);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-sticker-doctor {
+  display: grid;
+  grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* Japanese Centered Vignette */
+.catalogue-shell .aesthetic-preview-root .ap-vignette-card {
+  padding: 18px;
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-vignette-doctor {
+  text-align: center;
+  margin-block-end: 16px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-vignette-portrait {
+  margin-inline: auto;
+  margin-block-end: 12px;
+  max-inline-size: 160px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-vignette-doctor .ap-vignette-stats {
+  justify-content: center;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-vignette-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* Modernist Type Wall */
+.catalogue-shell .aesthetic-preview-root .ap-type-wall-quote-band {
+  padding-block-end: 14px;
+  margin-block-end: 16px;
+  border-block-end: 2px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-type-wall-headline {
+  margin: 0;
+  font-family: var(--cat-display-font);
+  font-size: clamp(1.3rem, 3.8cqi, 2.35rem);
+  line-height: 1.05;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-type-wall-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-type-wall-doctor {
+  display: grid;
+  grid-template-columns: minmax(0, 110px) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-doctor-name {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-type-wall-metric {
+  font-family: var(--cat-mono-font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cat-accent-text);
+  margin-block-end: 6px;
+}
+
+/* Contemporary Agency Cobalt Band */
+.catalogue-shell .aesthetic-preview-root .ap-cobalt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-cobalt-doctor {
+  display: grid;
+  grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-cobalt-review-surface {
+  margin-block-start: 12px;
+  --cat-ink: #1A1821;
+  --cat-muted: #4E4A56;
+  --cat-surface: #F7F7F3;
+  --cat-border: #CFCFC7;
+}
+
+/* Industrial Caption Plates */
+.catalogue-shell .aesthetic-preview-root .ap-plates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-plate-card {
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-plate-bar {
+  padding: 6px 10px;
+  border-block-end: 1px solid var(--cat-border);
+  background-color: var(--cat-bg);
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-plate-card .ap-media {
+  border: none;
+  border-radius: 0;
+  border-block-end: 1px solid var(--cat-border);
+  margin-inline: auto;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-plate-body {
+  padding: 12px;
+}
+
+/* High-End SaaS Bento Trust */
+.catalogue-shell .aesthetic-preview-root .ap-bento-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-bento-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  background-color: var(--cat-surface);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-bento-cell .ap-review-block {
+  margin-block-start: 0;
+  background-color: var(--cat-bg);
+}
+
+/* ==========================================================================
+   Section 5: Footer (12 footerVariant Archetypes)
+   ========================================================================== */
+
+.catalogue-shell .aesthetic-preview-root .ap-footer {
+  padding: clamp(16px, 3cqi, 28px) clamp(14px, 3cqi, 28px);
+  background-color: var(--cat-surface);
+  font-size: 0.82rem;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-footer-brand {
+  margin: 0 0 6px;
+  font-family: var(--cat-display-font);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cat-ink);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-footer-heading {
+  margin: 0 0 6px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-footer-text,
+.catalogue-shell .aesthetic-preview-root .ap-footer-prose {
+  margin: 0 0 4px;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-footer-cols {
+  display: grid;
+  gap: 16px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-footer-cols--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-footer-cols--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-footer-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block-start: 16px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--cat-border);
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  color: var(--cat-muted);
+}
+
+/* Enterprise 4-Col (Modern Corporate dark footer band) */
+.catalogue-shell .aesthetic-preview-root .ap-footer--enterprise-4col {
+  background-color: var(--cat-ink);
+  color: var(--cat-surface);
+  --cat-ink: #FFFFFF;
+  --cat-muted: #CBD8E4;
+  --cat-border: rgba(255, 255, 255, 0.2);
+}
+
+/* Coordinate Ledger (Swiss) */
+.catalogue-shell .aesthetic-preview-root .ap-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-bg);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ledger-cell {
+  padding: 12px;
+  border-inline-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-ledger-cell:last-child {
+  border-inline-end: none;
+}
+
+/* Editorial Colophon & Japanese Single Hairline */
+.catalogue-shell .aesthetic-preview-root .ap-colophon-inner {
+  max-inline-size: 62ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-colophon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-block: 10px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-hairline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-block: 8px;
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-footer-legal {
+  margin: 10px 0 0;
+  font-family: var(--cat-mono-font);
+  font-size: 0.72rem;
+  color: var(--cat-muted);
+}
+
+/* Brutalist Marquee Blocks */
+.catalogue-shell .aesthetic-preview-root .ap-footer--marquee-blocks {
+  padding: 0;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-marquee-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-marquee-tile {
+  padding: 14px;
+  border-inline-end: 2px solid #111111;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-marquee-tile:last-child {
+  border-inline-end: none;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-marquee-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background-color: #111111;
+  color: #FBF5E9;
+  font-family: var(--cat-mono-font);
+  font-size: 0.74rem;
+}
+
+/* Luxury Brass Boutique */
+.catalogue-shell .aesthetic-preview-root .ap-brass-rule-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 16px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-brass-line {
+  flex: 1;
+  block-size: 1px;
+  background-color: var(--cat-accent);
+}
+
+/* Modernist Monumental Wordmark */
+.catalogue-shell .aesthetic-preview-root .ap-wordmark-banner {
+  margin-block-start: 16px;
+  padding-block-start: 10px;
+  border-block-start: 2px solid var(--cat-border);
+  font-family: var(--cat-display-font);
+  font-size: clamp(1.85rem, 8.5cqi, 4.75rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: var(--cat-ink);
+}
+
+/* Contemporary Agency Split */
+.catalogue-shell .aesthetic-preview-root .ap-agency-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-agency-footer-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* Soft Minimalism Rounded Card */
+.catalogue-shell .aesthetic-preview-root .ap-footer--rounded-soft {
+  background-color: var(--cat-bg);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-soft-footer-card {
+  padding: 18px;
+  border: 1px solid var(--cat-border);
+  border-radius: 20px;
+  background-color: var(--cat-surface);
+}
+
+/* Industrial Title Block */
+.catalogue-shell .aesthetic-preview-root .ap-title-block-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--cat-border);
+  background-color: var(--cat-bg);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-tb-cell {
+  padding: 10px 12px;
+  border-inline-end: 1px solid var(--cat-border);
+  border-block-end: 1px solid var(--cat-border);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-tb-cell-wide {
+  grid-column: span 2;
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-tb-label {
+  display: block;
+  font-family: var(--cat-mono-font);
+  font-size: 0.68rem;
+  color: var(--cat-muted);
+}
+
+.catalogue-shell .aesthetic-preview-root .ap-tb-value {
+  font-size: 0.8rem;
+  color: var(--cat-ink);
+}
+
+/* ==========================================================================
+   Thumbnail Mode Density
+   ========================================================================== */
+
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] {
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-nav-main-row,
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-nav-masthead,
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-nav-subbar {
+  padding: 8px 12px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-hero,
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-services,
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-proof,
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-footer {
+  padding: 12px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-hero--color-block {
+  padding: 0;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-hero-color-panel,
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-hero-plaster-panel {
+  padding: 12px;
+}
+
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-hero-subline,
+.catalogue-shell .aesthetic-preview-root[data-mode="thumbnail"] .ap-review-quote {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Container Queries (@container preview) — Responsive Compare, Mobile & Cards
+   ========================================================================== */
+
+@container preview (max-width: 720px) {
+  .catalogue-shell .aesthetic-preview-root .ap-nav--ruled-bar,
+  .catalogue-shell .aesthetic-preview-root .ap-nav--bordered-cells {
+    grid-template-columns: 1fr auto;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-nav-cell-links {
+    grid-column: 1 / -1;
+    border-block-start: 1px solid var(--cat-border);
+    border-inline-end: none;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-proof-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-proof-aside {
+    grid-column: 1 / -1;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-bento-trust-grid,
+  .catalogue-shell .aesthetic-preview-root .ap-type-wall-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-footer-cols--4,
+  .catalogue-shell .aesthetic-preview-root .ap-ledger-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-ledger-cell {
+    border-block-end: 1px solid var(--cat-border);
+  }
+}
+
+@container preview (max-width: 520px) {
+  .catalogue-shell .aesthetic-preview-root .ap-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-table,
+  .catalogue-shell .aesthetic-preview-root .ap-table tbody {
+    display: block;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 10px;
+    border-block-end: 1px solid var(--cat-border);
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-table tr:last-child {
+    border-block-end: none;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-table td {
+    padding: 0;
+    border: none;
+  }
+}
+
+@container preview (max-width: 460px) {
+  .catalogue-shell .aesthetic-preview-root .ap-nav-masthead {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: start;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-nav-masthead .ap-nav-phone {
+    justify-self: start;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-hero--swiss-12col,
+  .catalogue-shell .aesthetic-preview-root .ap-hero--asymmetric-magazine,
+  .catalogue-shell .aesthetic-preview-root .ap-hero--corporate-band,
+  .catalogue-shell .aesthetic-preview-root .ap-hero--poster-split,
+  .catalogue-shell .aesthetic-preview-root .ap-hero--dark-gallery,
+  .catalogue-shell .aesthetic-preview-root .ap-hero--oversized-type .ap-hero-sub-split,
+  .catalogue-shell .aesthetic-preview-root .ap-hero--color-block,
+  .catalogue-shell .aesthetic-preview-root .ap-soft-oasis-card,
+  .catalogue-shell .aesthetic-preview-root .ap-hero--blueprint-zone,
+  .catalogue-shell .aesthetic-preview-root .ap-hero--bento-hero,
+  .catalogue-shell .aesthetic-preview-root .ap-ruled-ol,
+  .catalogue-shell .aesthetic-preview-root .ap-borderless-grid,
+  .catalogue-shell .aesthetic-preview-root .ap-services-grid,
+  .catalogue-shell .aesthetic-preview-root .ap-services-grid--bento-blocks,
+  .catalogue-shell .aesthetic-preview-root .ap-numeral-row,
+  .catalogue-shell .aesthetic-preview-root .ap-proof-layout,
+  .catalogue-shell .aesthetic-preview-root .ap-proof-layout--lounge-50-50 .ap-proof-aside,
+  .catalogue-shell .aesthetic-preview-root .ap-sticker-grid,
+  .catalogue-shell .aesthetic-preview-root .ap-sticker-doctor,
+  .catalogue-shell .aesthetic-preview-root .ap-vignette-split,
+  .catalogue-shell .aesthetic-preview-root .ap-type-wall-grid,
+  .catalogue-shell .aesthetic-preview-root .ap-type-wall-doctor,
+  .catalogue-shell .aesthetic-preview-root .ap-cobalt-grid,
+  .catalogue-shell .aesthetic-preview-root .ap-cobalt-doctor,
+  .catalogue-shell .aesthetic-preview-root .ap-plates-grid,
+  .catalogue-shell .aesthetic-preview-root .ap-bento-trust-grid,
+  .catalogue-shell .aesthetic-preview-root .ap-pillars-list,
+  .catalogue-shell .aesthetic-preview-root .ap-footer-cols--3,
+  .catalogue-shell .aesthetic-preview-root .ap-footer-cols--4,
+  .catalogue-shell .aesthetic-preview-root .ap-ledger-grid,
+  .catalogue-shell .aesthetic-preview-root .ap-marquee-tiles,
+  .catalogue-shell .aesthetic-preview-root .ap-agency-footer-grid,
+  .catalogue-shell .aesthetic-preview-root .ap-agency-footer-meta,
+  .catalogue-shell .aesthetic-preview-root .ap-title-block-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-service-card--bento-blocks,
+  .catalogue-shell .aesthetic-preview-root .ap-service-card--bento-blocks.ap-bento-featured,
+  .catalogue-shell .aesthetic-preview-root .ap-tb-cell-wide {
+    grid-column: span 1;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-hero--asymmetric-magazine .ap-hero-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-portrait-frame {
+    max-inline-size: 160px;
+  }
+
+  .catalogue-shell .aesthetic-preview-root .ap-marquee-tile,
+  .catalogue-shell .aesthetic-preview-root .ap-ledger-cell,
+  .catalogue-shell .aesthetic-preview-root .ap-tb-cell {
+    border-inline-end: none;
+    border-block-end: 1px solid var(--cat-border);
+  }
+}
+
+/* ==========================================================================
+   Motion Preferences
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalogue-shell .cat-shell-btn,
+  .catalogue-shell .cat-shell-tab,
+  .catalogue-shell .aesthetic-preview-root .ap-btn-primary,
+  .catalogue-shell .aesthetic-preview-root .ap-btn-secondary {
+    transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .catalogue-shell .cat-shell-btn:hover,
+  .catalogue-shell .aesthetic-preview-root .ap-btn-primary:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalogue-shell .cat-shell-btn,
+  .catalogue-shell .cat-shell-tab,
+  .catalogue-shell .cat-shell-card,
+  .catalogue-shell .aesthetic-preview-root .ap-btn-primary,
+  .catalogue-shell .aesthetic-preview-root .ap-btn-secondary,
+  .catalogue-shell .aesthetic-preview-root .ap-inline-action,
+  .catalogue-shell .aesthetic-preview-root .ap-service-btn {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+}

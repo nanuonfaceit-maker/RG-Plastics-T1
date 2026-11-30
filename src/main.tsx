@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
+import { DesignCatalogue } from './dental/DesignCatalogue.tsx';
 import './index.css';
 
 // Server integration details remain private. This optional public endpoint only
@@ -25,7 +26,7 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      <App />
+      {window.location.pathname === '/design-catalogue' ? <DesignCatalogue /> : <App />}
     </ErrorBoundary>
   </StrictMode>
 );
