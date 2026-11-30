@@ -23,9 +23,9 @@ type ViewMode = 'browse' | 'full' | 'compare';
 
 const SwatchStrip: React.FC<{ direction: AestheticDirection }> = ({ direction }) => (
   <div className="dc-swatch-strip" aria-label={`${direction.name} colour palette`}>
-    {direction.palette.swatches.map((s) => (
+    {direction.palette.swatches.map((s, i) => (
       <span
-        key={s.hex}
+        key={`${s.hex}-${i}`}
         className="dc-swatch"
         style={{ backgroundColor: s.hex }}
         title={`${s.label}: ${s.hex} — ${s.role}`}
@@ -68,11 +68,13 @@ const AestheticCard: React.FC<AestheticCardProps> = ({
 
       {/* Live thumbnail preview — interactive mode disabled (tabIndex -1) */}
       <div className="dc-card-thumbnail" aria-label={`${direction.name} visual preview`}>
-        <AestheticSitePreview
-          direction={direction}
-          mode="thumbnail"
-          onInteractLabel={() => {/* thumbnails are non-interactive */}}
-        />
+        <div className="catalogue-shell" style={{ width: '100%', height: '100%' }}>
+          <AestheticSitePreview
+            direction={direction}
+            mode="thumbnail"
+            onInteractLabel={() => {/* thumbnails are non-interactive */}}
+          />
+        </div>
       </div>
 
       {/* Colour palette */}
@@ -227,11 +229,13 @@ const FullPreviewOverlay: React.FC<FullPreviewOverlayProps> = ({
 
         {/* Full-width preview */}
         <div className="dc-full-preview-stage">
-          <AestheticSitePreview
-            direction={direction}
-            mode="full"
-            onInteractLabel={() => {/* full preview — read-only */}}
-          />
+          <div className="catalogue-shell">
+            <AestheticSitePreview
+              direction={direction}
+              mode="full"
+              onInteractLabel={() => {/* full preview — read-only */}}
+            />
+          </div>
         </div>
 
         {/* Spec footer */}
@@ -323,11 +327,13 @@ const ComparisonView: React.FC<ComparisonViewProps> = ({
 
             {/* Preview */}
             <div className="dc-compare-preview">
-              <AestheticSitePreview
-                direction={direction}
-                mode="compare"
-                onInteractLabel={() => {}}
-              />
+              <div className="catalogue-shell" style={{ width: '100%', height: '100%' }}>
+                <AestheticSitePreview
+                  direction={direction}
+                  mode="compare"
+                  onInteractLabel={() => {}}
+                />
+              </div>
             </div>
 
             {/* Swatches */}
