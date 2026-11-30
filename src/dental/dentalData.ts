@@ -272,8 +272,8 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     treatment: 'Invisible Aligners (9 Months)',
     duration: '9 Months',
     description: 'Patient had severe upper crowding and overlapping incisors. Corrected with 18 sets of custom clear aligners with zero wire brackets.',
-    beforeImage: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80',
+    beforeImage: '/clinic/waiting_room.png',
+    afterImage: '/clinic/treatment_room.png',
     patientQuote: '"I can smile freely in photos now without feeling self-conscious about my crooked teeth."',
   },
   {
@@ -282,8 +282,8 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     treatment: 'Composite Veneer Bonding',
     duration: '1 Visit (45 mins)',
     description: 'Chipped front incisor from a domestic fall restored seamlessly using multi-layered nano-hybrid composite resin.',
-    beforeImage: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80',
+    beforeImage: '/clinic/storefront.png',
+    afterImage: '/clinic/treatment_room.png',
     patientQuote: '"Restored in under an hour right before my brother\'s wedding. Completely seamless match."',
   },
   {
@@ -292,8 +292,8 @@ export const BEFORE_AFTER_CASES: BeforeAfterCase[] = [
     treatment: 'Titanium Dental Implant + Zirconia Crown',
     duration: '12 Weeks Total',
     description: 'Replaced a missing lower first molar that had been making chewing painful for over two years.',
-    beforeImage: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=600&q=80',
-    afterImage: 'https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=600&q=80',
+    beforeImage: '/clinic/waiting_room.png',
+    afterImage: '/clinic/doctor_afreen.webp',
     patientQuote: '"I can finally chew tough foods and nuts on both sides of my jaw without thinking twice."',
   },
 ];

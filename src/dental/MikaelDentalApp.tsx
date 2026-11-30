@@ -16,6 +16,7 @@ import { MobileStickyBar } from './components/MobileStickyBar';
 import { CLINIC_INFO } from './dentalData';
 import { Phone, ShieldCheck, ArrowUp } from 'lucide-react';
 import { trackDentalConversion } from './analytics';
+import './dentalSoft.css';
 
 interface MikaelDentalAppProps {
   onSwitchToTally?: () => void;
@@ -68,7 +69,7 @@ export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTall
 
   return (
     <div
-      className="min-h-screen bg-white text-mikael-slate-dark font-sans antialiased selection:bg-mikael-teal selection:text-white pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-0"
+      className="mikael-dental min-h-screen bg-white text-mikael-slate-dark font-sans antialiased selection:bg-mikael-teal selection:text-white pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-0"
       onClickCapture={handleConversionLinkClick}
     >
       
@@ -133,7 +134,7 @@ export const MikaelDentalApp: React.FC<MikaelDentalAppProps> = ({ onSwitchToTall
       />
 
       {/* Bottom Footer */}
-      <footer className="bg-mikael-charcoal text-slate-400 text-xs py-14 border-t border-mikael-slate-dark">
+      <footer className="mikael-dental-footer bg-mikael-charcoal text-slate-400 text-xs py-14 border-t border-mikael-slate-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             

@@ -244,7 +244,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking, onOpenEmergency }
       {mobileMenuOpen && createPortal(
         <div
           ref={drawerRef}
-          className="fixed inset-0 z-50 flex flex-col bg-white overflow-hidden animate-in fade-in-50 duration-200"
+          className="mikael-dental-portal fixed inset-0 z-50 flex flex-col bg-white overflow-hidden animate-in fade-in-50 duration-200"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"

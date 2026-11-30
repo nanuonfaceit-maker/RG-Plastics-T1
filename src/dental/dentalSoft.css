@@ -1,0 +1,317 @@
+/* Mikael Dental — Soft Minimalism (soft-minimalism)
+ * Warm oat surfaces, organic radii, Newsreader display, sage accent, low anxiety.
+ * Scoped to production dental root; does not touch /design-catalogue.
+ */
+
+.mikael-dental {
+  --mikael-bg: #F2F1EB;
+  --mikael-surface: #FBFAF6;
+  --mikael-ink: #25332C;
+  --mikael-muted: #515E57;
+  --mikael-accent: #385E4B;
+  --mikael-accent-ink: #FBFAF6;
+  --mikael-border: #D8D6CC;
+  --mikael-radius: 18px;
+  --mikael-radius-sm: 14px;
+  --mikael-font-display: 'Newsreader', Georgia, serif;
+  --mikael-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mikael-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  background: var(--mikael-bg);
+  color: var(--mikael-ink);
+  font-family: var(--mikael-font-body);
+}
+
+.mikael-dental *,
+.mikael-dental *::before,
+.mikael-dental *::after {
+  border-color: var(--mikael-border);
+}
+
+/* Typography */
+.mikael-dental h1,
+.mikael-dental h2,
+.mikael-dental h3,
+.mikael-dental .font-serif {
+  font-family: var(--mikael-font-display) !important;
+  font-weight: 400 !important;
+  color: var(--mikael-ink) !important;
+  letter-spacing: -0.01em;
+  line-height: 1.15 !important;
+}
+
+.mikael-dental h1 {
+  font-size: clamp(1.75rem, 1rem + 2.7vw, 3.2rem) !important;
+}
+
+.mikael-dental h2 {
+  font-size: clamp(1.5rem, 1rem + 1.8vw, 2.75rem) !important;
+}
+
+.mikael-dental p,
+.mikael-dental li,
+.mikael-dental span,
+.mikael-dental button,
+.mikael-dental a {
+  line-height: 1.6;
+}
+
+.mikael-dental .font-mono {
+  font-family: var(--mikael-font-mono) !important;
+}
+
+.mikael-dental .font-bold,
+.mikael-dental .font-semibold {
+  font-weight: 600 !important;
+}
+
+/* Surfaces: flat tonal layering, no heavy shadows */
+.mikael-dental.bg-white,
+.mikael-dental {
+  background-color: var(--mikael-bg) !important;
+}
+
+.mikael-dental section {
+  border-color: var(--mikael-border) !important;
+}
+
+.mikael-dental .bg-white,
+.mikael-dental .bg-white\/95,
+.mikael-dental .bg-white\/90,
+.mikael-dental .bg-mikael-linen,
+.mikael-dental .bg-mikael-linen\/50,
+.mikael-dental .bg-mikael-linen\/60,
+.mikael-dental .bg-mikael-sand,
+.mikael-dental .bg-stone-100,
+.mikael-dental .bg-stone-50 {
+  background-color: var(--mikael-surface) !important;
+}
+
+.mikael-dental .bg-mikael-charcoal,
+.mikael-dental .bg-mikael-slate-dark {
+  background-color: var(--mikael-ink) !important;
+}
+
+.mikael-dental [class*='shadow'] {
+  box-shadow: none !important;
+}
+
+/* Organic radii 14–20px for containers */
+.mikael-dental .rounded-xl,
+.mikael-dental .rounded-2xl,
+.mikael-dental .rounded-lg,
+.mikael-dental .rounded-md,
+.mikael-dental .rounded-\[1\.5rem\] {
+  border-radius: var(--mikael-radius) !important;
+}
+
+.mikael-dental .rounded-full {
+  border-radius: 9999px !important;
+}
+
+/* pill-quiet navigation */
+.mikael-dental header {
+  background: color-mix(in srgb, var(--mikael-bg) 92%, transparent) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--mikael-border);
+  border-radius: 0 0 var(--mikael-radius) var(--mikael-radius);
+}
+
+.mikael-dental header [class*='bg-mikael-charcoal'] {
+  background: transparent !important;
+  color: var(--mikael-muted) !important;
+  border-color: var(--mikael-border) !important;
+}
+
+.mikael-dental header nav a {
+  border-radius: 9999px;
+  padding-inline: 0.75rem;
+  padding-block: 0.45rem;
+}
+
+.mikael-dental header nav a:hover {
+  background: var(--mikael-surface);
+  color: var(--mikael-accent) !important;
+}
+
+/* soft-oasis hero */
+.mikael-dental section:first-of-type {
+  background: var(--mikael-bg);
+}
+
+.mikael-dental section:first-of-type [class*='rounded-xl'],
+.mikael-dental section:first-of-type [class*='rounded-lg'] {
+  border-radius: 20px !important;
+}
+
+.mikael-dental section:first-of-type [class*='bg-gradient-to-t'] {
+  background: linear-gradient(to top, color-mix(in srgb, var(--mikael-ink) 72%, transparent), transparent) !important;
+}
+
+/* oat-pills services */
+.mikael-dental #treatments [class*='border'],
+.mikael-dental #treatments .bg-white {
+  border-color: var(--mikael-border) !important;
+}
+
+.mikael-dental #treatments [class*='rounded-lg'],
+.mikael-dental #treatments [class*='rounded-xl'] {
+  border-radius: var(--mikael-radius) !important;
+}
+
+.mikael-dental #treatments [class*='bg-mikael-teal-soft'],
+.mikael-dental #treatments [class*='bg-stone-100'],
+.mikael-dental #treatments [class*='bg-mikael-teak-soft'] {
+  background: color-mix(in srgb, var(--mikael-accent) 10%, var(--mikael-surface)) !important;
+}
+
+/* soft-hospitality proof */
+.mikael-dental #doctor,
+.mikael-dental #reviews,
+.mikael-dental #results {
+  background: var(--mikael-surface) !important;
+}
+
+.mikael-dental #reviews [class*='rounded-xl'] {
+  border-radius: 20px !important;
+}
+
+/* Buttons: soft rounded sage, gentle contrast, no harsh shadows */
+.mikael-dental button,
+.mikael-dental a[role='button'],
+.mikael-dental .rounded-md,
+.mikael-dental .rounded-lg {
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+.mikael-dental button.bg-mikael-teal,
+.mikael-dental button.bg-mikael-slate-dark,
+.mikael-dental button.bg-black,
+.mikael-dental a.bg-mikael-slate-dark,
+.mikael-dental [class*='bg-mikael-teal'][class*='text-white'],
+.mikael-dental [class*='bg-mikael-slate-dark'][class*='text-white'] {
+  background: var(--mikael-accent) !important;
+  color: var(--mikael-accent-ink) !important;
+  border-radius: 9999px !important;
+}
+
+.mikael-dental button.bg-mikael-teal:hover,
+.mikael-dental button.bg-mikael-slate-dark:hover,
+.mikael-dental button.bg-black:hover,
+.mikael-dental a.bg-mikael-slate-dark:hover {
+  background: color-mix(in srgb, var(--mikael-accent) 88%, black) !important;
+}
+
+.mikael-dental button:not(.rounded-full) {
+  border-radius: 9999px !important;
+}
+
+.mikael-dental button:focus-visible,
+.mikael-dental a:focus-visible,
+.mikael-dental input:focus-visible,
+.mikael-dental select:focus-visible,
+.mikael-dental textarea:focus-visible {
+  outline: 2px solid var(--mikael-accent);
+  outline-offset: 2px;
+}
+
+/* Accent mapping while keeping existing tokens available */
+.mikael-dental .text-mikael-teal,
+.mikael-dental .text-mikael-teak-dark,
+.mikael-dental .text-emerald-800,
+.mikael-dental .text-emerald-700,
+.mikael-dental .text-emerald-600,
+.mikael-dental [class*='text-mikael-teal'] {
+  color: var(--mikael-accent) !important;
+}
+
+.mikael-dental .bg-mikael-teal,
+.mikael-dental [class*='bg-mikael-teal-soft'] {
+  background-color: var(--mikael-accent) !important;
+}
+
+.mikael-dental [class*='bg-mikael-teal-soft'] {
+  background-color: color-mix(in srgb, var(--mikael-accent) 10%, var(--mikael-surface)) !important;
+}
+
+.mikael-dental .text-mikael-slate,
+.mikael-dental .text-stone-500,
+.mikael-dental .text-stone-600,
+.mikael-dental .text-stone-400 {
+  color: var(--mikael-muted) !important;
+}
+
+.mikael-dental .text-mikael-slate-dark,
+.mikael-dental .text-stone-700,
+.mikael-dental .text-stone-800 {
+  color: var(--mikael-ink) !important;
+}
+
+.mikael-dental .border-mikael-border,
+.mikael-dental [class*='border-stone-'],
+.mikael-dental [class*='border-mikael-'] {
+  border-color: var(--mikael-border) !important;
+}
+
+/* Emergency remains clearly distinct, not swallowed by sage accent */
+.mikael-dental .text-mikael-crimson,
+.mikael-dental [class*='text-mikael-crimson'] {
+  color: #9F1239 !important;
+}
+
+.mikael-dental .bg-mikael-crimson,
+.mikael-dental [class*='bg-mikael-crimson'] {
+  background-color: #9F1239 !important;
+  color: #FBFAF6 !important;
+}
+
+/* rounded-soft footer */
+.mikael-dental > footer,
+.mikael-dental footer.mikael-dental-footer {
+  background: var(--mikael-surface) !important;
+  color: var(--mikael-muted) !important;
+  border: 1px solid var(--mikael-border);
+  border-radius: 24px 24px 0 0;
+  margin-top: 4rem;
+}
+
+.mikael-dental > footer a,
+.mikael-dental footer.mikael-dental-footer a {
+  color: var(--mikael-ink);
+}
+
+.mikael-dental > footer a:hover,
+.mikael-dental footer.mikael-dental-footer a:hover {
+  color: var(--mikael-accent);
+}
+
+/* Portalled mobile drawer */
+.mikael-dental-portal {
+  background: var(--mikael-surface, #FBFAF6);
+  color: var(--mikael-ink, #25332C);
+}
+
+.mikael-dental-portal [class*='rounded-'] {
+  border-radius: 18px;
+}
+
+.mikael-dental-portal [class*='shadow'] {
+  box-shadow: none !important;
+}
+
+/* Mobile: no overflow at 375px */
+@media (max-width: 420px) {
+  .mikael-dental h1 {
+    font-size: clamp(1.75rem, 8vw, 2.4rem) !important;
+  }
+
+  .mikael-dental header .text-\[11px\],
+  .mikael-dental header .text-xs {
+    font-size: 0.6875rem !important;
+  }
+
+  .mikael-dental [class*='grid-cols-3'],
+  .mikael-dental [class*='sm:grid-cols-3'] {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+}
